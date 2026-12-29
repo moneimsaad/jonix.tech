@@ -2,14 +2,18 @@ import { $, $$, svg } from './dom';
 
 /** Responsive website: the slider resizes a real container-query layout. */
 export function webDemo() {
-  const root = $('[data-resize]'), input = $<HTMLInputElement>('input', root), browser = $('.browser', root), labels = $$('.ctl li', root);
+  const root = $('[data-resize]'), track = $('.track', root), input = $<HTMLInputElement>('input', root), browser = $('.browser', root), labels = $$('.ctl li', root);
   const names: string[] = JSON.parse(input.dataset.sizes!);
-  input.addEventListener('input', () => {
-    const v = +input.value, i = v < 34 ? 0 : v < 78 ? 1 : 2;
-    browser.style.setProperty('--p', String(v / 100));
+  const apply = () => {
+    const room = track.clientWidth, full = Math.max(room, 680), v = +input.value;
+    // On a narrow phone the wider layouts are shown scaled down, so all three stay reachable
+    const w = 216 + (full - 216) * (v / 100), k = Math.min(1, room / w), i = w <= 340 ? 0 : w <= 620 ? 1 : 2; // same breakpoints as the container queries
+    browser.style.width = `${w}px`; browser.style.height = `${100 / k}%`; browser.style.transform = k < 1 ? `scale(${k})` : '';
     input.setAttribute('aria-valuetext', names[i]);
     labels.forEach((l, n) => l.classList.toggle('on', n === i));
-  });
+  };
+  input.addEventListener('input', apply);
+  new ResizeObserver(apply).observe(track);
 }
 
 /** Production line: moves only while on screen; stopping a station halts it and alerts. */

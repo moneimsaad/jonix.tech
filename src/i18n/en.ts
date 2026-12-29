@@ -37,7 +37,7 @@ export const en: Dict = {
     title: 'Every industry gets its own map.',
     lead: 'Pick an industry to see the lines we bring together for it.',
     list: 'Industries',
-    lines: { web: 'Web', mobile: 'Mobile', enterprise: 'Business system', desktop: 'Desktop', dashboards: 'Dashboards and automation' },
+    lines: { web: 'Web', mobile: 'Mobile', enterprise: 'Business system', desktop: 'Desktop', dashboards: 'Dashboards' },
     unused: 'Added when needed',
     items: [
       { id: 'factory', name: 'Factories', need: 'A production line leaves no time to guess. Information has to arrive before the stoppage.', modules: { enterprise: 'Production and stock planning', desktop: 'Operator station screens', dashboards: 'Downtime and quality metrics', mobile: 'Supervisor alerts' } },
@@ -61,9 +61,9 @@ export const en: Dict = {
   start: {
     title: 'Have an idea? Let’s turn it into working software.',
     lead: 'Finish the sentence and we’ll prepare a brief to start the conversation.',
-    s1: 'I need', s2: 'for', s3: ', and', end: '.',
+    s1: 'I need', s2: 'for', sep: ',', s3: 'and ', end: '.',
     needLabel: 'Type of solution', forLabel: 'Type of business', stageLabel: 'Current stage',
-    needs: ['a website or web platform', 'a mobile app', 'a business system', 'a desktop application', 'a dashboard with automation', 'existing systems connected', 'something different'],
+    needs: ['a website or web app', 'a mobile app', 'a business system', 'a desktop application', 'a dashboard with automation', 'existing systems connected', 'something different'],
     fors: ['a company', 'a factory', 'a shop', 'an education provider', 'a service business', 'a startup'],
     stages: ['it is still an idea', 'my requirements are clear', 'I have a system to upgrade'],
     note: 'Add anything we should know (optional)',

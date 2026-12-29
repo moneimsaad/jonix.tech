@@ -18,10 +18,17 @@ const { t } = Astro.props;
 </section>
 <style>
   .hero { position: relative; overflow: clip; --u: clamp(0.76px, 100vw / 1440, 1.34px); min-height: calc(var(--u) * 800); }
-  .hero-text { position: relative; z-index: 2; padding-inline-start: var(--gutter); width: calc(100% - var(--u) * 740); min-width: 47%; padding-block-start: calc(var(--u) * 84); }
+  .hero-text { position: relative; z-index: 2; padding-inline-start: var(--gutter); width: calc(100% - var(--u) * 740); min-width: 47%; padding-block-start: calc(var(--u) * 66); }
   h1 { font-size: var(--t-hero); }
   p { font-size: var(--t-lead); color: var(--slate); max-width: 31em; margin-block-start: 1.5rem; padding-inline-end: 1rem; }
   .actions { display: flex; flex-wrap: wrap; gap: 0.75rem 1.75rem; margin-block-start: 2.1rem; }
+  /* Beside the scene the headline scales with it, so the two never collide */
+  @media (min-width: 1100px) {
+    h1 { font-size: calc(var(--u) * 67); }
+    p { font-size: max(1.0625rem, var(--u) * 20); margin-block-start: calc(var(--u) * 22); }
+    .actions { margin-block-start: calc(var(--u) * 28); }
+    :global(:lang(ar)) h1 { font-size: calc(var(--u) * 75); }
+  }
   @media (max-width: 1099px) {
     .hero { --u: calc(100vw / 860); min-height: 0; }
     .hero-text { width: auto; padding-inline: var(--gutter); padding-block-start: clamp(1.75rem, 5vw, 3.5rem); }

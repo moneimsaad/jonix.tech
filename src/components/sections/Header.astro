@@ -21,7 +21,7 @@ const links = [['solutions', t.nav.solutions], ['industries', t.nav.industries],
 <dialog class="sheet" aria-label={t.a11y.menu} data-menu>
   <div class="sheet-top wrap">
     <span class="brand"><Mark size={38} /><Wordmark lang={lang} class={`wm ${lang}`} /></span>
-    <button class="burger x" type="button" aria-label={t.a11y.close} data-menu-close autofocus><i></i><i></i></button>
+    <button class="burger x" type="button" aria-label={t.a11y.close} data-menu-close><i></i><i></i></button>
   </div>
   <ul class="wrap">{links.map(([id, label], i) => <li style={`--c:var(--line-${['web', 'dashboards', 'desktop'][i]})`}><a href={`#${id}`}>{label}</a></li>)}</ul>
   <div class="sheet-end wrap">

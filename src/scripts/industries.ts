@@ -18,7 +18,7 @@ export function industries() {
     const x0 = 36;
     rows.forEach((r, i) => {
       const b = $('i', r).getBoundingClientRect(), end = b.top + b.height / 2 - f.top, mid = (x0 + f.width) / 2;
-      paths[i].setAttribute('d', `M${x0} ${y}C${mid} ${y} ${mid} ${end} ${f.width + 1} ${end}`);
+      paths[i].setAttribute('d', `M${x0} ${y}C${mid} ${y} ${mid} ${end} ${f.width + 3} ${end}`);
     });
     hub.setAttribute('transform', `translate(${x0} ${y})`);
   };

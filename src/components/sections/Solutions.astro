@@ -20,7 +20,7 @@ const s = t.solutions;
     <article class="p enterprise"><div class="copy"><h3>{s.enterprise.title}</h3><p>{s.enterprise.text}</p></div><FactoryDemo t={t} /></article>
     <article class="p dashboards"><div class="copy"><h3>{s.dashboards.title}</h3><p>{s.dashboards.text}</p></div><RuleDemo t={t} /></article>
     <article class="p custom">
-      <svg class="flip" viewBox="0 0 600 260" preserveAspectRatio="xMinYMid slice" fill="none" aria-hidden="true">
+      <svg class="flip" viewBox="0 0 600 260" preserveAspectRatio="xMaxYMid slice" fill="none" aria-hidden="true">
         <g stroke-width="13">{LINES.map((id, i) => <path d={`M-40 ${26 + i * 52}H150C300 ${26 + i * 52} 300 130 430 130`} stroke={id === 'enterprise' ? 'var(--ink)' : id === 'dashboards' ? 'var(--field-mint)' : id === 'mobile' ? 'var(--white)' : lineColor(id)} />)}</g>
         <rect class="gem" x="394" y="94" width="72" height="72" rx="4" fill="var(--white)" transform="rotate(45 430 130)" />
       </svg>

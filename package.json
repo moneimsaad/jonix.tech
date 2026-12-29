@@ -10,13 +10,16 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview --port 4321",
-    "check": "astro check"
+    "check": "astro check",
+    "qa": "node scripts/qa.cjs",
+    "capture": "node scripts/capture.cjs"
   },
   "dependencies": {
     "astro": "^7.5.4"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "axe-core": "^4.14.1",
     "typescript": "^6.0.3"
   }
 }

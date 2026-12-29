@@ -1,0 +1,60 @@
+PASS  ar anchor #approach  92px
+PASS  ar anchor #industries  92px
+PASS  ar anchor #solutions  92px
+PASS  ar anchor #start  92px
+PASS  ar app tabs  
+PASS  ar automation rule  طلب شراء تلقائي يوم الاثنين / لن يُنشأ طلب هذا الأسبوع
+PASS  ar copy brief  ملخص مشروع | جونيكس تك /  / نوع الحل: موقع أو منصة ويب / نوع النشاط: مصنع / المرحلة الحالية: ما زلت في مرحلة الفكرة /  / test
+PASS  ar download  jonix-brief-ar.txt
+PASS  ar hero simulation (auto once + click)  
+PASS  ar industries keyboard  
+PASS  ar lang/dir  ar · rtl · جونيكس تك | تطوير حلول برمجية مخصصة للأعمال · 123
+PASS  ar mobile menu  esc + link close
+PASS  ar no JS errors  
+PASS  ar offline toggle  
+PASS  ar stop station  توقف الفحص، ووصل التنبيه إلى المشرف
+PASS  ar switch keeps section  http://localhost:4321/en/#start
+PASS  ar web resize  216→842
+PASS  axe ar 1440  
+PASS  axe ar 390  
+PASS  axe en 1440  
+PASS  axe en 390  
+PASS  back to Arabic remembered  
+PASS  en anchor #approach  92px
+PASS  en anchor #industries  92px
+PASS  en anchor #solutions  88px
+PASS  en anchor #start  92px
+PASS  en app tabs  
+PASS  en automation rule  Automatic purchase order on Monday / No order needed this week
+PASS  en copy brief  Project brief | Jonix Tech /  / Type of solution: a website or web app / Type of business: a factory / Current stage: it is still an idea /  / test
+PASS  en download  jonix-brief-en.txt
+PASS  en hero simulation (auto once + click)  
+PASS  en industries keyboard  
+PASS  en lang/dir  en · ltr · Jonix Tech | Custom software engineering for business · 139
+PASS  en mobile menu  esc + link close
+PASS  en no JS errors  
+PASS  en offline toggle  
+PASS  en stop station  Inspection stopped, supervisor alerted
+PASS  en switch keeps section  http://localhost:4321/#start
+PASS  en web resize  216→842
+PASS  layout ar 1024  {"over":0,"bad":[],"small":[],"gapToLines":"","errors":[]}
+PASS  layout ar 1100  {"over":0,"bad":[],"small":[],"gapToLines":65,"errors":[]}
+PASS  layout ar 1280  {"over":0,"bad":[],"small":[],"gapToLines":92,"errors":[]}
+PASS  layout ar 1440  {"over":0,"bad":[],"small":[],"gapToLines":111,"errors":[]}
+PASS  layout ar 1920  {"over":0,"bad":[],"small":[],"gapToLines":167,"errors":[]}
+PASS  layout ar 320  {"over":0,"bad":[],"small":[],"gapToLines":"","errors":[]}
+PASS  layout ar 375  {"over":0,"bad":[],"small":[],"gapToLines":"","errors":[]}
+PASS  layout ar 390  {"over":0,"bad":[],"small":[],"gapToLines":"","errors":[]}
+PASS  layout ar 430  {"over":0,"bad":[],"small":[],"gapToLines":"","errors":[]}
+PASS  layout ar 768  {"over":0,"bad":[],"small":[],"gapToLines":"","errors":[]}
+PASS  layout en 1024  {"over":0,"bad":[],"small":[],"gapToLines":"","errors":[]}
+PASS  layout en 1100  {"over":0,"bad":[],"small":[],"gapToLines":37,"errors":[]}
+PASS  layout en 1280  {"over":0,"bad":[],"small":[],"gapToLines":90,"errors":[]}
+PASS  layout en 1440  {"over":0,"bad":[],"small":[],"gapToLines":109,"errors":[]}
+PASS  layout en 1920  {"over":0,"bad":[],"small":[],"gapToLines":163,"errors":[]}
+PASS  layout en 320  {"over":0,"bad":[],"small":[],"gapToLines":"","errors":[]}
+PASS  layout en 375  {"over":0,"bad":[],"small":[],"gapToLines":"","errors":[]}
+PASS  layout en 390  {"over":0,"bad":[],"small":[],"gapToLines":"","errors":[]}
+PASS  layout en 430  {"over":0,"bad":[],"small":[],"gapToLines":"","errors":[]}
+PASS  layout en 768  {"over":0,"bad":[],"small":[],"gapToLines":"","errors":[]}
+PASS  preference remembered  http://localhost:4321/en/

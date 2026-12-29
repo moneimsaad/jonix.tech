@@ -1,1 +1,27 @@
-# jonix.tech
+# Jonix Tech website
+
+Phase 01: the homepage, in Arabic (`/`, default, RTL) and English (`/en/`, LTR).
+Static site built with Astro. No UI framework, no third-party requests at runtime.
+
+```bash
+npm install
+npm run dev       # development, http://localhost:4321
+npm run build     # static output in dist/
+npm run preview   # serve dist/ on http://localhost:4321
+npm run check     # type check
+npm run qa        # layout, accessibility and interaction checks (needs preview running and Playwright installed)
+npm run capture   # share images, screenshots, standalone previews (same needs)
+```
+
+| Where | What |
+| --- | --- |
+| `src/styles/tokens.css` | All colours, type, spacing, shape and motion values |
+| `src/i18n/ar.ts`, `en.ts` | All copy and metadata. `en` is typed against `ar`, so a missing string fails the check |
+| `src/lib/site.ts` | Contact email. While `null`, the page offers copy and download only |
+| `src/lib/lines.ts` | Geometry of the five-line bundle |
+| `src/components/sections` | One file per homepage section |
+| `src/components/scenes` | The hero scene and the five interactive models |
+| `src/scripts` | Browser behaviour, one module per feature |
+| `docs/` | Delivery report, screenshots, test output, standalone previews |
+
+The identity (logo, colours, type) is a proposal and is not approved yet. See `docs/REPORT.md`.

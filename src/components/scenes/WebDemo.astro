@@ -27,7 +27,8 @@ const furniture = [
 <style>
   .web-demo { margin-block-start: 1.75rem; flex: 1; display: flex; flex-direction: column; }
   .track { height: 25rem; }
-  .browser { --p: 1; width: calc(13.5rem + (100% - 13.5rem) * var(--p)); height: 100%; background: var(--white); border: var(--stroke) solid var(--ink); border-radius: var(--r-ui); overflow: hidden; container-type: inline-size; display: flex; flex-direction: column; }
+  .browser { --p: 1; width: calc(13.5rem + (100% - 13.5rem) * var(--p)); height: 100%; transform-origin: 0 0; background: var(--white); border: var(--stroke) solid var(--ink); border-radius: var(--r-ui); overflow: hidden; container-type: inline-size; display: flex; flex-direction: column; }
+  :global([dir='rtl']) .browser { transform-origin: 100% 0; }
   .bar { display: flex; gap: 0.4rem; padding: 0.6rem 0.8rem; border-block-end: var(--stroke) solid var(--ink); }
   .bar i { width: 0.55rem; height: 0.55rem; border-radius: 50%; border: var(--stroke) solid var(--ink); }
   .site { flex: 1; display: flex; flex-direction: column; min-height: 0; }
@@ -42,17 +43,18 @@ const furniture = [
   .sgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.7rem; padding: 0.7rem 1.1rem 1.1rem; }
   .sgrid div { display: flex; align-items: center; justify-content: space-between; padding: 0.4rem 0.9rem; font-size: 0.85rem; }
   .sgrid svg { width: 3.6rem; }
-  @container (max-width: 560px) {
+  @container (max-width: 620px) {
     .sgrid div:last-child { display: none; }
     .sgrid { grid-template-columns: 1fr 1fr; }
   }
-  @container (max-width: 380px) {
+  @container (max-width: 340px) {
     .snav .full { display: none; } .snav .mini { display: grid; }
     .shero { grid-template-columns: 1fr; align-content: center; gap: 0.4rem; margin-inline: 0; }
     .shero svg { order: -1; max-height: 7rem; }
     .sgrid div { flex-direction: column; padding: 0.5rem; }
     .sgrid svg { width: 3rem; }
   }
+  @media (max-width: 699px) { .track { height: 22rem; } }
   .ctl { margin-block-start: 0.75rem; }
   .ctl ul { display: flex; justify-content: space-between; font-size: var(--t-small); color: #43506a; }
   .ctl li.on { color: var(--ink); font-weight: 600; }

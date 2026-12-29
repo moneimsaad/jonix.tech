@@ -1,0 +1,4 @@
+lh-ar-desktop.json performance 100, accessibility 100, best-practices 100, seo 100, agentic-browsing 100 | LCP 0.3 s CLS 0 TBT 0 ms bytes Total size was 83 KiB
+lh-ar-mobile.json performance 100, accessibility 100, best-practices 100, seo 100, agentic-browsing 100 | LCP 0.8 s CLS 0 TBT 60 ms bytes Total size was 83 KiB
+lh-en-desktop.json performance 100, accessibility 100, best-practices 100, seo 100, agentic-browsing 100 | LCP 0.3 s CLS 0 TBT 0 ms bytes Total size was 80 KiB
+lh-en-mobile.json performance 100, accessibility 100, best-practices 100, seo 100, agentic-browsing 100 | LCP 1.0 s CLS 0 TBT 50 ms bytes Total size was 80 KiB

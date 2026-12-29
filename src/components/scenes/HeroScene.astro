@@ -7,20 +7,22 @@ interface Props { t: Dict }
 const { t } = Astro.props;
 const h = t.hero;
 const wide: Bend = { baseY: 752, stemX: 724, radius: 372, step: 27, from: -2400, to: -400 };
-const slim: Bend = { baseY: 466, stemX: 376, radius: 176, step: 15.5, from: -700, to: -400 };
+const slim: Bend = { baseY: 466, stemX: 376, radius: 176, step: 15.5, from: -700, to: 0, exit: { x: 392, y: 76 } };
+const mid: Bend = { ...wide, exit: { x: 762, y: 176 } }; // tablet: same scene, but text sits above it
 const ride = 2; // the token travels the middle line
 const wy = wide.baseY - ride * wide.step, wx = wide.stemX - ride * wide.step, wr = wide.radius - ride * wide.step, wcx = wide.stemX - wide.radius, wcy = wide.baseY - wide.radius;
 const sy = slim.baseY - ride * slim.step, sx = slim.stemX - ride * slim.step, sr = slim.radius - ride * slim.step, scx = slim.stemX - slim.radius, scy = slim.baseY - slim.radius;
 const k = Math.SQRT1_2;
 const scenes = [
-  { cls: 'wide', box: '0 0 760 800', bend: wide, w: 23, dot: 15, node: 13,
-    legs: [`M118 ${wy}H374`, `M374 ${wy}A${wr} ${wr} 0 0 0 ${wcx + wr * k} ${wcy + wr * k}`, `M${wcx + wr * k} ${wcy + wr * k}A${wr} ${wr} 0 0 0 ${wx} ${wcy}V150`],
-    nodes: [[118, wy], [374, wy], [wcx + wr * k, wcy + wr * k], [wx, 150]],
-    stubs: [`M118 ${wy}V560`, `M374 ${wy}V560`, `M${wx} 150H520`] },
+  ...[{ cls: 'wide', bend: wide, top: 150 }, { cls: 'mid', bend: mid, top: 196 }].map(({ cls, bend, top }) => ({
+    cls, bend, box: '0 0 760 800', w: 23, dot: 15, node: 13,
+    legs: [`M118 ${wy}H374`, `M374 ${wy}A${wr} ${wr} 0 0 0 ${wcx + wr * k} ${wcy + wr * k}`, `M${wcx + wr * k} ${wcy + wr * k}A${wr} ${wr} 0 0 0 ${wx} ${wcy}V${top}`],
+    nodes: [[118, wy], [374, wy], [wcx + wr * k, wcy + wr * k], [wx, top]],
+    stubs: [`M118 ${wy}V560`, `M374 ${wy}V560`, `M${wx} ${top}H520`] })),
   { cls: 'slim', box: '0 0 390 480', bend: slim, w: 13, dot: 10, node: 8.5,
-    legs: [`M76 ${sy}H196`, `M196 ${sy}H${scx}A${sr} ${sr} 0 0 0 ${scx + sr * k} ${scy + sr * k}`, `M${scx + sr * k} ${scy + sr * k}A${sr} ${sr} 0 0 0 ${sx} ${scy}V44`],
-    nodes: [[76, sy], [scx + sr * k, scy + sr * k], [sx, 44]],
-    stubs: [`M76 ${sy}V340`, `M${sx} 44H260`] },
+    legs: [`M76 ${sy}H196`, `M196 ${sy}H${scx}A${sr} ${sr} 0 0 0 ${scx + sr * k} ${scy + sr * k}`, `M${scx + sr * k} ${scy + sr * k}A${sr} ${sr} 0 0 0 ${sx} ${scy}V92`],
+    nodes: [[76, sy], [scx + sr * k, scy + sr * k], [sx, 92]],
+    stubs: [`M76 ${sy}V340`, `M${sx} 92H238`] },
 ];
 const bars = [44, 58, 50, 72, 64, 80, 62];
 ---
@@ -70,7 +72,7 @@ const bars = [44, 58, 50, 72, 64, 80, 62];
 <style>
   .scene { position: absolute; inset-block-end: 0; inset-inline-end: 0; width: calc(var(--u) * 760); height: calc(var(--u) * 800); font-size: calc(var(--u) * 15); line-height: 1.35; }
   .flow { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-  .slim { display: none; }
+  .slim, .mid { display: none; }
   .ui { position: absolute; background: var(--white); border: max(1px, var(--u) * 1.5) solid var(--ink); border-radius: calc(var(--u) * 12); }
   .ui b { font-weight: 600; }
   .ui header { display: flex; justify-content: space-between; align-items: baseline; gap: 0.6em; white-space: nowrap; }
@@ -110,7 +112,7 @@ const bars = [44, 58, 50, 72, 64, 80, 62];
   @keyframes belt { to { transform: translateX(126px); } }
   @keyframes press { to { transform: translateY(8px); } }
 
-  .phone { inset-inline-start: calc(var(--u) * 508); inset-block-start: calc(var(--u) * 252); width: calc(var(--u) * 178); height: calc(var(--u) * 344); border-width: calc(var(--u) * 5); border-radius: calc(var(--u) * 28); padding: 1em 1em; display: flex; flex-direction: column; text-align: center; background: var(--white); }
+  .phone { inset-inline-start: calc(var(--u) * 508); inset-block-start: calc(var(--u) * 238); width: calc(var(--u) * 178); height: calc(var(--u) * 338); border-width: calc(var(--u) * 5); border-radius: calc(var(--u) * 28); padding: 1em 1em; display: flex; flex-direction: column; text-align: center; background: var(--white); }
   .ear { width: 3.2em; height: 0.35em; border-radius: 1em; background: var(--ink); margin: 0 auto 1em; }
   .badge { flex: 1; display: grid; place-items: center; margin-block: 0.7em; background: var(--field-sky); border-radius: 0.8em; transition: background-color var(--mid); }
   .badge .dot { width: 2.4em; height: 2.4em; background: var(--line-desktop); transition: background-color var(--mid), scale var(--mid) var(--ease); }
@@ -128,15 +130,17 @@ const bars = [44, 58, 50, 72, 64, 80, 62];
   }
 
   @media (max-width: 1099px) {
+    .wide { display: none; }
+    .mid { display: block; }
     .scene { position: relative; margin-inline-start: auto; height: calc(var(--u) * 790); margin-block-start: calc(var(--u) * -10); }
     .flow { height: calc(var(--u) * 800); }
   }
   @media (max-width: 599px) {
-    .wide, .plant { display: none; }
+    .mid, .plant { display: none; }
     .slim { display: block; }
     .scene { width: 100%; height: calc(var(--u) * 476); margin-block-start: 1.5rem; font-size: calc(var(--u) * 12.5); }
     .flow { height: calc(var(--u) * 480); }
-    .dash { inset-inline-start: calc(var(--u) * 20); inset-block-start: 0; width: calc(var(--u) * 242); height: calc(var(--u) * 212); padding: 1.1em; gap: 0.8em; }
+    .dash { inset-inline-start: calc(var(--u) * 20); inset-block-start: 0; width: calc(var(--u) * 220); height: calc(var(--u) * 212); padding: 1.1em; gap: 0.8em; }
     .dash dl, .dash .bars div:nth-child(-n + 2) { display: none; }
     .dash { grid-template-rows: auto 1fr; }
     .bars { grid-template-columns: repeat(5, 1fr); }

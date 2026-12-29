@@ -10,18 +10,18 @@ const fields = [
   { id: 'stage', label: s.stageLabel, options: s.stages, before: s.s3 },
 ];
 const ring = [0, 1, 2, 3, 4];
-const colors = ['var(--ink)', 'var(--white)', 'var(--line-desktop)', 'var(--line-dashboards)', 'var(--line-mobile)'];
+const colors = ['var(--ink)', 'var(--line-desktop)', 'var(--field-sky)', 'var(--line-dashboards)', 'var(--line-mobile)'];
 ---
 <section id="start" class="start">
-  <svg class="flip art" viewBox="0 0 700 900" preserveAspectRatio="xMaxYMid slice" fill="none" aria-hidden="true">
-    <g stroke-width="40">{ring.map((i) => { const y = 840 - i * 46, x = 660 - i * 46, r = 420 - i * 46; return <path d={`M-1800 ${y}H240A${r} ${r} 0 0 0 ${x} 420V-300`} stroke={colors[i]} />; })}</g>
-    <rect x="200" y="380" width="120" height="120" rx="8" transform="rotate(45 260 440)" fill="var(--dot)" />
+  <svg class="flip art" viewBox="0 0 600 760" fill="none" aria-hidden="true">
+    <g stroke-width="28">{ring.map((i) => { const y = 716 - i * 33, x = 556 - i * 33, r = 420 - i * 33; return <path d={`M-2600 ${y}H136A${r} ${r} 0 0 0 ${x} 296V-900`} stroke={colors[i]} />; })}</g>
+    <rect x="150" y="250" width="110" height="110" rx="7" transform="rotate(45 205 305)" fill="var(--dot)" />
   </svg>
   <div class="wrap">
     <h2 class="settle">{s.title}</h2>
     <form data-brief data-email={contact.email ?? ''} data-t={JSON.stringify({ title: s.briefTitle, file: s.file, copied: s.copied, failed: s.failed, copy: s.copy })}>
       <p class="lead">{s.lead}</p>
-      <p class="mad">{fields.map((f, i) => <Fragment><span class="nb">{i === 2 ? <span class="glue">{f.before}</span> : f.before + ' '}<select id={`f-${f.id}`} name={f.id} aria-label={f.label}>{f.options.map((o) => <option>{o}</option>)}</select>{i === 2 && s.end}</span>{' '}</Fragment>)}</p>
+      <p class="mad">{fields.map((f, i) => <Fragment><span class="nb">{i === 2 ? f.before : f.before + ' '}<select id={`f-${f.id}`} name={f.id} aria-label={f.label}>{f.options.map((o) => <option>{o}</option>)}</select>{['', s.sep, s.end][i]}</span>{' '}</Fragment>)}</p>
       <label for="f-note">{s.note}</label>
       <textarea id="f-note" name="note" rows="2" placeholder={s.placeholder}></textarea>
       <div class="go">
@@ -35,35 +35,34 @@ const colors = ['var(--ink)', 'var(--white)', 'var(--line-desktop)', 'var(--line
   </div>
 </section>
 <style>
-  .start { position: relative; overflow: clip; background: var(--field-blue); color: var(--white); padding-block: var(--section); --focus: var(--white); }
-  .art { position: absolute; inset-block: 0; inset-inline-end: 0; height: 100%; width: min(48.6%, 50rem); overflow: visible; }
+  .start { position: relative; overflow: clip; background: var(--field-blue); color: var(--white); padding-block: var(--section) 15rem; --focus: var(--white); }
+  .art { position: absolute; inset-block-end: 0; inset-inline-end: 0; width: 37.5rem; height: 47.5rem; overflow: visible; }
   .wrap { position: relative; }
   h2 { max-width: 11em; font-size: clamp(2.3rem, 1.4rem + 3.4vw, 5rem); }
   form { max-width: 42rem; margin-block-start: clamp(2rem, 4vw, 3.5rem); background: var(--white); color: var(--ink); padding: clamp(1.4rem, 3vw, 2.75rem); --focus: var(--line-web); }
   .lead { color: var(--slate); }
-  .mad { font-size: clamp(1.35rem, 1.05rem + 1.3vw, 2.05rem); font-weight: 500; line-height: 1.75; margin-block: 0.75rem 1.5rem; text-wrap: wrap; }
+  .mad { font-size: clamp(1.2rem, 0.95rem + 1.3vw, 2.05rem); font-weight: 500; line-height: 1.75; margin-block: 0.75rem 1.5rem; text-wrap: wrap; }
   .nb { display: inline-block; max-width: 100%; }
-  .glue { margin-inline-end: 0.25em; }
   select { appearance: none; max-width: 100%; border: 0; border-block-end: 3px solid var(--line-web); border-radius: 0; padding-block: 0; padding-inline: 0 1.1em; font-weight: 600; line-height: 1.4; color: var(--line-web); cursor: pointer; field-sizing: content; text-overflow: ellipsis;
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%233157ee' stroke-width='2'%3E%3Cpath d='M2 4l4 4 4-4'/%3E%3C/svg%3E") right 0.1em center / 0.6em no-repeat; }
   :global([dir='rtl']) select { background-position: left 0.1em center; }
   select:hover { border-color: var(--dot); }
   option { font-size: 1rem; font-weight: 400; color: var(--ink); }
   label { font-weight: 500; }
-  textarea { display: block; width: 100%; margin-block-start: 0.5rem; padding: 0.8rem 1rem; border: var(--stroke) solid #8490a6; border-radius: var(--r-ui); background: var(--white); resize: vertical; min-height: 5.5rem; }
+  textarea { display: block; width: 100%; margin-block-start: 0.5rem; padding: 0.8rem 1rem; border: var(--stroke) solid #8490a6; border-radius: var(--r-ui); background: var(--white); resize: vertical; min-height: 7.5rem; }
   textarea::placeholder { color: var(--slate); opacity: 1; }
   .go { display: flex; flex-wrap: wrap; gap: 0.75rem 1.75rem; margin-block-start: 1.4rem; }
   .btn.ink:hover { background: var(--line-web); color: var(--white); }
   .pending { margin-block-start: 1.1rem; font-size: var(--t-small); color: var(--slate); }
   @media (max-width: 899px) {
-    .art { inset-block: 0 auto; height: 22rem; width: 100%; opacity: 1; }
-    .wrap { padding-block-start: 0; }
-    .start { padding-block-start: 23.5rem; }
-    .art { overflow: visible; }
+    form { max-width: none; }
+    /* The stem is tucked behind the form, so the sweep emerges from under it */
+    .art { width: 24rem; height: 30.4rem; inset-inline-end: max(0px, calc(var(--gutter) - 0.6rem)); clip-path: inset(0 0 0 -300vw); }
+    :global([dir='rtl']) .art { clip-path: inset(0 0 0 -300vw); }
+    .start { padding-block-end: 23rem; }
   }
   @media (max-width: 599px) {
     .nb { display: block; }
-    .glue { font-size: 1em; }
     .btn { flex: 1 1 100%; }
     .btn.text { flex: 0 1 auto; min-height: 2.75rem; }
   }
