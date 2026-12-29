@@ -2,14 +2,14 @@
 /** One stage. Glass screens take turns as the page scrolls, then join up as one system.
  *  Without motion (or JavaScript) the same panels sit in normal flow, each with its own still. */
 import Button from '../ui/Button.astro';
-import { withBase, type Dict } from '../../i18n';
-interface Props { t: Dict }
-const { t } = Astro.props;
+import { withBase, type Dict, type Lang } from '../../i18n';
+interface Props { lang: Lang; t: Dict }
+const { lang, t } = Astro.props;
 const s = t.story;
-const still = (f: number) => withBase(`/core/still/${String(f).padStart(3, '0')}`);
+const still = (f: number) => withBase(`/core/${lang}/still/${String(f).padStart(3, '0')}`);
 const stops = [32, 42, 52, 62];
 ---
-<section class="story" data-story data-src={withBase('/core')}>
+<section class="story" data-story data-src={withBase(`/core/${lang}`)}>
   <div class="stage">
     <div class="view" aria-hidden="true"><canvas></canvas></div>
     <div class="panel hero on" data-panel>

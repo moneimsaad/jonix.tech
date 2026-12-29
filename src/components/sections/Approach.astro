@@ -1,15 +1,15 @@
 ---
 /** The same screens, one per step: the work, the interfaces, the wiring, the numbers. */
-import { withBase, type Dict } from '../../i18n';
-interface Props { t: Dict }
-const { t } = Astro.props;
+import { withBase, type Dict, type Lang } from '../../i18n';
+interface Props { lang: Lang; t: Dict }
+const { lang, t } = Astro.props;
 const a = t.approach;
 const states = ['42', '32', '62', '52'];
 ---
 <section id="approach" class="app wrap" data-part>
   <h2 class="settle">{a.title}</h2>
   <ol>
-    {a.steps.map((s, i) => <li><img src={withBase(`/core/540/0${states[i]}.webp`)} width="540" height="621" alt="" loading="lazy" /><h3>{s.title}</h3><p>{s.text}</p></li>)}
+    {a.steps.map((s, i) => <li><img src={withBase(`/core/${lang}/540/0${states[i]}.webp`)} width="540" height="621" alt="" loading="lazy" /><h3>{s.title}</h3><p>{s.text}</p></li>)}
   </ol>
 </section>
 <style>

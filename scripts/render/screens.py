@@ -1,8 +1,8 @@
 """Renders the Jonix scene: glass screens that take turns on stage as the page scrolls, then join up as one system.
-Usage: python screens.py <outdir> <width> <samples> <frame,frame|start:end[:step]>   (needs: pip install bpy)"""
+Usage: python screens.py <outdir> <width> <samples> <frame,frame|start:end[:step]> <texture dir from ui.cjs, one language>   (needs: pip install bpy)"""
 import bpy, math, sys, os
 from mathutils import Vector
-OUT, W, SPP, SEL = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), sys.argv[4]
+OUT, W, SPP, SEL, TEX = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), sys.argv[4], os.path.abspath(sys.argv[5])
 H = round(W * 1.15)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 S = bpy.context.scene
@@ -22,10 +22,19 @@ BLUE = mat('blue', '#2a53ea', .55, .3, .4)
 NAVY = mat('navy', '#16233f', .6, .34, .25)
 GLASS = mat('glass', '#eef4ff', rough=.03, trans=1)
 SCREEN = mat('screen', '#0f1a33', rough=.12, coat=1)
-CORE = mat('core', '#ff6a45', rough=.3, emit=.9)
-OPAL = mat('opal', '#d3deff', .1, .22, 1)
-DEEP = mat('deep', '#1c3fd0', .35, .2, 1)
+CORE = mat('core', '#ff6a45', rough=.3, emit=.3)
 SKY = mat('sky', '#a9c0ff', .1, .35, .4)
+
+def img(name, box, glow, rough=.25, coat=.6):
+    """A material showing one interface texture inside box (centre x, centre y, width, height) of the piece's own plane"""
+    m = mat(name, '#ffffff', rough=rough, coat=coat); t = m.node_tree; b = t.nodes['Principled BSDF']
+    i = t.nodes.new('ShaderNodeTexImage'); i.image = bpy.data.images.load(f'{TEX}/{name}.png'); i.extension = 'EXTEND'; c = t.nodes.new('ShaderNodeTexCoord'); p = t.nodes.new('ShaderNodeMapping'); x, y, w, h = box
+    p.inputs['Scale'].default_value = (1 / w, 1 / h, 1); p.inputs['Location'].default_value = (.5 - x / w, .5 - y / h, 0)
+    t.links.new(c.outputs['Object'], p.inputs['Vector']); t.links.new(p.outputs['Vector'], i.inputs['Vector'])
+    if glow < .9: t.links.new(i.outputs['Color'], b.inputs['Base Color'])
+    else: b.inputs['Base Color'].default_value = (0, 0, 0, 1)  # a lit display: colours come from the screen alone
+    t.links.new(i.outputs['Color'], b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value = glow
+    return m
 
 def outline(pts, h, z, m, parent, bevel=.018, closed=True, thick=0):
     """Extruded 2D outline standing on z, or a stroked line when thick is set"""
@@ -68,64 +77,42 @@ def stroke(pts, w):
     return A + B[::-1]
 
 # Every flat piece is drawn in the plane of its screen: x right, y up, z towards the viewer
-# Laptop: keyboard deck, hinged lid, and a website on the screen
+# Laptop: keyboard deck, hinged lid, a shop on the screen, and the code behind it floating off
+KEY = mat('key', '#1a2338', rough=.45, coat=.2); BODY = mat('body', '#c9cfda', 1, .3); PAD = mat('pad', '#d6dbe5', 1, .36); EDGE = mat('edge', '#dfe5f2', rough=.25, coat=.8)
 laptop = group()
-outline(rr(2.9, 1.9, .16), .11, -.11, ALU, laptop, .03)
-outline(rr(2.56, .86, .06, 0, .36), .012, -.004, NAVY, laptop, .003)
+outline(rr(2.94, 1.96, .17), .085, -.085, BODY, laptop, .024)
+outline(rr(2.6, .92, .05, 0, .37), .008, -.004, mat('well', '#aeb6c5', 1, .4), laptop, .002)
 for j in range(4):
-    for i in range(12): outline(rr(.17, .16, .035, (i - 5.5) * .209, .68 - j * .208), .03, .006, CERAMIC if (i, j) != (11, 1) else BLUE, laptop, .008)
-outline(rr(.95, .56, .06, 0, -.5), .012, -.004, CERAMIC, laptop, .004)
-lid = group(laptop); lid.location = (0, .93, .02); lid.rotation_euler = (math.radians(78), 0, 0)
-outline(rr(2.9, 1.92, .16, 0, .96), .07, -.07, ALU, lid, .02)
-outline(rr(2.78, 1.8, .11, 0, .96), .02, -.004, SCREEN, lid, .006)
-ui(rr(2.56, .16, .05, 0, 1.68), .02, .02, NAVY, lid, .05)
-for i, m in enumerate((CORE, SKY, CERAMIC)): ui(ring(.028, -1.18 + i * .09, 1.68, 24), .02, .04, m, lid, .07, .004)
-ui(bar(.9, .06, .1, 1.68), .015, .04, SKY, lid, .07, .004)
-ui(rr(1.32, .84, .07, -.6, 1.1), .03, .02, BLUE, lid, .22)
-for i, (w, m) in enumerate(((.86, CERAMIC), (.62, CERAMIC), (.4, SKY))): ui(bar(w, .085 if i < 2 else .05, -1.12 + w / 2, 1.34 - i * .15), .025, .05, m, lid, .32)
-ui(bar(.34, .13, -.95, .86), .035, .05, CORE, lid, .4, .012)
-for i in range(2): ui(rr(1.12, .38, .06, .7, 1.33 - i * .46), .03, .02, CERAMIC, lid, .16 + i * .12); ui(rr(.24, .24, .05, .3, 1.33 - i * .46), .03, .05, (SKY, BLUE)[i], lid, .22 + i * .12); [ui(bar(w, .045, .5 + w / 2, 1.39 - i * .46 - k * .11), .015, .05, NAVY if k == 0 else SKY, lid, .22 + i * .12, .004) for k, w in enumerate((.6, .42))]
-for i in range(3): ui(rr(.8, .36, .06, -.86 + i * .86, .36), .03, .02, (CERAMIC, SKY, CERAMIC)[i], lid, .1 + i * .06)
-# Code tile: the sign that this is software
-code = group(lid); ui(rr(1.0, .62, .09, -.95, .2), .06, .16, GLASS, code, .55, .02).visible_shadow = False; ui(rr(.92, .54, .07, -.95, .2), .015, .14, OPAL, code, .55, .004)
-for p in ([(-1.2, .32), (-1.32, .2), (-1.2, .08)], [(-1.02, .34), (-1.1, .06)], [(-.92, .32), (-.8, .2), (-.92, .08)]):
-    o = outline(p, 0, .25, BLUE, code, closed=False, thick=.024); POP.append((o, .25, .55))
-for i, (w, m) in enumerate(((.16, CORE), (.1, NAVY))): ui(bar(w, .045, -.72 + w / 2, .27 - i * .13), .02, .22, m, code, .55, .004)
+    for i in range(13): outline(rr(.175, .185, .03, (i - 6) * .197, .72 - j * .213), .016, .003, KEY, laptop, .005)
+outline(rr(1.14, .74, .05, 0, -.52), .008, -.004, PAD, laptop, .002)
+lid = group(laptop); lid.location = (0, .95, .0); lid.rotation_euler = (math.radians(78), 0, 0)
+outline(rr(2.94, 1.96, .13, 0, .98), .045, -.045, BODY, lid, .014)
+outline(rr(2.9, 1.92, .115, 0, .98), .008, -.003, SCREEN, lid, .002)
+outline(rr(2.78, 1.8, .07, 0, .98), .006, .004, img('site', (0, .98, 2.78, 1.8), .95, .16, .35), lid, .001)
+def card(name, w, h, x, y, z, lift, g, glow=.12, r=.06, t=.035): ui(rr(w, h, r, x, y), t, z, img(name, (x, y, w, h), glow), g, lift, .008)
+card('code', 1.06, .65, -1.12, .32, .04, .62, lid, .9, .08)
 
 # Phone
 phone = group()
-outline(rr(.86, 1.74, .17), .1, -.1, ALU, phone, .03)
-outline(rr(.79, 1.67, .14), .015, -.003, SCREEN, phone, .005)
-ui(bar(.2, .05, 0, .74), .01, .012, NAVY, phone, 0, .003)
-ui(rr(.68, .52, .08, 0, .37), .03, .015, BLUE, phone, .16)
-outline_ring = outline(ring(.13, 0, .4), 0, .06, CERAMIC, phone, thick=.018); POP.append((outline_ring, .06, .22))
-for i in range(3): ui(rr(.68, .2, .05, 0, -.03 - i * .25), .025, .015, CERAMIC, phone, .08 + .05 * i); ui(ring(.055, -.24, -.03 - i * .25, 28), .025, .04, (CORE, SKY, BLUE)[i], phone, .1 + .05 * i, .006); ui(bar(.32, .045, .05, -.03 - i * .25), .015, .04, NAVY if i == 0 else SKY, phone, .1 + .05 * i, .004)
-ui(bar(.3, .035, 0, -.77), .01, .012, CERAMIC, phone, 0, .003)
+outline(rr(.87, 1.75, .17), .085, -.085, BODY, phone, .022)
+outline(rr(.845, 1.725, .16), .008, -.003, SCREEN, phone, .002)
+outline(rr(.79, 1.67, .135), .006, .004, img('app', (0, 0, .79, 1.67), .95, .16, .35), phone, .001)
+outline(bar(.22, .06, 0, .765), .004, .01, mat('island', '#05070d', rough=.3), phone, .001)
+card('note', .84, .254, -.12, 1.04, 0, .12, phone, r=.075)
 
-# Operations: a board where one task is on its way to the next column
+# Operations: a board where one order is on its way to the next column
 board = group()
-slab(2.32, 1.86, .2, OPAL, board)
-for c, x in enumerate((-.7, 0, .7)):
-    ui(bar(.36, .07, x - .1, .7), .025, 0, (SKY, BLUE, NAVY)[c], board, .02); ui(rr(.62, 1.36, .08, x, -.1), .02, 0, NAVY if c == 1 else CERAMIC, board, .04)
-def card(x, y, m, dot, lift):
-    ui(rr(.52, .34, .06, x, y), .04, .02, m, board, lift, .012); ui(ring(.05, x - .16, y + .06, 28), .02, .06, dot, board, lift, .005)
-    for k, w in enumerate((.24, .34)): ui(bar(w, .035, (x - .06 + w / 2) if k == 0 else x, y + .06 - k * .13), .012, .06, SKY if m is not SKY else CERAMIC, board, lift, .003)
-card(-.7, .37, BLUE, CERAMIC, .14); card(-.7, -.05, SKY, NAVY, .2); card(-.7, -.47, BLUE, CERAMIC, .2)
-card(0, .37, CERAMIC, BLUE, .16); card(0, -.47, CERAMIC, CORE, .12)
-card(.7, .37, SKY, BLUE, .16); card(.7, -.05, BLUE, CERAMIC, .2)
-card(.34, -.12, CERAMIC, CORE, .62)
-ui(ring(.13, .7, -.5, 40), .04, .02, BLUE, board, .12, .01); o = outline([(.64, -.5), (.685, -.55), (.765, -.455)], 0, .075, CERAMIC, board, closed=False, thick=.015); POP.append((o, .075, .12))
+slab(2.34, 1.88, .2, img('board', (0, 0, 2.24, 1.78), .3, .5, .1), board)
+FLIP = -1 if TEX.endswith('ar') else 1  # columns run in reading direction
+for n, c, y in ((1, 0, .28), (2, 0, -.12), (3, 0, -.52), (4, 1, .28), (6, 2, .28), (7, 2, -.12)): card(f'c{n}', .58, .348, FLIP * (c - 1) * .71, y, .012, .09, board)
+card('c5', .6, .36, FLIP * .1, -.44, .012, .34, board)
 
 # Data: a dashboard whose values stand up from the glass
 dash = group()
-slab(2.4, 1.8, .2, DEEP, dash)
-for i, v in enumerate((.3, .46, .4, .66, .58, .86)):
-    ui(rr(.13, v, .04, -.92 + i * .2, -.66 + v / 2), .1, 0, CORE if i == 5 else CERAMIC if i % 2 else SKY, dash, .12 + i * .08, .014)
+slab(2.42, 1.82, .2, img('dash', (0, 0, 2.32, 1.72), .4, .5, .1), dash)
 def arc(r, a, b, x, y, w): return stroke([(x + r * math.sin(t), y + r * math.cos(t)) for t in [math.radians(a + (b - a) * k / 40) for k in range(41)]], w)
-for a, b, m, l in ((0, 215, CERAMIC, .26), (222, 300, SKY, .14), (307, 353, CORE, .42)): ui(arc(.3, a, b, .72, .36, .14), .08, 0, m, dash, l, .014)
-o = outline([(-.95, .3), (-.72, .46), (-.5, .38), (-.26, .6), (-.05, .52), (.16, .72)], 0, .05, CERAMIC, dash, closed=False, thick=.022); POP.append((o, .05, .2))
-o = outline(ring(.05, .16, .72, 32), .06, .03, CORE, dash, .012); POP.append((o, o.location.z, .2))
-for i in range(3): ui(rr(.66, .17, .05, .72, -.2 - i * .23), .03, 0, CERAMIC, dash, .08); ui(bar((.5, .34, .42)[i], .05, .45 + (.5, .34, .42)[i] / 2, -.2 - i * .23), .015, .03, (BLUE, SKY, BLUE)[i], dash, .08, .004)
+for i, v in enumerate((.3, .42, .38, .58, .66, .86)): ui(rr(.125, v, .035, -.95 + i * .21, -.66 + v / 2), .07, .004, CORE if i == 5 else SKY, dash, .04 + i * .03, .014)
+for a, b, m, l in ((0, 196, CERAMIC, .1), (203, 290, SKY, .06), (297, 353, CORE, .16)): ui(arc(.25, a, b, .7, .16, .115), .06, .004, m, dash, l, .014)
 
 # Integration: the mark, wired to what it connects
 hub = group()
@@ -157,8 +144,7 @@ def area(loc, size, power, color=(1, 1, 1), target=(0, 0, .8)):
     d = bpy.data.lights.new('a', 'AREA'); d.shape = 'RECTANGLE'; d.size, d.size_y = size; d.energy = power; d.color = color
     o = bpy.data.objects.new('a', d); o.location = loc; o.rotation_euler = (Vector(target) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler(); S.collection.objects.link(o); return o
 area((-4.5, -2.5, 6), (4, 4), 400); area((5, -3.5, 3.2), (1.4, 5), 190, (.86, .92, 1)); area((1.5, 5.5, 4.5), (6, 2), 260); area((-5, 3, 1.5), (1, 4), 150, (.8, .88, 1))
-w = bpy.data.worlds.new('w'); S.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (.86, .9, 1, 1); w.node_tree.nodes['Background'].inputs[1].default_value = .42
-bpy.ops.mesh.primitive_plane_add(size=40, location=(0, 0, -.42)); fl = bpy.context.object; fl.visible_camera = fl.visible_transmission = fl.visible_shadow = False; fl.data.materials.append(mat('floor', '#ffffff', rough=.9))  # bounce light only; the page draws the shadow
+w = bpy.data.worlds.new('w'); S.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (.86, .9, 1, 1); w.node_tree.nodes['Background'].inputs[1].default_value = .5
 
 cam = bpy.data.cameras.new('cam'); cam.lens = 85; cam.sensor_width = 36; cam.sensor_fit = 'HORIZONTAL'; co = bpy.data.objects.new('cam', cam); S.collection.objects.link(co); S.camera = co
 S.render.engine = 'CYCLES'; C = S.cycles; C.samples = SPP; C.use_denoising = True; C.denoiser = 'OPENIMAGEDENOISE'; C.max_bounces = 14; C.transmission_bounces = 14; C.caustics_reflective = C.caustics_refractive = False; C.use_adaptive_sampling = True; C.adaptive_threshold = .05
@@ -182,7 +168,7 @@ POSE = {
     laptop: [(0, .05, 0, 0, 0, 0, 1), (32, -.32, 0, .05, 14, 0, 1), (43, -.3, 0, 5.2, 26, 0, 1), (44, 0, 0, -4.5, -24, 0, 1), (62, 0, 0, -4.5, -24, 0, 1), (76, 0, 0, 0, 0, 0, 1)],
     phone: [(0, 1.5, -1.0, .66, 14, 6, 1), (32, 1.3, -1.05, .8, 24, 4, 1), (43, 1.3, -1, 6.2, 40, 4, 1), (44, 1.5, -1, -3.9, -10, 4, 1), (62, 1.5, -1, -3.9, -10, 4, 1), (76, 1.66, -.95, .5, 10, 6, 1)],
     board: [(0, 1.02, .7, 2.6, 6, 0, .8), (24, 1.4, .7, 6.2, 30, 0, .8), (26, 0, 0, -4.4, -34, 0, 1.3), (32, 0, 0, -4.4, -34, 0, 1.3), (42, 0, 0, 1.05, -4, 16, 1.3), (53, 0, 0, 5.2, 30, 0, 1.3), (62, 1.6, .9, 6, 10, 0, .8), (76, 1.46, .95, 2.74, 0, 0, .78)],
-    dash: [(0, -1.04, .75, 2.52, -4, 0, .8), (24, -1.3, .75, 6, -26, 0, .8), (26, 0, 0, -4.4, 66, 0, 1.3), (42, 0, 0, -4.4, 66, 0, 1.3), (52, 0, 0, 1.05, 46, 14, 1.25), (63, 0, 0, 5.2, 10, 0, 1.25), (64, -1.6, .9, 6, -10, 0, .8), (76, -1.46, .95, 2.74, 0, 0, .78)],
+    dash: [(0, -1.04, .75, 2.52, -4, 0, .8), (24, -1.3, .75, 6, -26, 0, .8), (26, 0, 0, -4.4, -52, 0, 1.3), (42, 0, 0, -4.4, -52, 0, 1.3), (52, 0, 0, 1.05, -10, 15, 1.25), (63, 0, 0, 5.2, 10, 0, 1.25), (64, -1.6, .9, 6, -10, 0, .8), (76, -1.46, .95, 2.74, 0, 0, .78)],
     hub: [(0, -1.3, -1.2, .42, 0, 8, .56), (18, -1.6, -1.1, -2.6, -30, 0, .56), (26, 0, 0, -4.6, -30, 0, 1.05), (52, 0, 0, -4.6, -30, 0, 1.05), (62, 0, 0, 1.05, 2, 10, 1.05), (70, 0, .9, 3.1, 0, 0, .56), (76, 0, .9, 2.74, 0, 0, .5)],
 }
 #      frame azimuth elevation distance look-at-height
@@ -207,7 +193,7 @@ for f in frames:
         lay(w, Vector((0, 0, -.34)), Vector((x * k, y * k, -.12)), Vector((x * k * .9, 0, 0)), Vector((0, -y * k * .5, 0)))
     bpy.context.view_layer.update()
     k = ease((f - 70) / 6); at = lambda g, *v: g.matrix_world @ Vector(v)
-    h = at(hub, 0, 0, -.34); far = [(at(dash, 1.1, 0, -.05), (-.2, 0, 0), (.2, 0, 0)), (at(board, -1.05, 0, -.05), (.2, 0, 0), (-.2, 0, 0)), (at(lid, 0, 1.9, -.04), (0, 0, -.3), (0, 0, .3)), (at(phone, .1, .86, -.05), (.4, 0, 0), (0, 0, .3))]
+    h = at(hub, 0, 0, -.34); far = [(at(dash, 1.16, 0, -.1), (-.2, 0, 0), (.2, 0, 0)), (at(board, -1.12, 0, -.1), (.2, 0, 0), (-.2, 0, 0)), (at(lid, 0, 1.94, -.03), (0, 0, -.3), (0, 0, .3)), (at(phone, .37, .8, -.05), (.4, 0, 0), (0, 0, .3))]
     for o, (p, na, nb) in zip(long, far): o.hide_render = k < .02; o_h = at(lid, 1.42, 1.62, -.04) if o is long[3] else h; lay(o, o_h, o_h.lerp(p, k), Vector(na), Vector(nb) * k)
     az, el, dist, look = key(CAM, f)
     az, el = math.radians(az - 90), math.radians(el)

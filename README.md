@@ -21,7 +21,7 @@ npm run capture   # share images and screenshots (same needs)
 | `src/components/sections` | One file per homepage section |
 | `src/scripts/story.ts` | Maps scroll position to rendered frames |
 | `public/core` | The rendered scene: stills and scroll frames |
-| `scripts/render` | The Blender scene (`screens.py`) and WebP encoder (`encode.py`) that produce `public/core` |
+| `scripts/render` | The screen interfaces (`ui.html`, `ui.cjs`), the Blender scene (`screens.py`) and WebP encoder (`encode.py`) that produce `public/core` |
 | `src/scripts` | Browser behaviour, one module per feature |
 | `docs/` | Delivery report, screenshots, test output |
 

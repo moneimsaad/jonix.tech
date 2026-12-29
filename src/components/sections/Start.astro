@@ -1,8 +1,8 @@
 ---
 import { contact } from '../../lib/site';
-import { withBase, type Dict } from '../../i18n';
-interface Props { t: Dict }
-const { t } = Astro.props;
+import { withBase, type Dict, type Lang } from '../../i18n';
+interface Props { lang: Lang; t: Dict }
+const { lang, t } = Astro.props;
 const s = t.start;
 const fields = [
   { id: 'need', label: s.needLabel, options: s.needs, before: s.s1 },
@@ -11,7 +11,7 @@ const fields = [
 ];
 ---
 <section id="start" class="start" data-part>
-  <img class="art" src={withBase('/core/still/076-1400.webp')} width="1400" height="1610" alt="" loading="lazy" />
+  <img class="art" src={withBase(`/core/${lang}/still/076-1400.webp`)} width="1400" height="1610" alt="" loading="lazy" />
   <div class="wrap">
     <h2 class="settle">{s.title}</h2>
     <form data-brief data-email={contact.email ?? ''} data-t={JSON.stringify({ title: s.briefTitle, file: s.file, copied: s.copied, failed: s.failed, copy: s.copy })}>
