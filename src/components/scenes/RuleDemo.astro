@@ -1,0 +1,26 @@
+---
+import type { Dict } from '../../i18n';
+interface Props { t: Dict }
+const { t } = Astro.props;
+const d = t.solutions.dashboards;
+---
+<div class="rule" data-rule data-days={JSON.stringify(d.days)} data-result={d.result} data-none={d.none}>
+  <p class="say">{d.rule[0]} <output>40</output> {d.rule[1]}</p>
+  <input class="slide" type="range" min="10" max="90" step="5" value="40" aria-label={d.range} />
+  <figure>
+    <svg role="img" aria-label={d.chart} fill="none"></svg>
+    <figcaption><span class="cap">{d.chart}</span><strong role="status"></strong></figcaption>
+  </figure>
+</div>
+<style>
+  .rule { margin-block-start: 1.75rem; flex: 1; display: flex; flex-direction: column; }
+  .say { font-size: clamp(1.15rem, 1rem + 0.8vw, 1.6rem); font-weight: 500; line-height: 1.5; }
+  output { display: inline-block; min-width: 2.2em; text-align: center; font-weight: 600; background: var(--field-sky); padding-inline: 0.35em; border-radius: 0.3em; font-variant-numeric: tabular-nums; }
+  .slide { max-width: 26rem; }
+  figure { margin-block-start: auto; padding-block-start: 1rem; }
+  svg { width: 100%; height: 14rem; overflow: visible; }
+  figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1.5rem; margin-block-start: 0.6rem; }
+  .cap { color: var(--slate); }
+  strong { font-weight: 600; }
+  strong::before { content: ''; display: inline-block; width: 0.7em; height: 0.7em; margin-inline-end: 0.7em; background: var(--dot); rotate: 45deg; }
+</style>

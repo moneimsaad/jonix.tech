@@ -1,0 +1,73 @@
+@font-face {
+  font-family: 'Readex Pro';
+  src: url('../assets/fonts/readex-pro-arabic-wght-normal.woff2') format('woff2');
+  font-weight: 160 700;
+  font-display: swap;
+  unicode-range: U+60C, U+61B, U+61F, U+621-63A, U+640-656, U+660-671, U+6A1, U+6A4, U+6BA, U+FD3E-FD3F;
+}
+@font-face {
+  font-family: 'Readex Pro';
+  src: url('../assets/fonts/readex-pro-latin-wght-normal.woff2') format('woff2');
+  font-weight: 160 700;
+  font-display: swap;
+  unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201E, U+2022, U+2026, U+2039-203A, U+20AC, U+2122;
+}
+/* Metric-matched fallback keeps the swap from shifting the layout */
+@font-face {
+  font-family: 'Readex Fallback';
+  src: local('Arial'), local('Liberation Sans');
+  size-adjust: 112%;
+  ascent-override: 89.3%;
+  descent-override: 22.3%;
+  line-gap-override: 0%;
+}
+
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 1rem);
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--ink);
+  font: 400 var(--t-body) / var(--lh-body) var(--font);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2, h3 { font-weight: var(--w-title); line-height: var(--lh-tight); letter-spacing: var(--track); text-wrap: balance; }
+h2 { font-size: var(--t-h2); }
+h3 { font-size: var(--t-h3); }
+p { text-wrap: pretty; }
+a { color: inherit; }
+svg { display: block; }
+button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--focus, var(--blue-focus, #3157ee)); outline-offset: 3px; border-radius: 4px; }
+::selection { background: var(--line-desktop); color: var(--ink); }
+
+.wrap { padding-inline: var(--gutter); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: fixed; inset-block-start: 0.75rem; inset-inline-start: 0.75rem; z-index: 100; background: var(--ink); color: var(--white); padding: 0.75rem 1.25rem; border-radius: var(--r-pill); transform: translateY(-200%); }
+.skip:focus { transform: none; }
+/* Directional drawings are authored left-to-right and mirrored for Arabic. Interfaces and logos never are. */
+[dir='rtl'] .flip { transform: scaleX(-1); }
+
+/* The dot */
+.dot { display: inline-block; width: 0.75em; height: 0.75em; background: var(--dot); transform: rotate(45deg); border-radius: 0.08em; }
+
+/* Sections settle into place as they enter. Content is never hidden. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .settle { animation: settle linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+    @keyframes settle { from { translate: 0 3.5rem; } }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+}

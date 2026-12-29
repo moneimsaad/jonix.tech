@@ -1,0 +1,69 @@
+---
+/** One drawing across four steps: the same five lines go from tangled, to planned, to built, to a loop that keeps going. */
+import { LINES, lineColor } from '../../lib/lines';
+import type { Dict } from '../../i18n';
+interface Props { t: Dict }
+const { t } = Astro.props;
+const a = t.approach;
+const Y = LINES.map((_, i) => 250 - i * 24);
+const tangle = [
+  'M-20 40C120 20 80 260 190 230S300 20 210 40S90 200 250 180S380 60 330 40S300 250 400 250',
+  'M-20 120C80 260 210 260 230 130S110 10 90 110S230 290 310 200S360 226 400 226',
+  'M-20 200C60 20 170 10 260 90S200 270 130 190S280 20 340 110S320 202 400 202',
+  'M-20 260C100 250 60 60 160 70S330 120 280 200S120 240 180 130S330 178 400 178',
+  'M-20 80C60 90 140 150 200 170S340 260 320 140S180 60 230 120S340 154 400 154',
+];
+const cy = 106;
+const parts = [
+  { w: 4, d: (i: number) => tangle[i] },
+  { w: 4, d: (i: number) => `M400 ${Y[i]}H800` },
+  { w: 20, d: (i: number) => `M800 ${Y[i]}H1200` },
+  { w: 20, d: (i: number) => { const r = Y[i] - cy; return `M1200 ${Y[i]}H1400A${r} ${r} 0 1 0 1399.9 ${Y[i]}H1700`; } },
+];
+---
+<section id="approach" class="app">
+  <h2 class="wrap settle">{a.title}</h2>
+  <ol>
+    {a.steps.map((s, n) => (
+      <li>
+        <svg class="flip" viewBox={`${n * 400} -52 400 330`} preserveAspectRatio="none" aria-hidden="true" fill="none">
+          {n === 1 && <g class="grid" stroke="var(--line-desktop)" stroke-width="1">{Array.from({ length: 8 }, (_, i) => <path d={`M${425 + i * 50} -20V275`} />)}{Array.from({ length: 6 }, (_, i) => <path d={`M400 ${-14 + i * 50}H800`} />)}</g>}
+          <g stroke-width={parts[n].w}>{LINES.map((id, i) => <path class="stroke" pathLength="1" d={parts[n].d(i)} stroke={n < 2 && id === 'mobile' ? '#8fd6c5' : lineColor(id)} />)}</g>
+          {n === 1 && <g fill="var(--cloud)" stroke="var(--ink)" stroke-width="3">{[[475, 0], [625, 1], [525, 2], [725, 3], [575, 4]].map(([x, i]) => <circle cx={x} cy={Y[i]} r="8" />)}</g>}
+          {n === 2 && <g stroke="var(--ink)" stroke-width="3">{[900, 1025, 1150].map((x) => <g><path d={`M${x} 262V120`} /><circle cx={x} cy="100" r="20" fill="var(--cloud)" /><path d={`M${x - 8} 100l6 6 11-12`} /></g>)}</g>}
+          {n === 3 && <rect x="1383" y={cy - 17} width="34" height="34" rx="3" transform={`rotate(45 1400 ${cy})`} fill="var(--dot)" />}
+        </svg>
+        <div class="txt"><h3>{s.title}</h3><p>{s.text}</p><p class="out"><span>{a.get}</span> <b>{s.out}</b></p></div>
+      </li>
+    ))}
+  </ol>
+</section>
+<style>
+  .app { background: var(--cloud); padding-block: var(--section); overflow: clip; }
+  h2 { max-width: calc(13em + var(--gutter) * 2); }
+  ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-block-start: clamp(1.5rem, 4vw, 4rem); }
+  li svg { width: calc(100% + 1px); aspect-ratio: 400 / 330; height: auto; }
+  .txt { padding: 1.75rem 1.75rem 0; }
+  li:first-child .txt { padding-inline-start: var(--gutter); }
+  li:last-child .txt { padding-inline-end: var(--gutter); }
+  .txt p { color: var(--slate); margin-block-start: 0.6rem; max-width: 24em; }
+  .txt .out { margin-block-start: 1.1rem; padding-block-start: 0.9rem; border-block-start: var(--stroke) solid var(--ink); }
+  .out b { display: block; color: var(--ink); font-weight: 600; }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .stroke { stroke-dasharray: 1 1; animation: ink linear both; animation-timeline: view(); animation-range: entry 10% cover 42%; }
+      @keyframes ink { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+      @media (min-width: 900px) { li:nth-child(2) .stroke { animation-range: entry 40% cover 46%; } li:nth-child(3) .stroke { animation-range: entry 60% cover 50%; } li:nth-child(4) .stroke { animation-range: entry 80% cover 55%; } }
+    }
+  }
+  @media (max-width: 1199px) and (min-width: 600px) {
+    ol { grid-template-columns: 1fr 1fr; row-gap: 3.5rem; }
+    li:nth-child(odd) .txt { padding-inline-start: var(--gutter); }
+    li:nth-child(even) .txt { padding-inline-end: var(--gutter); }
+  }
+  @media (max-width: 599px) {
+    ol { grid-template-columns: minmax(0, 1fr); row-gap: 2.5rem; }
+    li svg { aspect-ratio: 400 / 250; }
+    .txt.txt { padding: 1.25rem var(--gutter) 0; }
+  }
+</style>

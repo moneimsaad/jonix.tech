@@ -1,0 +1,42 @@
+---
+import '../styles/tokens.css';
+import '../styles/base.css';
+import arabic from '../assets/fonts/readex-pro-arabic-wght-normal.woff2?url';
+import latin from '../assets/fonts/readex-pro-latin-wght-normal.woff2?url';
+import { dirOf, pathOf, type Dict, type Lang } from '../i18n';
+interface Props { lang: Lang; t: Dict }
+const { lang, t } = Astro.props;
+const abs = (p: string) => new URL(p, Astro.site).href;
+const og = abs(`/og-${lang}.png`);
+const ld = { '@context': 'https://schema.org', '@type': 'Organization', name: 'Jonix Tech', alternateName: 'جونيكس تك', url: abs('/'), description: t.meta.description };
+---
+<!doctype html>
+<html lang={lang} dir={dirOf(lang)}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t.meta.title}</title>
+    <meta name="description" content={t.meta.description} />
+    {lang === 'ar' && (
+      <script is:inline>try { if (localStorage.getItem('jonix-lang') === 'en') location.replace('/en/' + location.hash); } catch {}</script>
+    )}
+    <link rel="canonical" href={abs(pathOf(lang))} />
+    <link rel="alternate" hreflang="ar" href={abs('/')} />
+    <link rel="alternate" hreflang="en" href={abs('/en/')} />
+    <link rel="alternate" hreflang="x-default" href={abs('/')} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={t.meta.siteName} />
+    <meta property="og:title" content={t.meta.title} />
+    <meta property="og:description" content={t.meta.description} />
+    <meta property="og:url" content={abs(pathOf(lang))} />
+    <meta property="og:locale" content={lang === 'ar' ? 'ar_AR' : 'en_US'} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" as="font" type="font/woff2" href={lang === 'ar' ? arabic : latin} crossorigin />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(ld)} />
+  </head>
+  <body><slot /></body>
+</html>

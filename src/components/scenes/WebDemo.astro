@@ -1,0 +1,59 @@
+---
+import type { Dict } from '../../i18n';
+interface Props { t: Dict }
+const { t } = Astro.props;
+const w = t.solutions.web;
+const furniture = [
+  { bg: 'var(--field-mint)', art: '<path d="M30 14h40l-4 36H34z" fill="var(--line-web)"/><path d="M24 48h52v10H24z" fill="var(--ink)"/><path d="M29 58l-5 28M71 58l5 28" stroke="var(--ink)" stroke-width="5"/>' },
+  { bg: 'var(--field-coral)', art: '<path d="M34 14h32l14 32H20z" fill="var(--white)"/><path d="M50 46v38M32 86h36" stroke="var(--ink)" stroke-width="5"/>' },
+  { bg: 'var(--cloud)', art: '<path d="M12 40h76v10H12z" fill="var(--line-dashboards)"/><path d="M24 50l-6 36M76 50l6 36" stroke="var(--ink)" stroke-width="5"/><circle cx="60" cy="31" r="9" fill="var(--dot)"/>' },
+];
+---
+<div class="web-demo" data-resize>
+  <div class="track">
+    <div class="browser" aria-hidden="true">
+      <div class="bar"><i></i><i></i><i></i></div>
+      <div class="site">
+        <div class="snav"><b class="dot"></b><span class="full">{w.nav.map((n) => <span>{n}</span>)}</span><span class="mini"><i></i><i></i></span></div>
+        <div class="shero"><div><strong>{w.headline}</strong><em>{w.cta}</em></div>
+          <svg viewBox="0 0 200 130" fill="none"><circle cx="150" cy="36" r="24" fill="var(--dot)" /><path d="M22 62q0-18 18-18h100q18 0 18 18v18H22z" fill="var(--line-web)" /><rect x="10" y="66" width="28" height="40" rx="9" fill="var(--ink)" /><rect x="142" y="66" width="28" height="40" rx="9" fill="var(--ink)" /><rect x="34" y="78" width="112" height="28" rx="4" fill="var(--line-desktop)" /><path d="M0 118h200" stroke="var(--ink)" stroke-width="3" /><path d="M24 106v12M156 106v12" stroke="var(--ink)" stroke-width="5" /></svg>
+        </div>
+        <div class="sgrid">{furniture.map((f, i) => <div style={`background:${f.bg}`}><svg viewBox="0 0 100 100" fill="none" set:html={f.art} /><span>{w.items[i]}</span></div>)}</div>
+      </div>
+    </div>
+  </div>
+  <div class="ctl"><input class="slide" type="range" min="0" max="100" value="100" aria-label={w.range} data-sizes={JSON.stringify(w.sizes)} aria-valuetext={w.sizes[2]} /><ul aria-hidden="true">{w.sizes.map((s, i) => <li class:list={{ on: i === 2 }}>{s}</li>)}</ul></div>
+</div>
+<style>
+  .web-demo { margin-block-start: 1.75rem; flex: 1; display: flex; flex-direction: column; }
+  .track { height: 25rem; }
+  .browser { --p: 1; width: calc(13.5rem + (100% - 13.5rem) * var(--p)); height: 100%; background: var(--white); border: var(--stroke) solid var(--ink); border-radius: var(--r-ui); overflow: hidden; container-type: inline-size; display: flex; flex-direction: column; }
+  .bar { display: flex; gap: 0.4rem; padding: 0.6rem 0.8rem; border-block-end: var(--stroke) solid var(--ink); }
+  .bar i { width: 0.55rem; height: 0.55rem; border-radius: 50%; border: var(--stroke) solid var(--ink); }
+  .site { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+  .snav { display: flex; align-items: center; justify-content: space-between; padding: 0.7rem 1.1rem; font-size: 0.85rem; }
+  .snav .full { display: flex; gap: 1.4rem; }
+  .snav .mini { display: none; gap: 4px; }
+  .snav .mini i { width: 16px; height: 2px; background: var(--ink); }
+  .shero { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; gap: 1rem; padding-inline: 1.1rem; background: var(--field-sky); margin-inline: 1.1rem; }
+  .shero strong { display: block; font-size: clamp(1.15rem, 5.2cqi, 2.6rem); font-weight: 600; line-height: 1.2; }
+  .shero em { display: inline-block; margin-block-start: 0.8rem; font-style: normal; font-size: 0.82rem; background: var(--ink); color: var(--white); padding: 0.4rem 0.9rem; border-radius: var(--r-pill); }
+  .shero svg { width: 100%; max-height: 11rem; }
+  .sgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.7rem; padding: 0.7rem 1.1rem 1.1rem; }
+  .sgrid div { display: flex; align-items: center; justify-content: space-between; padding: 0.4rem 0.9rem; font-size: 0.85rem; }
+  .sgrid svg { width: 3.6rem; }
+  @container (max-width: 560px) {
+    .sgrid div:last-child { display: none; }
+    .sgrid { grid-template-columns: 1fr 1fr; }
+  }
+  @container (max-width: 380px) {
+    .snav .full { display: none; } .snav .mini { display: grid; }
+    .shero { grid-template-columns: 1fr; align-content: center; gap: 0.4rem; margin-inline: 0; }
+    .shero svg { order: -1; max-height: 7rem; }
+    .sgrid div { flex-direction: column; padding: 0.5rem; }
+    .sgrid svg { width: 3rem; }
+  }
+  .ctl { margin-block-start: 0.75rem; }
+  .ctl ul { display: flex; justify-content: space-between; font-size: var(--t-small); color: #43506a; }
+  .ctl li.on { color: var(--ink); font-weight: 600; }
+</style>

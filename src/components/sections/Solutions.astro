@@ -1,0 +1,77 @@
+---
+import Button from '../ui/Button.astro';
+import WebDemo from '../scenes/WebDemo.astro';
+import MobileDemo from '../scenes/MobileDemo.astro';
+import DesktopDemo from '../scenes/DesktopDemo.astro';
+import FactoryDemo from '../scenes/FactoryDemo.astro';
+import RuleDemo from '../scenes/RuleDemo.astro';
+import { LINES, lineColor } from '../../lib/lines';
+import type { Dict } from '../../i18n';
+interface Props { t: Dict }
+const { t } = Astro.props;
+const s = t.solutions;
+---
+<section id="solutions" class="solutions">
+  <div class="intro wrap settle"><h2>{s.title}</h2><p>{s.lead}</p></div>
+  <div class="mosaic">
+    <article class="p web"><div class="copy"><h3>{s.web.title}</h3><p>{s.web.text}</p></div><WebDemo t={t} /></article>
+    <article class="p mobile"><div class="copy"><h3>{s.mobile.title}</h3><p>{s.mobile.text}</p></div><MobileDemo t={t} /></article>
+    <article class="p desktop"><div class="copy"><h3>{s.desktop.title}</h3><p>{s.desktop.text}</p></div><DesktopDemo t={t} /></article>
+    <article class="p enterprise"><div class="copy"><h3>{s.enterprise.title}</h3><p>{s.enterprise.text}</p></div><FactoryDemo t={t} /></article>
+    <article class="p dashboards"><div class="copy"><h3>{s.dashboards.title}</h3><p>{s.dashboards.text}</p></div><RuleDemo t={t} /></article>
+    <article class="p custom">
+      <svg class="flip" viewBox="0 0 600 260" preserveAspectRatio="xMinYMid slice" fill="none" aria-hidden="true">
+        <g stroke-width="13">{LINES.map((id, i) => <path d={`M-40 ${26 + i * 52}H150C300 ${26 + i * 52} 300 130 430 130`} stroke={id === 'enterprise' ? 'var(--ink)' : id === 'dashboards' ? 'var(--field-mint)' : id === 'mobile' ? 'var(--white)' : lineColor(id)} />)}</g>
+        <rect class="gem" x="394" y="94" width="72" height="72" rx="4" fill="var(--white)" transform="rotate(45 430 130)" />
+      </svg>
+      <div class="copy"><h3>{s.custom.title}</h3><p>{s.custom.text}</p><Button href="#start" variant="ink" arrow>{s.custom.cta}</Button></div>
+    </article>
+  </div>
+</section>
+<style is:global>
+  .intro { display: grid; grid-template-columns: minmax(0, 13em) minmax(0, 1fr); }
+  .solutions .intro { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem 3rem; padding-block: var(--section) clamp(2rem, 4vw, 4rem); }
+  .solutions .intro h2 { max-width: 13em; flex: 1 1 18em; }
+  .solutions .intro p { font-size: var(--t-lead); color: var(--slate); }
+
+  /* Colour fields butt against each other, edge to edge: a poster, not a card grid */
+  .mosaic { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); --pad: clamp(1.5rem, 3.2vw, 3.75rem); }
+  .p { position: relative; overflow: hidden; display: flex; flex-direction: column; padding: var(--pad); min-height: 34rem; }
+  .p .copy p { color: var(--sub, var(--slate)); margin-block-start: 0.6rem; max-width: 27em; }
+  .p.web, .p.enterprise { grid-column: span 8; }
+  .p.mobile, .p.desktop { grid-column: span 4; }
+  .p.dashboards { grid-column: span 7; }
+  .p.custom { grid-column: span 5; }
+  .p.web { background: var(--field-sky); --sub: #43506a; }
+  .p.mobile { background: var(--field-mint); --sub: #37505a; padding-block-end: 0; }
+  .p.desktop { background: var(--field-blue); color: var(--white); --sub: var(--on-blue-soft); --focus: var(--white); }
+  .p.enterprise { background: var(--cloud); }
+  .p.custom { background: var(--field-coral); --sub: var(--ink); --focus: var(--ink); justify-content: end; }
+  .p.dashboards { background: var(--white); border-block-end: 1px solid var(--rule); }
+  .p.web, .p.mobile, .p.enterprise, .p.dashboards { padding-inline-start: var(--pad); }
+  @media (min-width: 900px) { .p.web, .p.desktop, .p.dashboards { padding-inline-start: var(--gutter); } .p.mobile, .p.enterprise, .p.custom { padding-inline-end: var(--gutter); } }
+  .p.custom > svg { position: absolute; inset-block-start: 0; inset-inline: 0; width: 100%; height: 54%; }
+  .p.custom .gem { transform-box: fill-box; transform-origin: center; transform: rotate(45deg); transition: transform var(--slow) var(--ease); }
+  .p.custom:hover .gem { transform: rotate(135deg) scale(1.12); }
+  .p.custom .btn { margin-block-start: 1.5rem; }
+
+  /* Shared controls: a line with the dot as its handle */
+  .slide { appearance: none; width: 100%; height: 2.75rem; margin: 0; background: linear-gradient(var(--ink), var(--ink)) center / 100% 3px no-repeat; cursor: grab; border-radius: 0; }
+  .slide:active { cursor: grabbing; }
+  .slide::-webkit-slider-thumb { appearance: none; width: 1.7rem; height: 1.7rem; background: var(--dot); border: 3px solid var(--white); border-radius: 4px; rotate: 45deg; transition: scale var(--fast); }
+  .slide::-moz-range-thumb { width: 1.4rem; height: 1.4rem; background: var(--dot); border: 3px solid var(--white); border-radius: 4px; rotate: 45deg; }
+  .slide:hover::-webkit-slider-thumb { scale: 1.15; }
+
+  @media (max-width: 1099px) and (min-width: 700px) {
+    .p.web, .p.enterprise { grid-column: 1 / -1; }
+    .p.mobile, .p.desktop, .p.dashboards, .p.custom { grid-column: span 6; }
+    .p.desktop { order: 0; padding-inline-start: var(--pad); }
+    .p.web, .p.enterprise { padding-inline: var(--gutter); }
+  }
+  @media (max-width: 699px) {
+    .p.p { grid-column: 1 / -1; min-height: 0; padding-inline: var(--gutter); padding-block: 2.5rem; }
+    .p.mobile { padding-block-end: 0; }
+    .p.custom { padding-block-start: 15rem; }
+    .p.custom > svg { height: 13.5rem; }
+  }
+</style>

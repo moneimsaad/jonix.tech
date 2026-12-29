@@ -1,0 +1,10 @@
+---
+/** Symbol: two concentric lines form a J; the diamond in its crook is the dot of the Arabic jeem (ج). */
+interface Props { size?: number | string }
+const { size = 36 } = Astro.props;
+---
+<svg width={size} height={size} viewBox="0 0 40 40" fill="none" aria-hidden="true">
+  <path d="M2 34.5H14A20.5 20.5 0 0 0 34.5 14V2" stroke="var(--line-web)" stroke-width="7" />
+  <path d="M2 25H14A11 11 0 0 0 25 14V2" stroke="var(--line-enterprise)" stroke-width="7" />
+  <rect x="5.4" y="5.4" width="10.2" height="10.2" rx="0.8" transform="rotate(45 10.5 10.5)" fill="var(--dot)" />
+</svg>

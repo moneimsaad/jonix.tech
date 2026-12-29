@@ -1,0 +1,13 @@
+---
+import data from '../../lib/wordmark.json';
+import type { Lang } from '../../i18n';
+interface Props { lang: Lang; class?: string }
+const { lang, class: cls } = Astro.props;
+const { box, path, dots } = data[lang];
+// Only the first letter's dot (j / ج) carries the accent; the rest stay in the ink.
+const accent = lang === 'ar' ? dots.length - 1 : 0;
+---
+<svg class={cls} viewBox={`${box[0]} ${box[1]} ${box[2] - box[0]} ${box[3] - box[1]}`} fill="currentColor" aria-hidden="true">
+  <path d={path} />
+  {dots.map(([x, y, r], i) => <path d={`M${x} ${y - r * 1.12}l${r * 1.12} ${r * 1.12}l${-r * 1.12} ${r * 1.12}l${-r * 1.12} ${-r * 1.12}z`} fill={i === accent ? 'var(--dot)' : 'currentColor'} />)}
+</svg>

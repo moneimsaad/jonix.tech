@@ -1,0 +1,53 @@
+---
+import type { Dict } from '../../i18n';
+interface Props { t: Dict }
+const { t } = Astro.props;
+const m = t.solutions.mobile;
+const icons = ['M4 6h2M9 6h11M4 12h2M9 12h11M4 18h2M9 18h11', 'M6 20V9a4 4 0 0 1 8 0v6a3 3 0 0 0 6 0V4', 'M5 20v-7M12 20V4M19 20v-11'];
+---
+<div class="mob">
+  <div class="device">
+    <span class="ear"></span>
+    <div class="screens">
+      <div class="scr s0">
+        <strong>{m.tabs[0]}</strong>
+        {m.tasks.map((k, i) => <label><input type="checkbox" checked={i === 0} /><span>{k}</span></label>)}
+      </div>
+      <div class="scr s1">
+        <svg viewBox="0 0 240 150" fill="none" aria-hidden="true"><path d="M0 0h240v150H0z" fill="var(--field-sky)" /><path d="M-10 40H250M60-10V160M150-10V160M-10 110H250" stroke="var(--white)" stroke-width="10" /><path d="M24 150V110H150V40H200" stroke="var(--line-web)" stroke-width="7" stroke-linejoin="round" /><rect x="191" y="31" width="18" height="18" rx="2" transform="rotate(45 200 40)" fill="var(--dot)" /></svg>
+        <strong>{m.next}</strong><p>{m.eta}</p>
+      </div>
+      <div class="scr s2">
+        <strong>{m.week}</strong>
+        <svg viewBox="0 0 120 120" fill="none" aria-hidden="true"><circle cx="60" cy="60" r="46" stroke="var(--cloud)" stroke-width="15" /><circle cx="60" cy="60" r="46" pathLength="100" stroke-dasharray="75 100" stroke="var(--line-dashboards)" stroke-width="15" transform="rotate(-90 60 60)" /><text x="60" y="69" text-anchor="middle" font-size="26" font-weight="600" fill="var(--ink)">18</text></svg>
+        <p>{m.weekNote}</p>
+      </div>
+    </div>
+    <fieldset><legend class="sr">{m.tablist}</legend>
+      {m.tabs.map((x, i) => <label><input type="radio" name="app-tab" value={i} checked={i === 0} class="sr" /><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d={icons[i]} /></svg><span>{x}</span></label>)}
+    </fieldset>
+  </div>
+</div>
+<style>
+  .mob { margin-block-start: auto; padding-block-start: 2rem; display: flex; justify-content: center; }
+  .device { width: min(100%, 18.5rem); height: 25rem; background: var(--white); border: 7px solid var(--ink); border-block-end: 0; border-radius: 2.4rem 2.4rem 0 0; padding: 0.8rem 1.1rem 0; display: flex; flex-direction: column; }
+  .ear { width: 4rem; height: 0.35rem; background: var(--ink); border-radius: 1rem; margin: 0 auto 1rem; }
+  .screens { flex: 1; display: grid; }
+  .scr { grid-area: 1 / 1; visibility: hidden; opacity: 0; translate: 0 1rem; transition: opacity var(--mid), translate var(--mid) var(--ease), visibility var(--mid); }
+  .scr strong { display: block; font-size: 1.3rem; font-weight: 600; margin-block-end: 0.6rem; }
+  .scr p { color: var(--slate); }
+  .device:has([value='0']:checked) .s0, .device:has([value='1']:checked) .s1, .device:has([value='2']:checked) .s2 { visibility: visible; opacity: 1; translate: 0; }
+  .s0 label { display: flex; align-items: center; gap: 0.8rem; min-height: 3.5rem; border-block-start: 1px solid var(--rule); cursor: pointer; }
+  .s0 input { appearance: none; flex: none; width: 1.5rem; height: 1.5rem; margin: 0; border: 2px solid var(--ink); border-radius: 0.35rem; cursor: pointer; background: center / 1rem no-repeat; transition: background-color var(--fast); }
+  .s0 input:checked { background-color: var(--ink); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff' stroke-width='2.5'%3E%3Cpath d='M2.5 8.5l3.5 3.5 7.5-8'/%3E%3C/svg%3E"); }
+  .s0 input:checked + span { color: var(--slate); text-decoration: line-through; }
+  .s1 svg { width: calc(100% + 2.2rem); margin-inline: -1.1rem; margin-block-end: 1rem; }
+  .s1 strong { margin: 0; }
+  .s2 svg { width: 9.5rem; margin-inline: auto; }
+  .s2 p { text-align: center; margin-block-start: 0.5rem; }
+  fieldset { border: 0; border-block-start: 1px solid var(--rule); margin: 0 -1.1rem; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); }
+  fieldset label { position: relative; display: grid; justify-items: center; align-content: center; gap: 0.2rem; height: 4.4rem; font-size: 0.8rem; color: var(--slate); cursor: pointer; line-height: 1.2; }
+  fieldset label svg { width: 1.5rem; }
+  fieldset label:has(:checked) { color: var(--line-web); font-weight: 600; }
+  fieldset label:has(:focus-visible) { outline: 3px solid var(--line-web); outline-offset: -4px; border-radius: 0.5rem; }
+</style>
