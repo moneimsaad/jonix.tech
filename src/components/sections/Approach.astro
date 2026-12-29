@@ -4,17 +4,19 @@ import { withBase, type Dict, type Lang } from '../../i18n';
 interface Props { lang: Lang; t: Dict }
 const { lang, t } = Astro.props;
 const a = t.approach;
-const states = ['42', '32', '62', '52'];
+const states = [2, 1, 4, 3]; // stops in the scene
 ---
 <section id="approach" class="app wrap" data-part>
   <h2 class="settle">{a.title}</h2>
   <ol>
-    {a.steps.map((s, i) => <li><img src={withBase(`/core/${lang}/540/0${states[i]}.webp`)} width="540" height="621" alt="" loading="lazy" /><h3>{s.title}</h3><p>{s.text}</p></li>)}
+    {a.steps.map((s, i) => <li><picture><source type="image/avif" srcset={withBase(`/core/${lang}/step/${states[i]}.avif`)} /><img src={withBase(`/core/${lang}/step/${states[i]}.webp`)} width="600" height="690" alt="" loading="lazy" /></picture><h3>{s.title}</h3><p>{s.text}</p></li>)}
   </ol>
 </section>
 <style>
   .app { background: var(--cloud); padding-block: var(--section); }
   ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1.25rem, 3vw, 3.5rem); margin-block-start: 1.5rem; }
+  picture { display: contents; }
+  source { display: none; }
   img { width: 100%; height: auto; }
   h3 { font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.6rem); padding-block-start: 1.1rem; border-block-start: 1px solid #cfd6e3; }
   p { color: var(--slate); margin-block-start: 0.5rem; }

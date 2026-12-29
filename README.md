@@ -19,9 +19,9 @@ npm run capture   # share images and screenshots (same needs)
 | `src/i18n/ar.ts`, `en.ts` | All copy and metadata. `en` is typed against `ar`, so a missing string fails the check |
 | `src/lib/site.ts` | Contact email. While `null`, the page offers copy and download only |
 | `src/components/sections` | One file per homepage section |
-| `src/scripts/story.ts` | Maps scroll position to rendered frames |
-| `public/core` | The rendered scene: stills and scroll frames |
-| `scripts/render` | The screen interfaces (`ui.html`, `ui.cjs`), the Blender scene (`screens.py`) and WebP encoder (`encode.py`) that produce `public/core` |
+| `src/scripts/story.ts` | Plays the scene: scrolling moves the camera, a short clip runs at each stop, and only nearby frames load |
+| `public/core` | The rendered scene (AVIF): `tall` for upright phones and tablets, `wide` for everything else, `still` for finished pictures |
+| `scripts/render` | The screen interfaces (`ui.html`, `ui.cjs`), the Blender scene (`screens.py`) and the encoder (`encode.py`) that produce `public/core` and `src/data/frames.json` |
 | `src/scripts` | Browser behaviour, one module per feature |
 | `docs/` | Delivery report, screenshots, test output |
 

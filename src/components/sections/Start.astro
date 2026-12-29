@@ -1,4 +1,5 @@
 ---
+import Still from '../ui/Still.astro';
 import { contact } from '../../lib/site';
 import { withBase, type Dict, type Lang } from '../../i18n';
 interface Props { lang: Lang; t: Dict }
@@ -11,7 +12,7 @@ const fields = [
 ];
 ---
 <section id="start" class="start" data-part>
-  <img class="art" src={withBase(`/core/${lang}/still/076-1400.webp`)} width="1400" height="1610" alt="" loading="lazy" />
+  <Still class="art" lang={lang} frame={168} alt="" />
   <div class="wrap">
     <h2 class="settle">{s.title}</h2>
     <form data-brief data-email={contact.email ?? ''} data-t={JSON.stringify({ title: s.briefTitle, file: s.file, copied: s.copied, failed: s.failed, copy: s.copy })}>
@@ -31,10 +32,10 @@ const fields = [
 </section>
 <style>
   .start { position: relative; overflow: clip; padding-block: var(--section); }
-  .art { position: absolute; inset-inline-end: 1%; inset-block-start: 50%; translate: 0 -50%; width: min(50%, 54rem); height: auto; }
+  .start :global(.art) { position: absolute; inset-inline-end: 1%; inset-block-start: 50%; translate: 0 -50%; width: min(50%, 54rem); height: auto; }
   .wrap { position: relative; }
   h2 { max-width: 11em; font-size: clamp(2.3rem, 1.4rem + 3.2vw, 4.8rem); }
-  form { max-width: 40rem; margin-block-start: clamp(1.5rem, 3vw, 2.5rem); }
+  form { max-width: min(40rem, 50%); margin-block-start: clamp(1.5rem, 3vw, 2.5rem); }
   .lead { color: var(--slate); }
   .mad { font-size: clamp(1.2rem, 0.95rem + 1.3vw, 2.05rem); font-weight: 500; line-height: 1.75; margin-block: 0.75rem 1.5rem; text-wrap: wrap; }
   .nb { display: inline-block; max-width: 100%; }
@@ -49,9 +50,10 @@ const fields = [
   .go { display: flex; flex-wrap: wrap; gap: 0.75rem 1.75rem; margin-block-start: 1.4rem; }
   .btn.ink:hover { background: var(--blue); color: var(--white); }
   .pending { margin-block-start: 1.1rem; font-size: var(--t-small); color: var(--slate); }
-  @media (max-width: 899px) {
+  @media (orientation: landscape) and (max-width: 1099px) { h2 { font-size: clamp(1.8rem, 0.8rem + 3vw, 3rem); max-width: 9em; } }
+  @media (orientation: portrait), (max-width: 599px) {
     form { max-width: none; }
-    .art { position: static; translate: none; display: block; width: min(76%, 24rem); margin: -3rem auto -1rem; }
+    .start :global(.art) { position: static; translate: none; display: block; width: min(100%, 34rem); margin: -2.5rem auto 1.75rem; }
   }
   @media (max-width: 599px) {
     .nb { display: block; }

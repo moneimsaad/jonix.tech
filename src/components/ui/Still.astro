@@ -1,0 +1,14 @@
+---
+/** One finished picture of the scene: upright framing on portrait screens, wide framing otherwise. */
+import { withBase, type Lang } from '../../i18n';
+interface Props { lang: Lang; frame: number; alt: string; eager?: boolean; class?: string }
+const { lang, frame, alt, eager, class: cls } = Astro.props;
+const at = (view: string, type: string) => withBase(`/core/${lang}/still/${view}-${String(frame).padStart(3, '0')}.${type}`);
+---
+<picture>
+  <source media="(orientation: portrait)" type="image/avif" srcset={at('tall', 'avif')} width="1200" height="1200" />
+  <source media="(orientation: portrait)" type="image/webp" srcset={at('tall', 'webp')} width="1200" height="1200" />
+  <source type="image/avif" srcset={at('wide', 'avif')} width="1400" height="1610" />
+  <img class={cls} src={at('wide', 'webp')} width="1400" height="1610" alt={alt} fetchpriority={eager ? 'high' : undefined} loading={eager ? undefined : 'lazy'} />
+</picture>
+<style>picture { display: contents; } source { display: none; }</style>

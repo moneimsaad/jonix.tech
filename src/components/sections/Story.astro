@@ -2,12 +2,12 @@
 /** One stage. Glass screens take turns as the page scrolls, then join up as one system.
  *  Without motion (or JavaScript) the same panels sit in normal flow, each with its own still. */
 import Button from '../ui/Button.astro';
+import Still from '../ui/Still.astro';
 import { withBase, type Dict, type Lang } from '../../i18n';
 interface Props { lang: Lang; t: Dict }
 const { lang, t } = Astro.props;
 const s = t.story;
-const still = (f: number) => withBase(`/core/${lang}/still/${String(f).padStart(3, '0')}`);
-const stops = [32, 42, 52, 62];
+const stops = [44, 76, 106, 138]; // last frame of each clip, see src/data/frames.json
 ---
 <section class="story" data-story data-src={withBase(`/core/${lang}`)}>
   <div class="stage">
@@ -18,12 +18,12 @@ const stops = [32, 42, 52, 62];
         <p>{s.lead}</p>
         <div class="actions"><Button href="#start" arrow>{s.primary}</Button><Button href="#solutions" variant="text">{s.secondary}</Button></div>
       </div>
-      <img src={`${still(0)}-1400.webp`} srcset={`${still(0)}-700.webp 700w, ${still(0)}-1400.webp 1400w`} sizes="(max-width: 599px) 80vw, (max-width: 899px) 75vw, 60vw" width="1400" height="1610" alt={s.alt} fetchpriority="high" />
+      <Still lang={lang} frame={0} alt={s.alt} eager />
     </div>
     {s.layers.map((l, i) => (
       <div class="panel" data-panel>
         <div class="say"><h2>{l.title}</h2><p>{l.text}</p><ul>{l.items.map((x) => <li>{x}</li>)}</ul></div>
-        <img src={`${still(stops[i])}-700.webp`} width="700" height="805" alt={l.alt} loading="lazy" />
+        <Still lang={lang} frame={stops[i]} alt={l.alt} />
       </div>
     ))}
     <div class="panel end" data-panel><div class="say"><h2>{s.end.title}</h2><p>{s.end.text}</p></div></div>
@@ -39,14 +39,13 @@ const stops = [32, 42, 52, 62];
   .actions { display: flex; flex-wrap: wrap; gap: 0.75rem 1.75rem; margin-block-start: 2.2rem; }
   ul { margin-block-start: 2rem; max-width: 26rem; }
   li { padding-block: 0.8rem; border-block-start: 1px solid #cfd6e3; font-weight: 500; font-size: 1.125rem; }
-  img { display: block; width: 100%; height: auto; }
+  .panel :global(img) { display: block; width: 100%; height: auto; }
 
   /* Still version: panels in flow */
   .view { display: none; }
   .panel { padding-inline: var(--gutter); padding-block: 5rem; display: grid; align-items: center; gap: 2rem; }
   .hero { padding-block-start: calc(var(--header-h) + 3rem); }
   .anchor { position: absolute; inset-block-start: 100vh; }
-  @media (min-width: 900px) { .panel { grid-template-columns: 1fr 1fr; } }
 
   /* Scroll-driven version */
   :global(.live) .story { height: 530svh; }
@@ -57,33 +56,60 @@ const stops = [32, 42, 52, 62];
   :global(.live) .panel .say { translate: 0 1.75rem; transition: translate 0.7s var(--ease); }
   :global(.live) .panel.on { opacity: 1; visibility: visible; }
   :global(.live) .panel.on .say { translate: 0; }
-  :global(.live) .panel:not(.hero) img { display: none; }
+  :global(.live) .panel:not(.hero) :global(img) { display: none; }
   /* Canvas and poster share one box, so the hand-over is invisible */
-  .view, :global(.live) .hero img { position: absolute; inset-inline-end: calc(var(--gutter) * 0.75 - 2vw); inset-block-start: calc(50% + var(--header-h) / 2); height: min(108svh, 62vw); width: auto; aspect-ratio: 1400 / 1610; transform: translateY(-50%); }
-  canvas { position: absolute; inset: 0; width: 100%; height: 100%; mask: linear-gradient(transparent, #000 14%, #000 88%, transparent), linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); mask-composite: intersect; }
-  .drawn .hero img { opacity: 0; }
+  .view, :global(.live) .hero :global(img) { position: absolute; width: auto; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .drawn .hero :global(img) { opacity: 0; }
 
-  @media (min-width: 900px) { .say h2 { max-width: 8em; } :global(.live) .panel { grid-template-columns: minmax(0, 46%) 1fr; } }
-  @media (max-width: 899px) {
+  /* Side by side: laptops, desktops, and phones or tablets held sideways */
+  @media (orientation: landscape) {
+    .panel { grid-template-columns: minmax(0, 46%) 1fr; }
+    .say h2 { max-width: 8em; }
+    .view, :global(.live) .hero :global(img) { inset-inline-end: calc(var(--gutter) * 0.75 - 2vw); inset-block-start: calc(50% + var(--header-h) / 2); height: min(108svh, 62vw); aspect-ratio: 1400 / 1610; transform: translateY(-50%); }
+    canvas { mask: linear-gradient(transparent, #000 14%, #000 88%, transparent), linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); mask-composite: intersect; }
+  }
+  @media (orientation: landscape) and (max-width: 1099px) {
+    .hero h1 { font-size: clamp(1.75rem, 0.6rem + 3.4vw, 3rem); }
+    h2 { font-size: clamp(1.6rem, 0.6rem + 2.9vw, 2.6rem); }
+    p { font-size: 1.0625rem; }
+  }
+  @media (orientation: landscape) and (max-height: 520px) {
+    .hero h1, h2 { font-size: clamp(1.5rem, 7.2svh, 2rem); }
+    p { font-size: 1rem; line-height: 1.5; margin-block-start: 0.5rem; }
+    .actions { margin-block-start: 0.9rem; }
+    ul { margin-block-start: 0.8rem; }
+    li { padding-block: 0.35rem; font-size: 1rem; }
+    .view, :global(.live) .hero :global(img) { height: 104svh; }
+  }
+
+  /* Upright phones and tablets: text above, and the scene fills the rest of the screen edge to edge */
+  @media (orientation: portrait) {
+    :global(.live) .panel { align-items: start; padding-block-start: calc(var(--header-h) + clamp(0.75rem, 3svh, 3rem)); }
+    .view, :global(.live) .hero :global(img) { inset-inline: 0; margin-inline: auto; inset-block: auto 0; height: min(100vw, 55svh); aspect-ratio: 1; }
+    canvas { mask: linear-gradient(transparent, #000 4%, #000 96%, transparent); }
     .actions { margin-block-start: 1.5rem; }
-    p { margin-block-start: 0.9rem; }
-    :global(.live) .panel { align-items: start; padding-block-start: calc(var(--header-h) + clamp(0.75rem, 3svh, 2.5rem)); }
-    .view, :global(.live) .hero img { inset-inline: 0; margin-inline: auto; inset-block: auto -4svh; height: 57svh; transform: none; }
     .actions :global(.text) { display: none; }
-    .hero h1 { font-size: clamp(2.2rem, 1.2rem + 4.6vw, 3.6rem); }
+    p { margin-block-start: 0.9rem; }
+    .hero h1 { font-size: clamp(2.2rem, 1.2rem + 4.6vw, 4.2rem); }
     ul { display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; margin-block-start: 1rem; max-width: none; }
     li { border: 0; padding: 0; font-size: 1rem; color: var(--blue); }
   }
-  @media (min-width: 600px) and (max-width: 899px) { .view, :global(.live) .hero img { height: 66svh; } }
-  /* Short phones: text and object both give way so they never meet */
-  @media (max-width: 599px) and (max-height: 720px) {
+  @media (orientation: portrait) and (min-width: 600px) {
+    h2 { font-size: clamp(2.6rem, 6.4vw, 4.4rem); }
+    p { font-size: 1.375rem; }
+    li { font-size: 1.1875rem; }
+    .view, :global(.live) .hero :global(img) { height: min(98vw, 64svh); inset-block-end: 1svh; }
+  }
+  /* Short phones: text and scene both give way so they never meet */
+  @media (orientation: portrait) and (max-width: 599px) and (max-height: 720px) {
     :global(.live) .panel { padding-block-start: calc(var(--header-h) + 0.5rem); }
     .hero h1, h2 { font-size: 1.8rem; }
     p { font-size: 1rem; line-height: 1.5; margin-block-start: 0.6rem; }
     .actions { margin-block-start: 1rem; }
     ul { margin-block-start: 0.6rem; gap: 0.1rem 0.9rem; }
     li { font-size: 0.95rem; }
-    .view, :global(.live) .hero img { height: 58svh; }
+    .view, :global(.live) .hero :global(img) { height: 52svh; }
   }
-  @media (max-width: 599px) and (max-height: 620px) { .view, :global(.live) .hero img { height: 46svh; } }
+  @media (orientation: portrait) and (max-width: 599px) and (max-height: 620px) { .view, :global(.live) .hero :global(img) { height: 42svh; } }
 </style>

@@ -17,9 +17,9 @@ fs.mkdirSync('docs/screenshots/sections', { recursive: true });
   }
   await Promise.all(jobs);
   // The scroll-driven stage, stop by stop
-  await Promise.all(langs.flatMap((l) => [[390, 760], [1440, 900]].map(async ([width, height]) => {
+  await Promise.all(langs.flatMap((l) => [[390, 760], [820, 1180], [844, 390], [1440, 900]].map(async ([width, height]) => {
     const p = await b.newPage({ viewport: { width, height } }); await p.goto(url(l)); await p.waitForLoadState('networkidle');
-    for (const [i, y] of [0, 0.55, 1.1, 1.95, 2.8, 3.65, 4.3].entries()) { await p.evaluate((y) => scrollTo({ top: y * innerHeight, behavior: 'instant' }), y); await p.waitForTimeout(1200); await p.screenshot({ path: `docs/screenshots/story/${l}-${width}-${i}.jpg`, quality: 88, type: 'jpeg' }); }
+    for (const [i, y] of [0, 0.55, 1.1, 1.95, 2.8, 3.65, 4.3].entries()) { await p.evaluate((y) => scrollTo({ top: y * innerHeight, behavior: 'instant' }), y); await p.waitForTimeout(2800); await p.screenshot({ path: `docs/screenshots/story/${l}-${width}-${i}.jpg`, quality: 88, type: 'jpeg' }); }
   })));
   await b.close();
 })();
