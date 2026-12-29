@@ -1,33 +1,19 @@
 /* Jonix Tech design tokens. Provisional identity: pending the owner's approval.
    Every colour, size, radius and duration used on the site comes from here. */
 :root {
-  /* Colour: ground and text */
+  /* Colour: near-white ground, ink, and one blue. Colour otherwise lives in the object itself */
   --white: #ffffff;
-  --cloud: #f4f6fb;
-  --ink: #14213d;
-  --slate: #55627a;
-  --rule: #d9e0ed;
-
-  /* Colour: the five lines, outermost to innermost */
-  --line-enterprise: #14213d;
-  --line-web: #3157ee;
-  --line-desktop: #a5bcff;
-  --line-dashboards: #3bbcab;
-  --line-mobile: #bcebdf;
-
-  /* Colour: the dot. The only warm colour, kept for the thing that moves or is selected */
-  --dot: #ff6f4e;
-
-  /* Colour: fields */
-  --field-blue: #3157ee;
-  --field-sky: #dbe5ff;
-  --field-mint: #c5eee4;
-  --field-coral: #ff7f61;
-  --on-blue-soft: #dfe7ff;
+  --cloud: #f4f6fa;
+  --ink: #111b31;
+  --slate: #566178;
+  --rule: #dde2ec;
+  --blue: #2a4fe0;
+  --navy: #14213d;
+  --dot: #ff6f4e; /* the dot of the mark, nowhere else */
 
   /* Type */
   --font: 'Readex Pro', 'Readex Fallback', system-ui, 'Segoe UI', Tahoma, sans-serif;
-  --t-hero: clamp(2.45rem, 1.35rem + 3.35vw, 5.6rem);
+  --t-hero: clamp(2.5rem, 1.3rem + 3.7vw, 5.75rem);
   --t-h2: clamp(2rem, 1.35rem + 2.3vw, 3.9rem);
   --t-h3: clamp(1.45rem, 1.2rem + 0.8vw, 2.1rem);
   --t-lead: clamp(1.06rem, 0.98rem + 0.35vw, 1.35rem);
@@ -52,7 +38,7 @@
   --r-ui: 0.625rem;
   --r-pill: 99rem;
   --stroke: 1.5px;
-  --lift: 0 1.1rem 2.4rem -1rem rgb(20 33 61 / 0.22);
+  
 
   /* Motion */
   --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
@@ -68,5 +54,5 @@
   --lh-tight: 1.24;
   --lh-body: 1.8;
   --track: 0;
-  --t-hero: clamp(2.5rem, 1.35rem + 3.6vw, 5.8rem);
+  --t-hero: clamp(2.5rem, 1.25rem + 3.9vw, 5.9rem);
 }

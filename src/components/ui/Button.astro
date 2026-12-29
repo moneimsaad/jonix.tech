@@ -15,9 +15,9 @@ const { href, variant = 'solid', arrow = false, class: cls } = Astro.props;
   .btn:hover .arrow { translate: 5px 0; }
   [dir='rtl'] .btn:hover .arrow { translate: -5px 0; }
   .btn:active { scale: 0.98; }
-  .btn.solid { background: var(--line-web); color: var(--white); }
+  .btn.solid { background: var(--blue); color: var(--white); }
   .btn.solid:hover, .btn.ink { background: var(--ink); color: var(--white); }
-  .btn.ink:hover { background: var(--white); color: var(--ink); }
+  .btn.ink:hover { background: var(--blue); }
   .btn.text { padding-inline: 0.25rem; background: linear-gradient(currentColor, currentColor) 0 calc(50% + 0.95em) / 100% 1.5px no-repeat; }
-  .btn.text:hover { color: var(--line-web); }
+  .btn.text:hover { color: var(--blue); }
 </style>

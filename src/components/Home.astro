@@ -1,8 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Header from './sections/Header.astro';
-import Hero from './sections/Hero.astro';
-import Solutions from './sections/Solutions.astro';
+import Story from './sections/Story.astro';
 import Industries from './sections/Industries.astro';
 import Approach from './sections/Approach.astro';
 import Start from './sections/Start.astro';
@@ -16,8 +15,7 @@ const t = dictionaries[lang];
   <a class="skip" href="#main">{t.a11y.skip}</a>
   <Header lang={lang} t={t} />
   <main id="main">
-    <Hero t={t} />
-    <Solutions t={t} />
+    <Story t={t} />
     <Industries t={t} />
     <Approach t={t} />
     <Start t={t} />

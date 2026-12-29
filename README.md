@@ -10,7 +10,7 @@ npm run build     # static output in dist/
 npm run preview   # serve dist/ on http://localhost:4321
 npm run check     # type check
 npm run qa        # layout, accessibility and interaction checks (needs preview running and Playwright installed)
-npm run capture   # share images, screenshots, standalone previews (same needs)
+npm run capture   # share images and screenshots (same needs)
 ```
 
 | Where | What |
@@ -18,11 +18,12 @@ npm run capture   # share images, screenshots, standalone previews (same needs)
 | `src/styles/tokens.css` | All colours, type, spacing, shape and motion values |
 | `src/i18n/ar.ts`, `en.ts` | All copy and metadata. `en` is typed against `ar`, so a missing string fails the check |
 | `src/lib/site.ts` | Contact email. While `null`, the page offers copy and download only |
-| `src/lib/lines.ts` | Geometry of the five-line bundle |
 | `src/components/sections` | One file per homepage section |
-| `src/components/scenes` | The hero scene and the five interactive models |
+| `src/scripts/story.ts` | Maps scroll position to rendered frames |
+| `public/core` | The rendered device: stills and scroll frames |
+| `scripts/render` | The Blender scene (`core.py`) and WebP encoder (`encode.py`) that produce `public/core` |
 | `src/scripts` | Browser behaviour, one module per feature |
-| `docs/` | Delivery report, screenshots, test output, standalone previews |
+| `docs/` | Delivery report, screenshots, test output |
 
 ## Publishing
 

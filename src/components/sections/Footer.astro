@@ -1,4 +1,5 @@
 ---
+import Mark from '../ui/Mark.astro';
 import Wordmark from '../ui/Wordmark.astro';
 import { otherLang, pathOf, type Dict, type Lang } from '../../i18n';
 interface Props { lang: Lang; t: Dict }
@@ -8,20 +9,18 @@ const links = [['solutions', t.nav.solutions], ['industries', t.nav.industries],
 ---
 <footer class="foot wrap">
   <div class="row">
-    <p>{t.footer.line}</p>
+    <div class="brand"><Mark size={38} /><Wordmark lang={lang} class={`wm ${lang}`} /></div>
     <nav aria-label={t.a11y.footer}><ul>{links.map(([id, l]) => <li><a href={`#${id}`}>{l}</a></li>)}<li><a href={pathOf(other)} hreflang={other} lang={other} aria-label={t.lang.aria} data-lang={other}>{t.lang.label}</a></li></ul></nav>
   </div>
-  <Wordmark lang={lang} class="giant" />
   <div class="row end"><p>© {new Date().getFullYear()} {t.meta.siteName}. {t.footer.rights}.</p><a href="#main">{t.footer.top}</a></div>
 </footer>
 <style>
-  .foot { padding-block: clamp(2.5rem, 5vw, 5rem) 1.75rem; }
-  .row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 1rem 3rem; }
+  .foot { padding-block: 2.5rem 1.5rem; border-block-start: 1px solid var(--rule); }
+  .row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem 3rem; }
   .row p:first-child { font-weight: 500; }
   ul { display: flex; flex-wrap: wrap; gap: 0.25rem clamp(1.25rem, 2.6vw, 2.5rem); }
   a { display: inline-block; padding-block: 0.6rem; text-decoration: none; }
-  a:hover { color: var(--line-web); }
-  .foot :global(.giant) { width: 100%; height: auto; margin-block: clamp(2rem, 5vw, 4.5rem) clamp(1.5rem, 3vw, 3rem); }
-  .end { color: var(--slate); font-size: var(--t-small); border-block-start: 1px solid var(--rule); padding-block-start: 0.75rem; }
+  a:hover { color: var(--blue); }
+  .end { color: var(--slate); font-size: var(--t-small); margin-block-start: 1.5rem; }
   .end p:first-child { font-weight: 400; }
 </style>

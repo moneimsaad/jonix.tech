@@ -20,6 +20,8 @@ const ld = { '@context': 'https://schema.org', '@type': 'Organization', name: 'J
     {lang === 'ar' && (
       <script is:inline define:vars={{ en: pathOf('en') }}>try { if (localStorage.getItem('jonix-lang') === 'en') location.replace(en + location.hash); } catch {}</script>
     )}
+    {/* Decided before first paint, so the scroll-driven stage never causes a layout shift */}
+    <script is:inline>if (matchMedia('(prefers-reduced-motion: no-preference)').matches && !navigator.connection?.saveData) document.documentElement.classList.add('live');</script>
     <link rel="canonical" href={abs(pathOf(lang))} />
     <link rel="alternate" hreflang="ar" href={abs(pathOf('ar'))} />
     <link rel="alternate" hreflang="en" href={abs(pathOf('en'))} />

@@ -23,7 +23,7 @@ const links = [['solutions', t.nav.solutions], ['industries', t.nav.industries],
     <span class="brand"><Mark size={38} /><Wordmark lang={lang} class={`wm ${lang}`} /></span>
     <button class="burger x" type="button" aria-label={t.a11y.close} data-menu-close><i></i><i></i></button>
   </div>
-  <ul class="wrap">{links.map(([id, label], i) => <li style={`--c:var(--line-${['web', 'dashboards', 'desktop'][i]})`}><a href={`#${id}`}>{label}</a></li>)}</ul>
+  <ul class="wrap">{links.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}</ul>
   <div class="sheet-end wrap">
     <Button href="#start" arrow>{t.nav.start}</Button>
     <a class="lang" href={pathOf(other)} hreflang={other} lang={other} aria-label={t.lang.aria} data-lang={other}>{t.lang.label}</a>
@@ -34,9 +34,9 @@ const links = [['solutions', t.nav.solutions], ['industries', t.nav.industries],
   .top {
     position: sticky; inset-block-start: 0; z-index: 20; height: var(--header-h);
     display: flex; align-items: center; gap: clamp(1rem, 2.4vw, 2.5rem);
-    background: var(--white); border-block-end: 1px solid transparent; transition: border-color var(--mid);
+    background: transparent; border-block-end: 1px solid transparent; transition: border-color var(--mid), background-color var(--mid);
   }
-  .top.stuck { border-color: var(--rule); }
+  .top.stuck { border-color: var(--rule); background: rgb(255 255 255 / 0.92); }
   .brand { display: inline-flex; align-items: center; gap: 0.7rem; }
   .wm.en { height: 1.62rem; margin-block-start: 0.1rem; }
   .wm.ar { height: 1.75rem; margin-block-start: 0.1rem; }
@@ -45,13 +45,12 @@ const links = [['solutions', t.nav.solutions], ['industries', t.nav.industries],
   .top nav a { position: relative; display: block; padding-block: 0.65rem; text-decoration: none; }
   .top nav a::after {
     content: ''; position: absolute; inset-block-end: 0.1rem; inset-inline-start: calc(50% - 4px); width: 8px; height: 8px;
-    background: var(--dot); rotate: 45deg; scale: 0; transition: scale var(--mid) var(--ease);
+    background: var(--blue); rotate: 45deg; scale: 0; transition: scale var(--mid) var(--ease);
   }
   .top nav a:hover::after, .top nav a[aria-current]::after { scale: 1; }
-  .lang { display: inline-grid; place-items: center; min-height: 2.75rem; padding-inline: 0.5rem; text-underline-offset: 0.35em; text-decoration-thickness: 1.5px; text-decoration-color: var(--line-desktop); }
+  .lang { display: inline-grid; place-items: center; min-height: 2.75rem; padding-inline: 0.5rem; text-underline-offset: 0.35em; text-decoration-thickness: 1.5px; text-decoration-color: var(--rule); }
   .lang:hover { text-decoration-color: currentColor; }
   .top .cta { min-height: 2.85rem; padding-inline: 1.4rem; }
-  .top .cta:hover { background: var(--line-web); color: var(--white); }
   .burger { display: none; width: 3rem; height: 3rem; padding: 0; border: 0; background: none; place-content: center; gap: 9px; }
   .burger i { display: block; width: 26px; height: 2.5px; background: var(--ink); transition: width var(--mid) var(--ease); }
   .burger i + i { width: 17px; }
@@ -65,9 +64,8 @@ const links = [['solutions', t.nav.solutions], ['industries', t.nav.industries],
   @keyframes sheet { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
   .sheet-top { display: flex; align-items: center; justify-content: space-between; min-height: var(--header-h); }
   .sheet ul { margin-block: auto; padding-block: var(--s3); }
-  .sheet li a { display: flex; align-items: center; gap: 1.1rem; padding-block: 0.7rem; font-size: clamp(2.2rem, 11vw, 3.4rem); font-weight: var(--w-title); line-height: 1.35; text-decoration: none; letter-spacing: var(--track); }
-  /* Each destination hangs on one of the lines, which run in from the screen edge */
-  .sheet li a::before { content: ''; flex: none; width: calc(var(--gutter) + 2.6rem); height: 0.62rem; margin-inline-start: calc(var(--gutter) * -1); background: var(--c); }
+  .sheet li + li { border-block-start: 1px solid var(--rule); }
+  .sheet li a { display: block; padding-block: 1.1rem; font-size: clamp(2.2rem, 11vw, 3.4rem); font-weight: var(--w-title); line-height: 1.35; text-decoration: none; letter-spacing: var(--track); }
   .sheet-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1rem max(2rem, env(safe-area-inset-bottom)); }
   .sheet-end .btn { flex: 1; }
 

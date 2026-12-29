@@ -15,7 +15,7 @@ export function header() {
   // Remember the language and keep the reader at the same section when switching
   $$<HTMLAnchorElement>('[data-lang]').forEach((a) => a.addEventListener('click', () => {
     try { localStorage.setItem('jonix-lang', a.dataset.lang!); } catch { /* storage blocked: the link still works */ }
-    const here = $$('main > section[id]').findLast((s) => s.getBoundingClientRect().top < innerHeight / 2);
+    const here = $$('[data-part]').findLast((s) => s.getBoundingClientRect().top < innerHeight / 2);
     a.hash = here?.id ?? '';
   }));
 

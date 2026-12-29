@@ -1,0 +1,78 @@
+---
+/** One object, one stage. Scrolling opens the device and stops at each layer.
+ *  Without motion (or JavaScript) the same panels sit in normal flow, each with its own still. */
+import Button from '../ui/Button.astro';
+import { withBase, type Dict } from '../../i18n';
+interface Props { t: Dict }
+const { t } = Astro.props;
+const s = t.story;
+const still = (f: number) => withBase(`/core/still/${String(f).padStart(3, '0')}`);
+const stops = [32, 42, 52, 62];
+---
+<section class="story" data-story data-src={withBase('/core')}>
+  <div class="stage">
+    <div class="view" aria-hidden="true"><i class="shade"></i><canvas></canvas></div>
+    <div class="panel hero on" data-panel>
+      <div class="say">
+        <h1>{s.title}</h1>
+        <p>{s.lead}</p>
+        <div class="actions"><Button href="#start" arrow>{s.primary}</Button><Button href="#solutions" variant="text">{s.secondary}</Button></div>
+      </div>
+      <img src={`${still(0)}-1400.webp`} srcset={`${still(0)}-700.webp 700w, ${still(0)}-1400.webp 1400w`} sizes="(max-width: 899px) 100vw, 60vw" width="1400" height="1610" alt={s.alt} fetchpriority="high" />
+    </div>
+    {s.layers.map((l, i) => (
+      <div class="panel" data-panel>
+        <div class="say"><h2>{l.title}</h2><p>{l.text}</p><ul>{l.items.map((x) => <li>{x}</li>)}</ul></div>
+        <img src={`${still(stops[i])}-700.webp`} width="700" height="805" alt={l.alt} loading="lazy" />
+      </div>
+    ))}
+    <div class="panel end" data-panel><div class="say"><h2>{s.end.title}</h2><p>{s.end.text}</p></div></div>
+  </div>
+  <div id="solutions" class="anchor" data-part></div>
+</section>
+<style>
+  .story { position: relative; background: linear-gradient(#fff, var(--cloud) 40%, var(--cloud)); margin-block-start: calc(var(--header-h) * -1); }
+  .say { position: relative; z-index: 2; }
+  h1 { font-size: var(--t-hero); }
+  h2 { font-size: clamp(2.1rem, 1.3rem + 2.7vw, 4.4rem); }
+  p { font-size: var(--t-lead); color: var(--slate); max-width: 27em; margin-block-start: 1.4rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem 1.75rem; margin-block-start: 2.2rem; }
+  ul { margin-block-start: 2rem; max-width: 26rem; }
+  li { padding-block: 0.8rem; border-block-start: 1px solid #cfd6e3; font-weight: 500; font-size: 1.125rem; }
+  img { display: block; width: 100%; height: auto; }
+
+  /* Still version: panels in flow */
+  .view { display: none; }
+  .panel { padding-inline: var(--gutter); padding-block: 5rem; display: grid; align-items: center; gap: 2rem; }
+  .hero { padding-block-start: calc(var(--header-h) + 3rem); }
+  .anchor { position: absolute; inset-block-start: 100vh; }
+  @media (min-width: 900px) { .panel { grid-template-columns: 1fr 1fr; } }
+
+  /* Scroll-driven version */
+  :global(.live) .story { height: 530svh; }
+  :global(.live) .stage { position: sticky; inset-block-start: 0; height: 100svh; overflow: clip; }
+  :global(.live) .view { display: block; }
+  :global(.live) .anchor { inset-block-start: 95svh; height: 330svh; width: 1px; pointer-events: none; }
+  :global(.live) .panel { position: absolute; inset: 0; padding-block: var(--header-h) 0; opacity: 0; visibility: hidden; transition: opacity 0.35s, visibility 0.35s; }
+  :global(.live) .panel .say { translate: 0 1.75rem; transition: translate 0.7s var(--ease); }
+  :global(.live) .panel.on { opacity: 1; visibility: visible; }
+  :global(.live) .panel.on .say { translate: 0; }
+  :global(.live) .panel:not(.hero) img { display: none; }
+  /* Canvas and poster share one box, so the hand-over is invisible */
+  .view, :global(.live) .hero img { position: absolute; inset-inline-end: calc(var(--gutter) * 0.75 - 5vw); inset-block-start: calc(50% + var(--header-h) / 2); height: min(116svh, 72vw); width: auto; aspect-ratio: 1400 / 1610; transform: translateY(-50%); }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; -webkit-mask: linear-gradient(transparent 6%, #000 24%, #000 90%, transparent); mask: linear-gradient(transparent 6%, #000 24%, #000 90%, transparent); }
+  .shade { position: absolute; inset: 76% 16% 8%; border-radius: 50%; background: radial-gradient(closest-side, rgb(20 33 61 / 0.3), transparent); opacity: var(--shade, 1); }
+  .drawn .hero img { opacity: 0; }
+
+  @media (min-width: 900px) { .say h2 { max-width: 8em; } :global(.live) .panel { grid-template-columns: minmax(0, 46%) 1fr; } }
+  @media (max-width: 899px) {
+    .actions { margin-block-start: 1.5rem; }
+    p { margin-block-start: 0.9rem; }
+    :global(.live) .panel { align-items: start; padding-block-start: calc(var(--header-h) + clamp(0.75rem, 3svh, 2.5rem)); }
+    .view, :global(.live) .hero img { inset-inline: 0; margin-inline: auto; inset-block: auto -5svh; height: 62svh; transform: none; }
+    .actions :global(.text) { display: none; }
+    .hero h1 { font-size: clamp(2.2rem, 1.2rem + 4.6vw, 3.6rem); }
+    ul { display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; margin-block-start: 1rem; max-width: none; }
+    li { border: 0; padding: 0; font-size: 1rem; color: var(--blue); }
+  }
+</style>
