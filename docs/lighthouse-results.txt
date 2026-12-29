@@ -1,4 +1,4 @@
-ar-mobile   performance 97  accessibility 100  best-practices 100  seo 100  agentic-browsing 100  LCP 1.6 s  CLS 0  TBT 190 ms   Total size was 2,649 KiB
-ar-desktop  performance 100  accessibility 100  best-practices 100  seo 100  agentic-browsing 100  LCP 0.5 s  CLS 0  TBT 0 ms   Total size was 3,686 KiB
-en-mobile   performance 100  accessibility 100  best-practices 100  seo 100  agentic-browsing 100  LCP 1.6 s  CLS 0  TBT 40 ms   Total size was 2,647 KiB
-en-desktop  performance 100  accessibility 100  best-practices 100  seo 100  agentic-browsing 100  LCP 0.5 s  CLS 0  TBT 0 ms   Total size was 3,760 KiB
+ar-mobile   performance 100  accessibility 100  best-practices 100  seo 100  agentic-browsing 100  LCP 1.9 s  CLS 0  TBT 30 ms   Total size was 1,936 KiB
+ar-desktop  performance 100  accessibility 100  best-practices 100  seo 100  agentic-browsing 100  LCP 0.5 s  CLS 0  TBT 0 ms   Total size was 2,935 KiB
+en-mobile   performance 100  accessibility 100  best-practices 100  seo 100  agentic-browsing 100  LCP 1.9 s  CLS 0  TBT 10 ms   Total size was 1,986 KiB
+en-desktop  performance 100  accessibility 100  best-practices 100  seo 100  agentic-browsing 100  LCP 0.5 s  CLS 0  TBT 0 ms   Total size was 3,069 KiB

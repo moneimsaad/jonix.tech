@@ -2,7 +2,7 @@ import { $, $$ } from './dom';
 
 /** Scroll position (in screens) → rendered frame. Flat stretches are the pauses on each layer. */
 const TIMELINE: [number, number][] = [[0, 0], [0.85, 32], [1.3, 32], [1.7, 42], [2.15, 42], [2.55, 52], [3, 52], [3.4, 62], [3.85, 62], [4.3, 76]];
-const PANEL_STARTS = [0, 20, 37, 47, 57, 69]; // frame at which each panel takes over
+const PANEL_STARTS = [0, 13, 37, 47, 57, 69]; // frame at which each panel takes over
 const HERO_OUT = 5;
 const LAST = 76, STILLS = [0, 32, 42, 52, 62, 76];
 

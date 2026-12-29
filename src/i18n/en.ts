@@ -19,7 +19,7 @@ export const en: Dict = {
       { title: 'What your customers and team touch.', text: 'Fast, clear interfaces on every screen.', items: ['Websites and web platforms', 'Mobile apps', 'Desktop applications'], alt: 'An online store on a laptop, beside an order-tracking app on a phone and a piece of code' },
       { title: 'What keeps the work moving.', text: 'From first order to delivery, each step hands over to the next.', items: ['Business management systems', 'Sales and stock', 'Process automation'], alt: 'A glass order board where cards move from New to Packing to Done' },
       { title: 'What shows you the picture.', text: 'Your numbers in one place, as they happen.', items: ['Dashboards', 'Reports and analytics', 'Alerts'], alt: 'A glass sales dashboard with bars and a ring chart standing out from it' },
-      { title: 'What connects it all.', text: 'We join your systems together and upgrade what you have instead of starting over.', items: ['System integration', 'Upgrades to existing systems', 'Custom solutions'], alt: 'A tile with the Jonix logo, wired to reports, mail, payments and code' },
+      { title: 'What\u00a0connects it all.', text: 'We join your systems together and upgrade what you have instead of starting over.', items: ['System integration', 'Upgrades to existing systems', 'Custom solutions'], alt: 'A tile with the Jonix logo, wired to reports, mail, payments and code' },
     ],
     end: { title: 'Every screen, one system.', text: 'We build only the parts you need, and add the rest as you grow.' },
   },
