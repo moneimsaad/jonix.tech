@@ -1,5 +1,5 @@
 ---
-/** One object, one stage. Scrolling opens the device and stops at each layer.
+/** One stage. Glass screens take turns as the page scrolls, then join up as one system.
  *  Without motion (or JavaScript) the same panels sit in normal flow, each with its own still. */
 import Button from '../ui/Button.astro';
 import { withBase, type Dict } from '../../i18n';
@@ -11,7 +11,7 @@ const stops = [32, 42, 52, 62];
 ---
 <section class="story" data-story data-src={withBase('/core')}>
   <div class="stage">
-    <div class="view" aria-hidden="true"><i class="shade"></i><canvas></canvas></div>
+    <div class="view" aria-hidden="true"><canvas></canvas></div>
     <div class="panel hero on" data-panel>
       <div class="say">
         <h1>{s.title}</h1>
@@ -59,9 +59,8 @@ const stops = [32, 42, 52, 62];
   :global(.live) .panel.on .say { translate: 0; }
   :global(.live) .panel:not(.hero) img { display: none; }
   /* Canvas and poster share one box, so the hand-over is invisible */
-  .view, :global(.live) .hero img { position: absolute; inset-inline-end: calc(var(--gutter) * 0.75 - 5vw); inset-block-start: calc(50% + var(--header-h) / 2); height: min(116svh, 72vw); width: auto; aspect-ratio: 1400 / 1610; transform: translateY(-50%); }
-  canvas { position: absolute; inset: 0; width: 100%; height: 100%; -webkit-mask: linear-gradient(transparent 6%, #000 24%, #000 90%, transparent); mask: linear-gradient(transparent 6%, #000 24%, #000 90%, transparent); }
-  .shade { position: absolute; inset: 76% 16% 8%; border-radius: 50%; background: radial-gradient(closest-side, rgb(20 33 61 / 0.3), transparent); opacity: var(--shade, 1); }
+  .view, :global(.live) .hero img { position: absolute; inset-inline-end: calc(var(--gutter) * 0.75 - 2vw); inset-block-start: calc(50% + var(--header-h) / 2); height: min(108svh, 62vw); width: auto; aspect-ratio: 1400 / 1610; transform: translateY(-50%); }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; mask: linear-gradient(transparent, #000 14%, #000 88%, transparent), linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); mask-composite: intersect; }
   .drawn .hero img { opacity: 0; }
 
   @media (min-width: 900px) { .say h2 { max-width: 8em; } :global(.live) .panel { grid-template-columns: minmax(0, 46%) 1fr; } }
@@ -69,7 +68,7 @@ const stops = [32, 42, 52, 62];
     .actions { margin-block-start: 1.5rem; }
     p { margin-block-start: 0.9rem; }
     :global(.live) .panel { align-items: start; padding-block-start: calc(var(--header-h) + clamp(0.75rem, 3svh, 2.5rem)); }
-    .view, :global(.live) .hero img { inset-inline: 0; margin-inline: auto; inset-block: auto -6svh; height: 57svh; transform: none; }
+    .view, :global(.live) .hero img { inset-inline: 0; margin-inline: auto; inset-block: auto -4svh; height: 57svh; transform: none; }
     .actions :global(.text) { display: none; }
     .hero h1 { font-size: clamp(2.2rem, 1.2rem + 4.6vw, 3.6rem); }
     ul { display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; margin-block-start: 1rem; max-width: none; }
@@ -86,5 +85,5 @@ const stops = [32, 42, 52, 62];
     li { font-size: 0.95rem; }
     .view, :global(.live) .hero img { height: 58svh; }
   }
-  @media (max-width: 599px) and (max-height: 620px) { .view, :global(.live) .hero img { height: 52svh; } }
+  @media (max-width: 599px) and (max-height: 620px) { .view, :global(.live) .hero img { height: 46svh; } }
 </style>

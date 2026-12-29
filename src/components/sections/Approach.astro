@@ -1,10 +1,10 @@
 ---
-/** The device again, from taken apart to complete: one state per step. */
+/** The same screens, one per step: the work, the interfaces, the wiring, the numbers. */
 import { withBase, type Dict } from '../../i18n';
 interface Props { t: Dict }
 const { t } = Astro.props;
 const a = t.approach;
-const states = ['20', '13', '07', '00'];
+const states = ['42', '32', '62', '52'];
 ---
 <section id="approach" class="app wrap" data-part>
   <h2 class="settle">{a.title}</h2>
