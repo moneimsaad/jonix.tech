@@ -1,6 +1,6 @@
 // Layout, accessibility (axe) and interaction checks against `npm run preview`. Needs playwright. Usage: npm run qa
 const {chromium}=require('playwright');const fs=require('fs');const axe=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
-const U='http://localhost:4321/',W=[320,375,390,430,768,1024,1100,1280,1440,1920];const res=[];const ok=(n,v,x='')=>{res.push([v?'PASS':'FAIL',n,x]);};
+const U=process.env.QA_URL||'http://localhost:4321/',W=[320,375,390,430,768,1024,1100,1280,1440,1920];const res=[];const ok=(n,v,x='')=>{res.push([v?'PASS':'FAIL',n,x]);};
 (async()=>{const b=await chromium.launch();
 const layout=async(l,w)=>{const c=await b.newContext({viewport:{width:w,height:900},reducedMotion:'reduce'});const p=await c.newPage();const er=[];p.on('pageerror',e=>er.push(e.message));p.on('console',m=>m.type()=='error'&&er.push(m.text()));p.on('requestfailed',r=>er.push(r.url()));p.on('response',r=>r.status()>399&&er.push(r.url()));
  await p.goto(U+(l=='en'?'en/':''));await p.waitForTimeout(300);

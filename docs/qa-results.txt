@@ -22,7 +22,7 @@ PASS  axe en 390
 PASS  back to Arabic remembered  
 PASS  en anchor #approach  92px
 PASS  en anchor #industries  92px
-PASS  en anchor #solutions  88px
+PASS  en anchor #solutions  92px
 PASS  en anchor #start  92px
 PASS  en app tabs  
 PASS  en automation rule  Automatic purchase order on Monday / No order needed this week

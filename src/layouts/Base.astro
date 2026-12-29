@@ -3,12 +3,12 @@ import '../styles/tokens.css';
 import '../styles/base.css';
 import arabic from '../assets/fonts/readex-pro-arabic-wght-normal.woff2?url';
 import latin from '../assets/fonts/readex-pro-latin-wght-normal.woff2?url';
-import { dirOf, pathOf, type Dict, type Lang } from '../i18n';
+import { dirOf, pathOf, withBase, type Dict, type Lang } from '../i18n';
 interface Props { lang: Lang; t: Dict }
 const { lang, t } = Astro.props;
 const abs = (p: string) => new URL(p, Astro.site).href;
-const og = abs(`/og-${lang}.png`);
-const ld = { '@context': 'https://schema.org', '@type': 'Organization', name: 'Jonix Tech', alternateName: 'جونيكس تك', url: abs('/'), description: t.meta.description };
+const og = abs(withBase(`/og-${lang}.png`));
+const ld = { '@context': 'https://schema.org', '@type': 'Organization', name: 'Jonix Tech', alternateName: 'جونيكس تك', url: abs(pathOf('ar')), description: t.meta.description };
 ---
 <!doctype html>
 <html lang={lang} dir={dirOf(lang)}>
@@ -18,13 +18,13 @@ const ld = { '@context': 'https://schema.org', '@type': 'Organization', name: 'J
     <title>{t.meta.title}</title>
     <meta name="description" content={t.meta.description} />
     {lang === 'ar' && (
-      <script is:inline>try { if (localStorage.getItem('jonix-lang') === 'en') location.replace('/en/' + location.hash); } catch {}</script>
+      <script is:inline define:vars={{ en: pathOf('en') }}>try { if (localStorage.getItem('jonix-lang') === 'en') location.replace(en + location.hash); } catch {}</script>
     )}
     <link rel="canonical" href={abs(pathOf(lang))} />
-    <link rel="alternate" hreflang="ar" href={abs('/')} />
-    <link rel="alternate" hreflang="en" href={abs('/en/')} />
-    <link rel="alternate" hreflang="x-default" href={abs('/')} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" hreflang="ar" href={abs(pathOf('ar'))} />
+    <link rel="alternate" hreflang="en" href={abs(pathOf('en'))} />
+    <link rel="alternate" hreflang="x-default" href={abs(pathOf('ar'))} />
+    <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
     <meta name="theme-color" content="#ffffff" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={t.meta.siteName} />

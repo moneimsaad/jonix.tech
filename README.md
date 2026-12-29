@@ -24,4 +24,9 @@ npm run capture   # share images, screenshots, standalone previews (same needs)
 | `src/scripts` | Browser behaviour, one module per feature |
 | `docs/` | Delivery report, screenshots, test output, standalone previews |
 
+## Publishing
+
+`.github/workflows/pages.yml` builds and deploys to GitHub Pages on every push to `main`. Enable it once under
+Settings > Pages > Source: GitHub Actions. Paths and metadata follow whatever address Pages reports, including a custom domain.
+
 The identity (logo, colours, type) is a proposal and is not approved yet. See `docs/REPORT.md`.

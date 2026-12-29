@@ -19,7 +19,7 @@ fs.mkdirSync('docs/screenshots/sections', { recursive: true }); fs.mkdirSync('do
   // One file per language that opens without a server
   for (const l of langs) {
     let h = fs.readFileSync(l === 'ar' ? 'dist/index.html' : 'dist/en/index.html', 'utf8');
-    h = h.replace(/<link rel="preload"[^>]*>/g, '').replace(/<script>try \{ if[\s\S]*?<\/script>/, '');
+    h = h.replace(/<link rel="preload"[^>]*>/g, '').replace(/<script>(?:(?!<\/script>)[\s\S])*jonix-lang(?:(?!<\/script>)[\s\S])*location\.replace[\s\S]*?<\/script>/, '');
     h = h.replace(/<script type="module" src="(\/_astro\/[^"]+)"><\/script>/g, (_, f) => `<script type="module">${fs.readFileSync('dist' + f, 'utf8')}</script>`);
     h = h.replace(/\/_astro\/[\w.-]+\.woff2/g, (f) => 'data:font/woff2;base64,' + fs.readFileSync('dist' + f).toString('base64'));
     h = h.replace('/favicon.svg', 'data:image/svg+xml,' + encodeURIComponent(fs.readFileSync('dist/favicon.svg', 'utf8')));
