@@ -45,7 +45,7 @@ export function story() {
     if (shown !== to) requestAnimationFrame(tick); else running = false;
   };
   const wake = () => { if (!running) { running = true; requestAnimationFrame(tick); } };
-  const size = () => { const k = Math.min(devicePixelRatio, 2), w = Math.min(1400, Math.round(view.clientWidth * k)); if (w && w !== canvas.width) { canvas.width = w; canvas.height = Math.round(w * 1.15); drawn = ''; wake(); } };
+  const size = () => { const k = Math.min(devicePixelRatio, 2), w = Math.min(1400, Math.round(view.clientWidth * k)); if (w && w !== canvas.width) { canvas.width = w; canvas.height = Math.round(w * 1.15); ctx.imageSmoothingQuality = 'high'; drawn = ''; wake(); } };
 
   const load = async (url: string) => { const i = new Image(); i.src = url; await i.decode(); return i; };
   const loadAll = async () => {

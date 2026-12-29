@@ -10,9 +10,9 @@ fs.mkdirSync('docs/screenshots/sections', { recursive: true });
     jobs.push((async () => { const p = await open(l, 1200, 630); await p.addStyleTag({ content: '.top{display:none!important}' }); await p.screenshot({ path: `public/og-${l}.png` }); })());
     for (const [w, h] of [[390, 844], [768, 1024], [1440, 900]]) jobs.push((async () => {
       const p = await open(l, w, h, w === 390 ? 2 : 1);
-      await p.screenshot({ path: `docs/screenshots/${l}-${w}-first-screen.png` });
-      await p.screenshot({ path: `docs/screenshots/${l}-${w}-full.png`, fullPage: true });
-      if (w === 1440) { await p.addStyleTag({ content: '.top,.skip{display:none!important}' }); for (const s of ['industries', 'approach', 'start']) await p.locator('#' + s).screenshot({ path: `docs/screenshots/sections/${l}-${s}.png` }); }
+      await p.screenshot({ path: `docs/screenshots/${l}-${w}-first-screen.jpg` });
+      await p.screenshot({ path: `docs/screenshots/${l}-${w}-full.jpg`, fullPage: true });
+      if (w === 1440) { await p.addStyleTag({ content: '.top,.skip{display:none!important}' }); for (const s of ['industries', 'approach', 'start']) await p.locator('#' + s).screenshot({ path: `docs/screenshots/sections/${l}-${s}.jpg` }); }
     })());
   }
   await Promise.all(jobs);

@@ -1,60 +1,86 @@
-PASS  ar anchor #approach  92px
-PASS  ar anchor #industries  92px
-PASS  ar anchor #solutions  92px
-PASS  ar anchor #start  92px
-PASS  ar app tabs  
-PASS  ar automation rule  طلب شراء تلقائي يوم الاثنين / لن يُنشأ طلب هذا الأسبوع
+PASS  ar anchor #approach  76px
+PASS  ar anchor #industries  79px
+PASS  ar anchor #solutions  23px
+PASS  ar anchor #start  76px
 PASS  ar copy brief  ملخص مشروع | جونيكس تك /  / نوع الحل: موقع أو منصة ويب / نوع النشاط: مصنع / المرحلة الحالية: ما زلت في مرحلة الفكرة /  / test
 PASS  ar download  jonix-brief-ar.txt
-PASS  ar hero simulation (auto once + click)  
+PASS  ar hidden hero is not focusable  
 PASS  ar industries keyboard  
 PASS  ar lang/dir  ar · rtl · جونيكس تك | تطوير حلول برمجية مخصصة للأعمال · 123
 PASS  ar mobile menu  esc + link close
 PASS  ar no JS errors  
-PASS  ar offline toggle  
-PASS  ar stop station  توقف الفحص، ووصل التنبيه إلى المشرف
+PASS  ar scroll story  0:1 1:1 2:1 3:1 4:1 5:1
 PASS  ar switch keeps section  http://localhost:4321/en/#start
-PASS  ar web resize  216→842
-PASS  axe ar 1440  
-PASS  axe ar 390  
-PASS  axe en 1440  
-PASS  axe en 390  
+PASS  ar text clear of object 320x568  47,103,79,138,114,127
+PASS  ar text clear of object 375x667  112,138,179,203,150,192
+PASS  ar text clear of object 390x664  111,172,177,201,148,191
+PASS  ar text clear of object 430x932  203,253,297,328,264,310
+PASS  ar text clear of object 768x1024  137,301,301,301,301,306
+PASS  axe ar 1440 motion  
+PASS  axe ar 1440 still  
+PASS  axe ar 390 motion  
+PASS  axe ar 390 still  
+PASS  axe en 1440 motion  
+PASS  axe en 1440 still  
+PASS  axe en 390 motion  
+PASS  axe en 390 still  
 PASS  back to Arabic remembered  
-PASS  en anchor #approach  92px
-PASS  en anchor #industries  92px
-PASS  en anchor #solutions  92px
-PASS  en anchor #start  92px
-PASS  en app tabs  
-PASS  en automation rule  Automatic purchase order on Monday / No order needed this week
+PASS  en anchor #approach  76px
+PASS  en anchor #industries  82px
+PASS  en anchor #solutions  16px
+PASS  en anchor #start  76px
 PASS  en copy brief  Project brief | Jonix Tech /  / Type of solution: a website or web app / Type of business: a factory / Current stage: it is still an idea /  / test
 PASS  en download  jonix-brief-en.txt
-PASS  en hero simulation (auto once + click)  
+PASS  en hidden hero is not focusable  
 PASS  en industries keyboard  
 PASS  en lang/dir  en · ltr · Jonix Tech | Custom software engineering for business · 139
 PASS  en mobile menu  esc + link close
 PASS  en no JS errors  
-PASS  en offline toggle  
-PASS  en stop station  Inspection stopped, supervisor alerted
+PASS  en scroll story  0:1 1:1 2:1 3:1 4:1 5:1
 PASS  en switch keeps section  http://localhost:4321/#start
-PASS  en web resize  216→842
-PASS  layout ar 1024  {"over":0,"bad":[],"small":[],"gapToLines":"","errors":[]}
-PASS  layout ar 1100  {"over":0,"bad":[],"small":[],"gapToLines":65,"errors":[]}
-PASS  layout ar 1280  {"over":0,"bad":[],"small":[],"gapToLines":92,"errors":[]}
-PASS  layout ar 1440  {"over":0,"bad":[],"small":[],"gapToLines":111,"errors":[]}
-PASS  layout ar 1920  {"over":0,"bad":[],"small":[],"gapToLines":167,"errors":[]}
-PASS  layout ar 320  {"over":0,"bad":[],"small":[],"gapToLines":"","errors":[]}
-PASS  layout ar 375  {"over":0,"bad":[],"small":[],"gapToLines":"","errors":[]}
-PASS  layout ar 390  {"over":0,"bad":[],"small":[],"gapToLines":"","errors":[]}
-PASS  layout ar 430  {"over":0,"bad":[],"small":[],"gapToLines":"","errors":[]}
-PASS  layout ar 768  {"over":0,"bad":[],"small":[],"gapToLines":"","errors":[]}
-PASS  layout en 1024  {"over":0,"bad":[],"small":[],"gapToLines":"","errors":[]}
-PASS  layout en 1100  {"over":0,"bad":[],"small":[],"gapToLines":37,"errors":[]}
-PASS  layout en 1280  {"over":0,"bad":[],"small":[],"gapToLines":90,"errors":[]}
-PASS  layout en 1440  {"over":0,"bad":[],"small":[],"gapToLines":109,"errors":[]}
-PASS  layout en 1920  {"over":0,"bad":[],"small":[],"gapToLines":163,"errors":[]}
-PASS  layout en 320  {"over":0,"bad":[],"small":[],"gapToLines":"","errors":[]}
-PASS  layout en 375  {"over":0,"bad":[],"small":[],"gapToLines":"","errors":[]}
-PASS  layout en 390  {"over":0,"bad":[],"small":[],"gapToLines":"","errors":[]}
-PASS  layout en 430  {"over":0,"bad":[],"small":[],"gapToLines":"","errors":[]}
-PASS  layout en 768  {"over":0,"bad":[],"small":[],"gapToLines":"","errors":[]}
+PASS  en text clear of object 320x568  6,63,94,94,75,136
+PASS  en text clear of object 375x667  91,153,129,179,111,197
+PASS  en text clear of object 390x664  89,152,128,177,133,195
+PASS  en text clear of object 430x932  181,274,246,304,283,323
+PASS  en text clear of object 768x1024  103,270,285,315,285,287
+PASS  layout ar 1024 motion  {"over":0,"bad":[],"small":[],"gapToLines":"","errors":[]}
+PASS  layout ar 1024 still  {"over":0,"bad":[],"small":[],"gapToLines":"","errors":[]}
+PASS  layout ar 1100 motion  {"over":0,"bad":[],"small":[],"gapToLines":"","errors":[]}
+PASS  layout ar 1100 still  {"over":0,"bad":[],"small":[],"gapToLines":"","errors":[]}
+PASS  layout ar 1280 motion  {"over":0,"bad":[],"small":[],"gapToLines":"","errors":[]}
+PASS  layout ar 1280 still  {"over":0,"bad":[],"small":[],"gapToLines":"","errors":[]}
+PASS  layout ar 1440 motion  {"over":0,"bad":[],"small":[],"gapToLines":"","errors":[]}
+PASS  layout ar 1440 still  {"over":0,"bad":[],"small":[],"gapToLines":"","errors":[]}
+PASS  layout ar 1920 motion  {"over":0,"bad":[],"small":[],"gapToLines":"","errors":[]}
+PASS  layout ar 1920 still  {"over":0,"bad":[],"small":[],"gapToLines":"","errors":[]}
+PASS  layout ar 320 motion  {"over":0,"bad":[],"small":[],"gapToLines":"","errors":[]}
+PASS  layout ar 320 still  {"over":0,"bad":[],"small":[],"gapToLines":"","errors":[]}
+PASS  layout ar 375 motion  {"over":0,"bad":[],"small":[],"gapToLines":"","errors":[]}
+PASS  layout ar 375 still  {"over":0,"bad":[],"small":[],"gapToLines":"","errors":[]}
+PASS  layout ar 390 motion  {"over":0,"bad":[],"small":[],"gapToLines":"","errors":[]}
+PASS  layout ar 390 still  {"over":0,"bad":[],"small":[],"gapToLines":"","errors":[]}
+PASS  layout ar 430 motion  {"over":0,"bad":[],"small":[],"gapToLines":"","errors":[]}
+PASS  layout ar 430 still  {"over":0,"bad":[],"small":[],"gapToLines":"","errors":[]}
+PASS  layout ar 768 motion  {"over":0,"bad":[],"small":[],"gapToLines":"","errors":[]}
+PASS  layout ar 768 still  {"over":0,"bad":[],"small":[],"gapToLines":"","errors":[]}
+PASS  layout en 1024 motion  {"over":0,"bad":[],"small":[],"gapToLines":"","errors":[]}
+PASS  layout en 1024 still  {"over":0,"bad":[],"small":[],"gapToLines":"","errors":[]}
+PASS  layout en 1100 motion  {"over":0,"bad":[],"small":[],"gapToLines":"","errors":[]}
+PASS  layout en 1100 still  {"over":0,"bad":[],"small":[],"gapToLines":"","errors":[]}
+PASS  layout en 1280 motion  {"over":0,"bad":[],"small":[],"gapToLines":"","errors":[]}
+PASS  layout en 1280 still  {"over":0,"bad":[],"small":[],"gapToLines":"","errors":[]}
+PASS  layout en 1440 motion  {"over":0,"bad":[],"small":[],"gapToLines":"","errors":[]}
+PASS  layout en 1440 still  {"over":0,"bad":[],"small":[],"gapToLines":"","errors":[]}
+PASS  layout en 1920 motion  {"over":0,"bad":[],"small":[],"gapToLines":"","errors":[]}
+PASS  layout en 1920 still  {"over":0,"bad":[],"small":[],"gapToLines":"","errors":[]}
+PASS  layout en 320 motion  {"over":0,"bad":[],"small":[],"gapToLines":"","errors":[]}
+PASS  layout en 320 still  {"over":0,"bad":[],"small":[],"gapToLines":"","errors":[]}
+PASS  layout en 375 motion  {"over":0,"bad":[],"small":[],"gapToLines":"","errors":[]}
+PASS  layout en 375 still  {"over":0,"bad":[],"small":[],"gapToLines":"","errors":[]}
+PASS  layout en 390 motion  {"over":0,"bad":[],"small":[],"gapToLines":"","errors":[]}
+PASS  layout en 390 still  {"over":0,"bad":[],"small":[],"gapToLines":"","errors":[]}
+PASS  layout en 430 motion  {"over":0,"bad":[],"small":[],"gapToLines":"","errors":[]}
+PASS  layout en 430 still  {"over":0,"bad":[],"small":[],"gapToLines":"","errors":[]}
+PASS  layout en 768 motion  {"over":0,"bad":[],"small":[],"gapToLines":"","errors":[]}
+PASS  layout en 768 still  {"over":0,"bad":[],"small":[],"gapToLines":"","errors":[]}
 PASS  preference remembered  http://localhost:4321/en/
