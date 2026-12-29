@@ -48,10 +48,10 @@ const stops = [44, 76, 106, 138]; // last frame of each clip, see src/data/frame
   .anchor { position: absolute; inset-block-start: 100vh; }
 
   /* Scroll-driven version */
-  :global(.live) .story { height: 530svh; }
+  :global(.live) .story { height: 570svh; }
   :global(.live) .stage { position: sticky; inset-block-start: 0; height: 100svh; overflow: clip; }
   :global(.live) .view { display: block; }
-  :global(.live) .anchor { inset-block-start: 95svh; height: 330svh; width: 1px; pointer-events: none; }
+  :global(.live) .anchor { inset-block-start: 95svh; height: 370svh; width: 1px; pointer-events: none; }
   :global(.live) .panel { position: absolute; inset: 0; padding-block: var(--header-h) 0; opacity: 0; visibility: hidden; transition: opacity 0.35s, visibility 0.35s; }
   :global(.live) .panel .say { translate: 0 1.75rem; transition: translate 0.7s var(--ease); }
   :global(.live) .panel.on { opacity: 1; visibility: visible; }
@@ -86,7 +86,7 @@ const stops = [44, 76, 106, 138]; // last frame of each clip, see src/data/frame
   /* Upright phones and tablets: text above, and the scene fills the rest of the screen edge to edge */
   @media (orientation: portrait) {
     :global(.live) .panel { align-items: start; padding-block-start: calc(var(--header-h) + clamp(0.75rem, 3svh, 3rem)); }
-    .view, :global(.live) .hero :global(img) { inset-inline: 0; margin-inline: auto; inset-block: auto 0; height: min(100vw, 55svh); aspect-ratio: 1; }
+    .view, :global(.live) .hero :global(img) { inset-inline: 0; margin-inline: auto; inset-block: auto clamp(0px, 100svh - 100vw - 26rem, 5rem); height: min(100vw, 55svh); aspect-ratio: 1; }
     canvas { mask: linear-gradient(transparent, #000 4%, #000 96%, transparent); }
     .actions { margin-block-start: 1.5rem; }
     .actions :global(.text) { display: none; }

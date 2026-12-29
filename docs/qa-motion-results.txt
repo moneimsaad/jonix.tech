@@ -1,8 +1,8 @@
 PASS  reduced motion loads no film  
-PASS  without AVIF: still pages with WebP  false tall-000.webp 700
+PASS  without AVIF: still pages with WebP  false tall-000.webp 1200
 PASS  first clip plays without scrolling  8 pictures seen
 PASS  then rests  
-PASS  only nearby frames load at first  52 files, 391 KB
+PASS  only nearby frames load at first  52 files, 856 KB
 PASS  turning the phone swaps the framing  0.87 0.20
 PASS  jumping to the end and back  
 PASS  clip 1 plays on arrival, then rests  11 pictures seen
@@ -10,5 +10,5 @@ PASS  clip 2 plays on arrival, then rests  11 pictures seen
 PASS  clip 3 plays on arrival, then rests  10 pictures seen
 PASS  clip 4 plays on arrival, then rests  11 pictures seen
 PASS  clip 5 plays on arrival, then rests  9 pictures seen
-PASS  whole film  180 files, 1100 KB
+PASS  whole film  180 files, 2267 KB
 PASS  no JS errors  

@@ -6,13 +6,13 @@ import data from '../data/frames.json';
 interface Clip { first: number; last: number; box: number[] }
 interface Film { size: number[]; clips: Clip[] }
 /** Scroll range, in screens, over which each stop holds */
-const HOLDS = [[0, 0.03], [0.85, 1.3], [1.7, 2.15], [2.55, 3], [3.4, 3.85], [4.3, 99]];
+const HOLDS = [[0, 0.03], [0.85, 1.3], [1.7, 2.15], [2.55, 3], [3.4, 3.85], [4.22, 99]];
 const CLIP_FPS = 20;
 
 export function story() {
   const html = document.documentElement;
   if (!html.classList.contains('live')) return;
-  const root = $('[data-story]'), box = $('.view', root), canvas = $<HTMLCanvasElement>('canvas', root), ctx = canvas.getContext('2d')!, panels = $$('[data-panel]', root);
+  const root = $('[data-story]'), box = $('.view', root), canvas = $<HTMLCanvasElement>('canvas', root), ctx = canvas.getContext('2d')!, panels = $$('[data-panel]', root), stage = $('.stage', root);
   // The poster says whether this browser reads AVIF. If not, the page keeps its still version.
   if ($<HTMLImageElement>('.hero img', root).currentSrc.endsWith('.webp')) { html.classList.remove('live'); return; }
 
@@ -63,7 +63,7 @@ export function story() {
 
   /* Moving */
   const target = () => {
-    const at = Math.max(0, -root.getBoundingClientRect().top) / innerHeight;
+    const at = Math.max(0, -root.getBoundingClientRect().top) / stage.clientHeight; // not innerHeight: that grows when a phone hides its address bar
     for (let i = 0; i < clips.length; i++) {
       if (at < HOLDS[i][0]) { const a = clips[i - 1].last, [x0, x1] = [HOLDS[i - 1][1], HOLDS[i][0]]; return a + (clips[i].first - a) * (at - x0) / (x1 - x0); }
       if (at <= HOLDS[i][1]) return clips[i].last;
