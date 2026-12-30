@@ -362,6 +362,7 @@ const vsec = document.getElementById('approach'),
   VA = $('.vp article', vsec),
   VB = $('.vb button', vsec),
   VS = vsec.querySelector('.vs');
+const tall = matchMedia('(max-width:1000px) and (min-height:501px),(min-width:1001px) and (max-aspect-ratio:1/1)');
 let vv = 0,
   vr = 0,
   vt = 0,
@@ -370,7 +371,7 @@ const draw = (v) => {
   vv = v = Math.max(0, Math.min(3, v));
   const k = Math.floor(v),
     f = v - k,
-    x = 62 - 60 * f,
+    x = tall.matches ? 81 - 62 * f : 62 - 60 * f,
     n = Math.round(v);
   VI.forEach((e, i) => {
     e.style.visibility = i === k || (i === k + 1 && f > 0.002) ? 'visible' : 'hidden';
@@ -453,7 +454,7 @@ VB.forEach((b, i) =>
     if (e.button) return;
     x0 = e.clientX;
     v0 = vv;
-    w = VS.firstElementChild.offsetWidth * 0.26;
+    w = VS.firstElementChild.offsetWidth * (tall.matches ? 0.4 : 0.26);
   });
   addEventListener('pointermove', (e) => {
     if (x0 === null) return;
