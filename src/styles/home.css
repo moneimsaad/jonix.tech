@@ -7082,3 +7082,12 @@ footer h2 {
     translate: 0;
   }
 }
+/* footer icons stand without captions; aria-label keeps their names */
+footer .fs .tile-n {
+  height: 10px;
+  overflow: hidden;
+  visibility: hidden;
+}
+footer .fs:before {
+  height: calc(var(--sh) * 0.62 + 10px);
+}
