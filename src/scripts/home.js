@@ -658,7 +658,13 @@ addEventListener(
 let lw = innerWidth;
 addEventListener('resize', () => {
   const k = idx;
-  if (typing() || (mode === 'snap' && innerWidth === lw)) return;
+  // The keyboard shrinks the page in some browsers: keep the question being answered below the header
+  if (typing())
+    return void requestAnimationFrame(() => {
+      const open = innerHeight < parseInt(root.style.getPropertyValue('--vh')) - 120;
+      scrollTo({ top: open ? scrollY + PS[sp].getBoundingClientRect().top - 84 : tops()[idx], behavior: 'instant' });
+    });
+  if (mode === 'snap' && innerWidth === lw) return;
   lw = innerWidth;
   fit();
   if (mode === 'step') scrollTo({ top: tops()[k], behavior: 'instant' });
@@ -708,8 +714,12 @@ const v = (n) =>
   nx = document.getElementById('nx'),
   bk = document.getElementById('bk'),
   PS = [...cx.querySelector('.ps').children];
+const qk = $('.qk button', cx);
 let sp = 0;
 function paint() {
+  qk[0].textContent = HN[v('biz')] || 'خطوة تتكرر يدويًا كل يوم';
+  const said = v('note').split('، ');
+  qk.forEach((b) => b.setAttribute('aria-pressed', said.includes(b.textContent)));
   fm.elements.note.placeholder = 'مثال: ' + (HN[v('biz')] || 'خطوة تتكرر يدويًا كل يوم');
   const L = [v('need'), v('biz'), v('note') || (sp === last ? 'نحددها معًا' : '')];
   L.forEach((x, k) => {
@@ -724,7 +734,7 @@ const wa = document.getElementById('wa'),
   ML = ml.getAttribute('href');
 function send() {
   const t =
-      'مرحبًا چونيكس تك، هذا ملخص مشروعي:\nالاحتياج: ' + v('need') + '\nالقطاع: ' + v('biz') + (v('note') ? '\nالمشكلة: ' + v('note') : ''),
+      'مرحبًا چونيكس تك، هذا ملخص مشروعي:\nالاحتياج: ' + v('need') + '\nالقطاع: ' + v('biz') + (v('note') ? '\nالتفاصيل: ' + v('note') : ''),
     e = encodeURIComponent;
   wa.href = WA + '?text=' + e(t);
   ml.href = ML + '?subject=' + e('مشروع جديد: ' + v('biz')) + '&body=' + e(t.replace(/\n/g, '\r\n'));
@@ -811,6 +821,14 @@ fm.addEventListener('input', () => {
   ok.textContent = '';
   paint();
 });
+qk.forEach((b) =>
+  b.addEventListener('click', () => {
+    const l = v('note').split('، ').filter(Boolean),
+      t = b.textContent;
+    fm.elements.note.value = (l.includes(t) ? l.filter((x) => x !== t) : [...l, t]).join('، ');
+    paint();
+  }),
+);
 bk.addEventListener('click', () => {
   if (sending) return;
   if (sp === last && api) {

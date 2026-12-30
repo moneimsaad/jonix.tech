@@ -191,7 +191,7 @@ function show(id: string, focus = false) {
       el('bdi', { dir: 'ltr' }, r.phone),
     ),
     state,
-    el('dl', {}, ...row('الاحتياج', r.need), ...row('القطاع', r.sector), ...row('المشكلة', r.problem || 'لم يكتبها العميل')),
+    el('dl', {}, ...row('الاحتياج', r.need), ...row('القطاع', r.sector), ...row('التفاصيل', r.problem || 'لم يكتبها العميل')),
     el('label', { htmlFor: 'note' }, 'ملاحظات داخلية'),
     note,
     el('div', { className: 'act' }, keep, said),
