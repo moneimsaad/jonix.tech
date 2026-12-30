@@ -828,9 +828,32 @@ fm.addEventListener('submit', (e) => {
 });
 const ow = document.getElementById('work'),
   views = $('.ov button', ow);
-views.forEach((b) =>
-  b.addEventListener('click', () => {
-    views.forEach((x) => x.setAttribute('aria-pressed', x === b));
-    $('.oi img', ow).forEach((x) => x.classList.toggle('on', x.dataset.v === b.dataset.v));
-  }),
+const o3 = ow.querySelector('.o3');
+const view = (v) => {
+  v = (v + views.length) % views.length;
+  views.forEach((x) => x.setAttribute('aria-pressed', +x.dataset.v === v));
+  $('.oi img', ow).forEach((x) => x.classList.toggle('on', +x.dataset.v === v));
+  $('.o3-p', o3).forEach((x) => (x.dataset.p = (+x.dataset.v - v + views.length) % views.length));
+  o3.dataset.v = v;
+};
+view(0);
+views.forEach((b) => b.addEventListener('click', () => view(+b.dataset.v)));
+$('.o3-p', o3).forEach((x) => x.addEventListener('click', () => view(+x.dataset.v)));
+let ox = 0,
+  oy = 0;
+o3.addEventListener(
+  'touchstart',
+  (e) => {
+    ox = e.touches[0].clientX;
+    oy = e.touches[0].clientY;
+  },
+  { passive: true },
+);
+o3.addEventListener(
+  'touchend',
+  (e) => {
+    const d = e.changedTouches[0].clientX - ox;
+    if (Math.abs(d) > 40 && Math.abs(d) > Math.abs(e.changedTouches[0].clientY - oy) * 1.5) view(+o3.dataset.v + (d > 0 ? 1 : -1));
+  },
+  { passive: true },
 );

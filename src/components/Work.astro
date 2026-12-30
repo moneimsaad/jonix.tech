@@ -4,6 +4,7 @@ import { mafatih as m } from '../data/work';
 import Icon from './Icon.astro';
 ---
 <section class="ow" id="work">
+  <picture class="o3-bg"><source media="(max-width:1000px) and (min-height:501px),(min-width:1001px) and (max-aspect-ratio:1/1)" srcset={asset('img/keys.webp')} /><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" loading="lazy" /></picture>
   <svg class="og" viewBox="0 0 100 75" aria-hidden="true"><path d="M25 1.5 48.5 25 25 48.5 1.5 25zM75 1.5 98.5 25 75 48.5 51.5 25zM50 26.5 73.5 50 50 73.5 26.5 50z" /></svg>
   <div class="ot">
     <h2>من أعمالنا: مفاتيح<i class="dot"></i></h2>
@@ -22,8 +23,12 @@ import Icon from './Icon.astro';
   <div class="od">
     <div class="oz">
       <div class="ob"><div class="oh" aria-hidden="true"><i></i><i></i><i></i><span dir="ltr">mafatih.sa</span></div><div class="oi">{m.views.map((v, i) => <img class:list={{ on: !i }} data-v={i} src={asset(`img/${v.desk}`)} width="1400" height="884" loading="lazy" alt={`شاشة «${v.name}» في منصة مفاتيح`} />)}</div></div>
-      <div class="om"><div class="oi">{m.views.map((v, i) => v.phone && <img class:list={{ on: !i }} data-v={i} src={asset(`img/${v.phone}`)} width="420" height="948" loading="lazy" alt="" />)}</div></div>
+      <div class="om"><div class="oi">{m.views.map((v, i) => v.phone && <img class:list={{ on: !i }} data-v={i} src={asset(`img/${v.phone}`)} width="663" height="1416" loading="lazy" alt="" />)}</div></div>
     </div>
+    <div class="o3" data-v="0">{m.views.map((v, i) => v.phone && <div class="o3-p" data-v={i}>
+      <picture><source media="(max-width:1000px) and (min-height:501px),(min-width:1001px) and (max-aspect-ratio:1/1)" srcset={asset(`img/${v.phone}`)} /><img class="o3-s" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt={`شاشة «${v.name}» في مفاتيح على الهاتف`} loading="lazy" /></picture>
+      <picture><source media="(max-width:1000px) and (min-height:501px),(min-width:1001px) and (max-aspect-ratio:1/1)" srcset={asset('img/phone.webp')} /><img class="o3-f" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" loading="lazy" /></picture>
+    </div>)}</div>
     <div class="ov" role="group" aria-label="شاشات مفاتيح">{m.views.map((v, i) => <button type="button" aria-pressed={i ? 'false' : 'true'} data-v={i}>{v.name}</button>)}</div>
   </div>
 </section>
