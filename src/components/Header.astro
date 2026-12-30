@@ -8,10 +8,10 @@ import Tiles from './Tiles.astro';
   <i class="hb" aria-hidden="true"><b></b></i>
   <a class="lg intro" href="#top" aria-label="چونيكس تك"><Logo /></a>
   <nav id="nv">
-    <div class="hl">{sections.map((s) => <a href={`#${s.id}`}>{s.name}</a>)}<i class="nk" aria-hidden="true"></i></div>
+    <div class="hl">{sections.map((s, i) => <a href={`#${s.id}`} style={`--k:${i}`}><span>{s.name}<small>{s.hint}</small></span><svg viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 7H2M8 1 2 7l6 6" /></svg></a>)}<i class="nk" aria-hidden="true"></i></div>
     <div class="nm">
       <a class="btn" href="#start">ابدأ مشروعك</a>
-      <div class="menu-tiles"><Tiles set="contact" /><Tiles set="social" /></div>
+      <div class="menu-tiles"><section><p>تواصل معنا</p><Tiles set="contact" /></section><section><p>تابعنا</p><Tiles set="social" /></section></div>
     </div>
   </nav>
   <div class="ha"><ContactIcons /></div>

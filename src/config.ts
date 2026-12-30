@@ -21,10 +21,10 @@ export const socials: { icon: 'facebook' | 'instagram' | 'tiktok'; name: string;
 ];
 
 export const sections = [
-  { id: 'services', name: 'خدماتنا' },
-  { id: 'industries', name: 'القطاعات' },
-  { id: 'work', name: 'أعمالنا' },
-  { id: 'approach', name: 'طريقة العمل' },
+  { id: 'services', name: 'خدماتنا', hint: 'ERP وCRM ومواقع وتطبيقات' },
+  { id: 'industries', name: 'القطاعات', hint: 'شركات وسياحة وصيدليات وعقارات ومراكز طبية' },
+  { id: 'work', name: 'أعمالنا', hint: 'منصة مفاتيح لإدارة العقارات' },
+  { id: 'approach', name: 'طريقة العمل', hint: 'من الفكرة إلى التشغيل' },
 ];
 
 // Project requests: Firestore keeps them and /admin/ shows them. Setup steps: docs/REQUESTS.md

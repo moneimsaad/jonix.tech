@@ -526,7 +526,7 @@ let gT = 0,
 addEventListener(
   'wheel',
   (e) => {
-    if (mode !== 'step' || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    if (mode !== 'step' || hd.classList.contains('open') || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
     const ta = e.target.closest('textarea');
     if (ta && ta.scrollHeight > ta.clientHeight + 2) return;
     e.preventDefault();
@@ -562,7 +562,15 @@ addEventListener(
 addEventListener(
   'touchmove',
   (e) => {
-    if (mode !== 'step' || !t0 || e.touches.length > 1 || typing() || (window.visualViewport && visualViewport.scale > 1.02)) return;
+    if (
+      mode !== 'step' ||
+      hd.classList.contains('open') ||
+      !t0 ||
+      e.touches.length > 1 ||
+      typing() ||
+      (window.visualViewport && visualViewport.scale > 1.02)
+    )
+      return;
     const dx = e.touches[0].clientX - t0.x,
       dy = e.touches[0].clientY - t0.y;
     if (!tk) tk = Math.abs(dy) >= Math.abs(dx) ? 1 : 3;
@@ -649,6 +657,7 @@ document.fonts.ready.then(() => {
 });
 const menu = (o) => {
   hd.classList.toggle('open', o);
+  root.classList.toggle('menu-open', o);
   mb.setAttribute('aria-expanded', o);
 };
 mb.addEventListener('click', () => menu(!hd.classList.contains('open')));

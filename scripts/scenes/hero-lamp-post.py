@@ -4,6 +4,14 @@ from PIL import Image,ImageDraw,ImageFilter
 S='./';O='../../public/img/'
 C={'tall':((1000,1780),[(65.05,43.73,52.3,15.42),(34.7,43.97,52.45,15.1),(49.76,52.39,60.95,15.2)],(.02,.38,.98,.98)),
    'wide':((1920,1080),[(32.31,35.87,49.7,7.7),(17.05,36.09,49.8,7.56),(24.65,49.74,63.5,7.63)],(0,.3,.52,1))}
+def sides(im,v,x0=0,y0=0):
+    # on phones the window posts fell on the screen edges: strips rendered without them replace both sides
+    if v!='tall': return im
+    f=Image.new('RGB',C[v][0]);f.paste(im,(x0,y0))
+    for n,x in(('sL',0),('sR',905)):
+        t=Image.open(S+n+'.png').convert('RGB');w=t.width;a=np.ones(w);r=np.arange(w)/9
+        a=np.minimum(1,(r[::-1] if x==0 else r));m=Image.fromarray(np.tile(a*255,(t.height,1)).astype('uint8'));f.paste(t,(x,0),m)
+    return f.crop((x0,y0,x0+im.width,y0+im.height))
 def calm(im,v):
     # the low sun leaves a burnt patch on the table: hold it down
     W,H=im.size;a=np.asarray(im,float);y,x=np.mgrid[0:H,0:W];x=x/W;y=y/H
@@ -26,12 +34,12 @@ def amber(im,v,on):
     return Image.fromarray(a.clip(0,255).astype('uint8'))
 for v,l in(('tall','t'),('wide','w')):
     (W,H),D,B=C[v]
-    try: A=amber(calm(Image.open(S+l+'A.png').convert('RGB'),v),v,(0,1,2))
+    try: A=amber(calm(sides(Image.open(S+l+'A.png').convert('RGB'),v),v),v,(0,1,2))
     except FileNotFoundError: continue
     A.save(O+f'lamp-{v}.webp',quality=82 if v=='tall' else 80,method=6);A.save(S+l+'A2.png')
     x0,y0,x1,y1=round(B[0]*W),round(B[1]*H),round(B[2]*W),round(B[3]*H)
     for k in range(3):
-        try: im=Image.open(S+f'{l}{k}.png').convert('RGB');z=Image.new('RGB',(W,H));z.paste(im,(x0,y0));im=calm(z,v).crop((x0,y0,x1,y1))
+        try: im=sides(Image.open(S+f'{l}{k}.png').convert('RGB'),v,x0,y0);z=Image.new('RGB',(W,H));z.paste(im,(x0,y0));im=calm(z,v).crop((x0,y0,x1,y1))
         except FileNotFoundError: continue
         f=A.copy();f.paste(im.resize((x1-x0,y1-y0)) if im.size!=(x1-x0,y1-y0) else im,(x0,y0));f=amber(calm(f,v) if 0 else f,v,(k,)).crop((x0,y0,x1,y1))
         w,h=f.size;e=60;X=np.minimum(np.arange(w)/e if x0 else np.ones(w),(w-1-np.arange(w))/e).clip(0,1);Y=np.minimum(np.arange(h)/e,(h-1-np.arange(h))/e if y1<H else np.ones(h)).clip(0,1)
