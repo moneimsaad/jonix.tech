@@ -1,0 +1,8 @@
+---
+import { contacts } from '../config';
+import Icon from './Icon.astro';
+---
+{contacts.map((c) => {
+  const out = c.url.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {};
+  return <a class="ic" href={c.url} aria-label={`${c.name}: ${c.value}`} data-t={c.value} {...out}><Icon name={c.icon} /></a>;
+})}

@@ -1,42 +1,40 @@
-// Layout, accessibility (axe) and interaction checks against `npm run preview`. Needs playwright. Usage: npm run qa
-const {chromium}=require('playwright');const fs=require('fs');const axe=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
-const U=process.env.QA_URL||'http://localhost:4321/',W=[320,375,390,430,768,1024,1100,1280,1440,1920];const res=[];const ok=(n,v,x='')=>{res.push([v?'PASS':'FAIL',n,x]);};
-(async()=>{const b=await chromium.launch();
-const layout=async(l,w,motion)=>{const c=await b.newContext({viewport:{width:w,height:w<500?740:900},reducedMotion:motion?'no-preference':'reduce'});const p=await c.newPage();const er=[];p.on('pageerror',e=>er.push(e.message));p.on('console',m=>m.type()=='error'&&er.push(m.text()));p.on('requestfailed',r=>er.push(r.url()));p.on('response',r=>r.status()>399&&er.push(r.url()));
- await p.goto(U+(l=='en'?'en/':''));await p.waitForTimeout(300);
- const r=await p.evaluate(()=>{const W=innerWidth,bad=[];
-  const vis=e=>e.checkVisibility({visibilityProperty:true});
-  // text leaving the viewport or clipped by its own box
-  for(const e of document.querySelectorAll('h1,h2,h3,p:not(.sr),a:not(.skip),button,label,li,b,select')){if(!vis(e)||e.closest('.sr'))continue;const r=e.getBoundingClientRect();if(r.width&&(r.left<-1||r.right>W+1)&&!e.closest('.tabs'))bad.push('out:'+e.textContent.trim().slice(0,30));if(e.scrollWidth>e.clientWidth+2&&!e.closest('.tabs')&&e.clientWidth&&getComputedStyle(e).display!='inline')bad.push('clip:'+e.tagName+e.textContent.trim().slice(0,30))}
-  const small=[...document.querySelectorAll('a:not(.skip),button,select,input:not(.sr)')].filter(e=>vis(e)).map(e=>[e,(e.closest('label')||e).getBoundingClientRect()]).filter(([e,r])=>r.height<24||r.width<24).map(([e])=>e.textContent.slice(0,20)||e.type);
-  let hit='';
-  return{over:document.documentElement.scrollWidth-W,bad,small,hit,h1:document.querySelectorAll('h1').length}});
- ok(`layout ${l} ${w}${motion?' motion':' still'}`,r.over<=0&&!r.bad.length&&!er.length&&(r.hit===''||r.hit>=10),JSON.stringify({over:r.over,bad:r.bad,small:r.small,gapToLines:r.hit,errors:er}));
- if(w==390||w==1440){await p.evaluate(axe);const a=await p.evaluate(()=>axe.run({runOnly:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa','best-practice']}));ok(`axe ${l} ${w}${motion?' motion':' still'}`,!a.violations.length,a.violations.map(v=>v.id+': '+v.nodes.slice(0,4).map(n=>n.target+' '+(n.any[0]?.message||'')).join(' | ')).join(' ;; '))}
- await c.close()};
-const func=async(l)=>{const c=await b.newContext({viewport:{width:1440,height:900},permissions:['clipboard-read','clipboard-write'],acceptDownloads:true});const p=await c.newPage();const er=[];p.on('pageerror',e=>er.push(e.message));await p.goto(U+(l=='en'?'en/':''));
- const at=await p.evaluate(()=>[document.documentElement.lang,document.documentElement.dir,document.title,document.querySelector('meta[name=description]').content.length]);ok(`${l} lang/dir`,at[0]==l&&at[1]==(l=='ar'?'rtl':'ltr'),at.join(' · '));
- await p.waitForLoadState('networkidle');const seen=[];for(const y of [0,1.1,1.95,2.8,3.65,4.3]){await p.evaluate(y=>scrollTo({top:y*innerHeight,behavior:'instant'}),y);await p.waitForTimeout(500);await p.waitForLoadState('networkidle');await p.waitForTimeout(1500);seen.push(await p.evaluate(()=>{const on=[...document.querySelectorAll('[data-panel]')].map((e,i)=>e.classList.contains('on')?i:-1).filter(i=>i>=0);const c=document.querySelector('canvas'),d=c.getContext('2d').getImageData(c.width/2|0,c.height*.5|0,1,1).data;return on.join()+':'+(d[3]>0?1:0)}))}ok(`${l} scroll story`,seen.join(' ')=='0:1 1:1 2:1 3:1 4:1 5:1',seen.join(' '));
- const inert=await p.evaluate(()=>getComputedStyle(document.querySelector('.panel.hero')).visibility);ok(`${l} hidden hero is not focusable`,inert=='hidden');await p.evaluate(()=>scrollTo({top:0,behavior:'instant'}));await p.waitForTimeout(800);
-await p.setViewportSize({width:1440,height:900});await p.waitForTimeout(300);
- await p.locator('[role=tab]').first().focus();await p.keyboard.press('ArrowDown');await p.keyboard.press('ArrowDown');await p.waitForTimeout(500);ok(`${l} industries keyboard`,await p.locator('[role=tab]').nth(2).getAttribute('aria-selected')=='true'&&await p.locator('[role=tabpanel]').nth(2).isVisible()&&!await p.locator('[role=tabpanel]').nth(0).isVisible());
- await p.selectOption('#f-for',{index:1});await p.fill('#f-note','test');await p.click('[data-copy]');const clip=await p.evaluate(()=>navigator.clipboard.readText());ok(`${l} copy brief`,clip.includes('test')&&clip.split('\n').length>=6,clip.replace(/\n/g,' / '));
- const [d]=await Promise.all([p.waitForEvent('download'),p.click('[data-download]')]);ok(`${l} download`,true,d.suggestedFilename());
- for(const id of ['solutions','industries','approach','start']){await p.click(`header a[href="#${id}"]`);await p.waitForTimeout(1100);const y=await p.evaluate(i=>document.getElementById(i).getBoundingClientRect().top,id);ok(`${l} anchor #${id}`,y>-60&&y<130,Math.round(y)+'px')}
- const lb=await p.locator('header [data-lang]').boundingBox();await p.mouse.click(lb.x+10,lb.y+15);await p.waitForURL(u=>(l=='en')==!String(u).includes('/en/'));ok(`${l} switch keeps section`,p.url().endsWith('#start')&&(l=='en')==!p.url().includes('/en/'),p.url());
- if(l=='ar'){await p.goto(U);await p.waitForURL('**/en/');ok('preference remembered',true,p.url());await p.click('header [data-lang]');await p.waitForLoadState();await p.goto(U);await p.waitForTimeout(300);ok('back to Arabic remembered',p.url()==U)}
- ok(`${l} no JS errors`,!er.length,er.join());await c.close();
- const m=await(await b.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true})).newPage();await m.goto(U+(l=='en'?'en/':''));await m.click('[data-menu-open]');await m.waitForTimeout(500);await m.screenshot({path:`docs/screenshots/menu-${l}.jpg`});await m.keyboard.press('Escape');const closed=!await m.locator('[data-menu]').isVisible();await m.click('[data-menu-open]');await m.click('.sheet a[href="#approach"]');await m.waitForTimeout(1200);ok(`${l} mobile menu`,closed&&!await m.locator('[data-menu]').isVisible(),'esc + link close')};
-// At every stop, on phones, tablets and laptops: how much of the text sits on opaque pixels of the scene, and is any text cut by the screen
-const clear=async(l,w,h)=>{const c=await b.newContext({viewport:{width:w,height:h}});const p=await c.newPage();await p.goto(U+(l=='en'?'en/':''));await p.waitForLoadState('networkidle');const out=[];let bad=0;
- for(const y of [0,1.1,1.95,2.8,3.65,4.3]){await p.evaluate(y=>scrollTo({top:y*innerHeight,behavior:'instant'}),y);await p.waitForTimeout(400);await p.waitForLoadState('networkidle');await p.waitForTimeout(2300);
-  const r=await p.evaluate(()=>{const c=document.querySelector('canvas'),x=c.getContext('2d'),q=c.getBoundingClientRect(),k=c.width/q.width;let on=0,all=0,cut=0;
-   for(const e of document.querySelectorAll('.panel.on .say :is(h1,h2,p,li,a)')){if(!e.checkVisibility())continue;const g=document.createRange();g.selectNodeContents(e);for(const t of g.getClientRects()){if(t.bottom>innerHeight||t.left<0||t.right>innerWidth||t.top<document.querySelector('.top').getBoundingClientRect().bottom-4)cut++;const x0=Math.max(t.left,q.left),x1=Math.min(t.right,q.right),y0=Math.max(t.top,q.top),y1=Math.min(t.bottom,q.bottom);all+=t.width*t.height;if(x1-x0<1||y1-y0<1)continue;const W=Math.round((x1-x0)*k),H=Math.round((y1-y0)*k);if(!W||!H)continue;const d=x.getImageData(Math.round((x0-q.left)*k),Math.round((y0-q.top)*k),W,H).data;let n=0;for(let i=3;i<d.length;i+=4)n+=d[i]>40;on+=n/k/k}}
-   const d=x.getImageData(0,0,c.width,c.height).data;let sum=0;for(let i=3;i<d.length;i+=40)sum+=d[i]>40;return{on:Math.round(on/all*1000)/10,cut,fill:Math.round(sum/(d.length/40)*100)}});
-  if(r.on>1||r.cut||r.fill<8)bad++;out.push(`${r.on}%${r.cut?' cut '+r.cut:''}`)}
- ok(`text clear of scene ${l} ${w}x${h}`,!bad,out.join(' · '));await c.close()};
-const VIEWS=[[320,568],[375,667],[390,664],[390,760],[430,932],[600,960],[768,1024],[820,1180],[1024,1366],[667,375],[844,390],[932,430],[1024,768],[1180,820],[1440,900],[1920,1080]];
-// QA_PART=text or QA_PART=rest runs one half
-const part=process.env.QA_PART,L=['ar','en'];const jobs=[...(part=='rest'?[]:L.flatMap(l=>VIEWS.map(v=>()=>clear(l,...v)))),...(part=='text'?[]:[()=>func('ar'),()=>func('en'),...L.flatMap(l=>W.flatMap(w=>[()=>layout(l,w,false),()=>layout(l,w,true)]))])];
-await Promise.all(Array.from({length:7},async()=>{for(let j;j=jobs.shift();)await j().catch(e=>ok('threw',false,e.message.slice(0,300)))}));
-await b.close();res.sort((a,b)=>a[1]<b[1]?-1:1);if(!part)fs.writeFileSync('docs/qa-results.txt',res.map(r=>r.join('  ')).join('\n')+'\n');for(const r of res)if(r[0]=='FAIL'||process.argv[2])console.log(r.join('  '));console.log(res.filter(r=>r[0]=='PASS').length+'/'+res.length)})()
+// Browser checks on a running preview. Usage: npm run preview, then npm run qa [url]
+const { chromium } = require('playwright');
+const url = process.argv[2] || 'http://localhost:4321/';
+const sizes = [[1920, 950], [1536, 730], [1366, 600], [1024, 768], [1024, 1366], [820, 1180], [390, 844], [360, 640], [320, 568]];
+(async () => {
+  const browser = await chromium.launch();
+  let failed = 0;
+  const check = (ok, text) => { if (!ok) failed++; console.log(ok ? 'ok  ' : 'FAIL', text); };
+  for (const [width, height] of sizes) {
+    const page = await browser.newPage({ viewport: { width, height } });
+    const errors = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    page.on('response', (r) => { if (r.status() >= 400) errors.push(r.url()); });
+    await page.goto(url);
+    await page.waitForTimeout(1200);
+    const at = () => page.evaluate(() => scrollY / innerHeight);
+    await page.mouse.move(width / 2, height / 2);
+    await page.mouse.wheel(0, 120);
+    await page.waitForTimeout(1300);
+    const one = await at();
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+    check(Math.abs(one - 1) < 0.02 && !overflow && !errors.length, `${width}x${height} one scroll moves ${one.toFixed(2)} section, overflow ${overflow} ${errors.join(' ')}`);
+    await page.close();
+  }
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  await page.goto(`${url}#start`);
+  await page.waitForTimeout(2200);
+  await page.locator('input[name=need]').first().click();
+  await page.click('#nx');
+  await page.waitForTimeout(400);
+  await page.locator('input[name=biz]').first().click();
+  await page.click('#nx');
+  await page.waitForTimeout(400);
+  await page.fill('#note', 'اختبار & رموز #1');
+  await page.click('#nx');
+  const links = await page.evaluate(() => ['wa', 'ml'].map((id) => decodeURIComponent(document.getElementById(id).href)));
+  check(links.every((l) => l.includes('اختبار & رموز #1')), 'the project summary reaches the WhatsApp and email links');
+  await browser.close();
+  process.exit(failed ? 1 : 0);
+})();

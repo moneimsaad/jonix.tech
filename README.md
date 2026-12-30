@@ -1,33 +1,25 @@
 # Jonix Tech website
 
-Phase 01: the homepage, in Arabic (`/`, default, RTL) and English (`/en/`, LTR).
-Static site built with Astro. No UI framework, no third-party requests at runtime.
+The homepage of Jonix Tech (چونيكس تك), a static Astro site in Arabic.
 
-```bash
-npm install
-npm run dev       # development, http://localhost:4321
-npm run build     # static output in dist/
-npm run preview   # serve dist/ on http://localhost:4321
-npm run check     # type check
-npm run qa        # layout, accessibility and interaction checks (needs preview running and Playwright installed)
-npm run capture   # share images and screenshots (same needs)
-```
+- `npm ci`, then `npm run dev` to work on it
+- `npm run check` and `npm run build` before pushing
+- `npm run preview`, then `npm run qa` for the browser checks (needs Playwright with Chromium)
 
-| Where | What |
+Every push to `main` builds the site and deploys it to GitHub Pages.
+
+## Where things are
+
+| What | Where |
 | --- | --- |
-| `src/styles/tokens.css` | All colours, type, spacing, shape and motion values |
-| `src/i18n/ar.ts`, `en.ts` | All copy and metadata. `en` is typed against `ar`, so a missing string fails the check |
-| `src/lib/site.ts` | Contact email. While `null`, the page offers copy and download only |
-| `src/components/sections` | One file per homepage section |
-| `src/scripts/story.ts` | Plays the scene: scrolling moves the camera, a short clip runs at each stop, and only nearby frames load |
-| `public/core` | The rendered scene (AVIF): `tall` for upright phones and tablets, `wide` for everything else, `still` for finished pictures |
-| `scripts/render` | The screen interfaces (`ui.html`, `ui.cjs`), the Blender scene (`screens.py`) and the encoder (`encode.py`) that produce `public/core` and `src/data/frames.json` |
-| `src/scripts` | Browser behaviour, one module per feature |
-| `docs/` | Delivery report, screenshots, test output |
+| Phone, WhatsApp, email, Facebook, Instagram, TikTok | `src/config.ts` |
+| Page sections, in order | `src/components/`, put together in `src/pages/index.astro` |
+| Styles and behaviour | `src/styles/home.css`, `src/scripts/home.js` |
+| Rendered scenes | `public/img/` |
+| Blender scripts of the scenes | `scripts/scenes/`, kept as a record; the textures they load are not in the repository |
 
-## Publishing
+A social icon says «قريبًا» until its page address is added in `src/config.ts`; then it becomes a link.
 
-`.github/workflows/pages.yml` builds and deploys to GitHub Pages on every push to `main`. Enable it once under
-Settings > Pages > Source: GitHub Actions. Paths and metadata follow whatever address Pages reports, including a custom domain.
+`/en/` leads to the Arabic page until the English version is ready.
 
-The identity (logo, colours, type) is a proposal and is not approved yet. See `docs/REPORT.md`.
+Fonts: Alexandria and IBM Plex Sans Arabic, both under the SIL Open Font License (`docs/`). Social icons: Simple Icons (CC0).

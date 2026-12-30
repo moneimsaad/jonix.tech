@@ -1,5 +1,0 @@
-ar-mobile   performance 100  accessibility 100  best-practices 96  seo 100  agentic-browsing 100  LCP 1.8 s  CLS 0  TBT 50 ms   Total size was 941 KiB
-ar-desktop  performance 100  accessibility 100  best-practices 100  seo 100  agentic-browsing 100  LCP 0.4 s  CLS 0  TBT 0 ms   Total size was 1,110 KiB
-en-mobile   performance 100  accessibility 100  best-practices 96  seo 100  agentic-browsing 100  LCP 1.8 s  CLS 0  TBT 20 ms   Total size was 991 KiB
-en-desktop  performance 100  accessibility 100  best-practices 100  seo 100  agentic-browsing 100  LCP 0.4 s  CLS 0  TBT 0 ms   Total size was 1,143 KiB
-# best-practices 96 on mobile: Lighthouse flags the aspect ratio of a fallback image that is hidden and never displayed while the film runs.

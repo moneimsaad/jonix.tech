@@ -1,0 +1,20 @@
+---
+import { sections } from '../config';
+import ContactIcons from './ContactIcons.astro';
+import Logo from './Logo.astro';
+import SocialIcons from './SocialIcons.astro';
+---
+<header id="hd">
+  <a class="lg intro" href="#top" aria-label="چونيكس تك"><Logo /></a>
+  <nav id="nv">
+    {sections.map((s) => <a href={`#${s.id}`}>{s.name}</a>)}
+    <div class="nm">
+      <a class="btn" href="#start">ابدأ مشروعك</a>
+      <div class="is"><ContactIcons /></div>
+      <div class="is"><SocialIcons /></div>
+    </div>
+  </nav>
+  <div class="is ha"><ContactIcons /></div>
+  <a class="btn" href="#start">ابدأ مشروعك</a>
+  <button class="mb" id="mb" aria-label="القائمة" aria-expanded="false" aria-controls="nv"><svg width="28" height="14" stroke="currentColor" stroke-width="2.5"><path d="M0 2h28M8 12h20" /></svg></button>
+</header>

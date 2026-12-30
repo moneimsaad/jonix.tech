@@ -1,43 +1,33 @@
 ---
-import '../styles/tokens.css';
-import '../styles/base.css';
-import arabic from '../assets/fonts/readex-pro-arabic-wght-normal.woff2?url';
-import latin from '../assets/fonts/readex-pro-latin-wght-normal.woff2?url';
-import { dirOf, pathOf, withBase, type Dict, type Lang } from '../i18n';
-interface Props { lang: Lang; t: Dict }
-const { lang, t } = Astro.props;
-const abs = (p: string) => new URL(p, Astro.site).href;
-const og = abs(withBase(`/og-${lang}.png`));
-const ld = { '@context': 'https://schema.org', '@type': 'Organization', name: 'Jonix Tech', alternateName: 'جونيكس تك', url: abs(pathOf('ar')), description: t.meta.description };
+import '../styles/home.css';
+import arabic from '../assets/fonts/alexandria-arabic-wght-normal.woff2?url';
+import { asset } from '../lib/asset';
+import { email, phone } from '../config';
+const title = 'چونيكس تك | أنظمة ERP وCRM ومواقع وتطبيقات للشركات';
+const description = 'چونيكس تك تصمم وتبني أنظمة ERP وCRM والمواقع وتطبيقات الموبايل على طريقة عمل شركتك، مع ربط الأنظمة وأتمتة الخطوات المتكررة.';
+const abs = (p: string) => new URL(asset(p), Astro.site).href;
+const ld = { '@context': 'https://schema.org', '@type': 'Organization', name: 'Jonix Tech', alternateName: 'چونيكس تك', url: abs(''), logo: abs('favicon.svg'), description, email, telephone: `+2${phone}` };
 ---
 <!doctype html>
-<html lang={lang} dir={dirOf(lang)}>
+<html lang="ar" dir="rtl">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{t.meta.title}</title>
-    <meta name="description" content={t.meta.description} />
-    {lang === 'ar' && (
-      <script is:inline define:vars={{ en: pathOf('en') }}>try { if (localStorage.getItem('jonix-lang') === 'en') location.replace(en + location.hash); } catch {}</script>
-    )}
-    {/* Decided before first paint, so the scroll-driven stage never causes a layout shift */}
-    <script is:inline>if (matchMedia('(prefers-reduced-motion: no-preference)').matches && !navigator.connection?.saveData) document.documentElement.classList.add('live');</script>
-    <link rel="canonical" href={abs(pathOf(lang))} />
-    <link rel="alternate" hreflang="ar" href={abs(pathOf('ar'))} />
-    <link rel="alternate" hreflang="en" href={abs(pathOf('en'))} />
-    <link rel="alternate" hreflang="x-default" href={abs(pathOf('ar'))} />
-    <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
-    <meta name="theme-color" content="#ffffff" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={abs('')} />
+    <link rel="icon" href={asset('favicon.svg')} type="image/svg+xml" />
+    <meta name="theme-color" content="#06282d" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content={t.meta.siteName} />
-    <meta property="og:title" content={t.meta.title} />
-    <meta property="og:description" content={t.meta.description} />
-    <meta property="og:url" content={abs(pathOf(lang))} />
-    <meta property="og:locale" content={lang === 'ar' ? 'ar_AR' : 'en_US'} />
-    <meta property="og:image" content={og} />
+    <meta property="og:site_name" content="چونيكس تك" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={abs('')} />
+    <meta property="og:locale" content="ar_EG" />
+    <meta property="og:image" content={abs('og.jpg')} />
     <meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preload" as="font" type="font/woff2" href={lang === 'ar' ? arabic : latin} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={arabic} crossorigin />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(ld)} />
   </head>
   <body><slot /></body>

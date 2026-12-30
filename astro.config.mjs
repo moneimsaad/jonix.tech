@@ -5,7 +5,6 @@ export default defineConfig({
   site: process.env.SITE_ORIGIN || 'https://jonix.tech',
   base: process.env.BASE_PATH || '/',
   output: 'static',
-  i18n: { defaultLocale: 'ar', locales: ['ar', 'en'], routing: { prefixDefaultLocale: false } },
   build: { inlineStylesheets: 'always' },
   devToolbar: { enabled: false },
 });
