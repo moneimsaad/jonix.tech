@@ -1,10 +1,11 @@
 exec(open('./v9r/prim.py').read())
-sq=kind.endswith('sq');dawn=kind.startswith('dawn')
+# kinds: night, dawn (wide), nightsq, dawnsq (short phones held sideways), nighttall, dawntall (phones: the clock alone)
+tall=kind.endswith('tall');sq=kind.endswith('sq') or tall;dawn=kind.startswith('dawn')
 wall=M('0c3a42',.85);oak=M('8f5b34',.4,wood=True);lin=M('e9dfcd',.9);ter=M('b8492a',.9);teal=M('0f4d57',.6);cream=M('f3ecdf',.6)
 # window wall
-pic(-.4,7.5,2.0,15,8.44,tex(D+('cairo/morning-f.png' if dawn else 'cairo/night.png'),1.5 if dawn else 1.35))
+pic(-.57 if tall else -.4,7.5,2.0,15,8.44,tex(D+('cairo/morning-f.png' if dawn else 'cairo/night.png'),1.5 if dawn else 1.35))
 box(0,3.4,-1,9,.12,1.45,wall,0);box(0,3.4,2.75,9,.12,1,wall,0)
-for x in(-3.1,-1.55,0,1.55,3.1): box(x,3.4,.4,.05,.1,2.4,blk,.006)
+for x in(-3.1,-1.55,0,1.55,3.1): box(x+(.61 if tall else 0),3.4,.4,.05,.1,2.4,blk,.006)
 # curtains
 cu=M('d8b98a' ,.95)
 for s0,s1 in((-3.4,-2.35),(1.75,3.4)):
@@ -20,15 +21,16 @@ T=.66;ys=.25;PT=[]
 em=M('12343a',em=.35)
 # phone
 PW,PH=(.215,.435);px=.30 if not sq else .285;pz=T+.035+PH/2
-box(px,ys+.012,pz-PH/2-.011,PW+.022,.02,PH+.022,blk,.026);box(px,ys+.0005,pz-PH/2,PW,.002,PH,em,0);box(px,ys+.03,T,.17,.17,.03,brass,.012);box(px,ys+.045,T+.02,.1,.02,.2,brass,.008)
-PT.append(('PHONE',(px-PW/2,ys-.0006,pz-PH/2),(px+PW/2,ys-.0006,pz+PH/2)))
+if not tall:
+  box(px,ys+.012,pz-PH/2-.011,PW+.022,.02,PH+.022,blk,.026);box(px,ys+.0005,pz-PH/2,PW,.002,PH,em,0);box(px,ys+.03,T,.17,.17,.03,brass,.012);box(px,ys+.045,T+.02,.1,.02,.2,brass,.008)
+if not tall: PT.append(('PHONE',(px-PW/2,ys-.0006,pz-PH/2),(px+PW/2,ys-.0006,pz+PH/2)))
 # clock
 CW,CH=.40,.165;cx=-.25 if not sq else -.17;cz=T+.055+CH/2
 box(cx,ys+.09,cz-CH/2-.035,CW+.07,.16,CH+.07,M('ffb020',.35),.05);box(cx,ys+.0115,cz-CH/2,CW,.004,CH,em,0)
 for a in(-.15,.15): cyl(cx+a,ys+.09,T,.022,.025,brass)
 PT.append(('CLOCK',(cx-CW/2,ys+.009,cz-CH/2),(cx+CW/2,ys+.009,cz+CH/2)))
 # lamp, glass, books
-lx=-.62 if not sq else -.44;ly=.62
+lx=-.36 if tall else -.62 if not sq else -.44;ly=.62
 cyl(lx,ly,T,.085,.02,brass);cyl(lx,ly,T+.02,.008,.30,brass);sh=M('f6dcae' if not dawn else 'efe3cc',.8,em=1.5 if not dawn else 0);cyl(lx,ly,T+.27,.15,.2,sh,.105,.004)
 if not dawn: bpy.ops.object.light_add(type='POINT',location=(lx,ly-.1,T+.24));l=bpy.context.object.data;l.energy=5;l.color=(1,.66,.34);l.shadow_soft_size=.08
 gl=bpy.data.materials.new('g');gl.use_nodes=True;b=gl.node_tree.nodes['Principled BSDF'];b.inputs['Transmission Weight'].default_value=1;b.inputs['Roughness'].default_value=.02;b.inputs['Base Color'].default_value=(.85,.95,.95,1)
@@ -46,6 +48,7 @@ w=bpy.data.worlds.new('w');sc.world=w;w.use_nodes=True;w.node_tree.nodes['Backgr
 cam=bpy.data.cameras.new('c');co=bpy.data.objects.new('c',cam);sc.collection.objects.link(co);sc.camera=co;co.rotation_euler=(math.pi/2,0,0);cam.sensor_fit='HORIZONTAL';cam.lens=36
 if sq: co.location=(.06,-.80,1.04);cam.shift_y=-.05
 else: co.location=(.02,-1.42,1.06);cam.shift_x=.175;cam.shift_y=-.02
+if tall: co.location=(cx,-1.2,1.0);cam.lens=73;cam.shift_y=0
 cam.dof.use_dof=True;cam.dof.focus_distance=ys-co.location.y;cam.dof.aperture_fstop=3.2 if not sq else 4
 r=sc.render;r.resolution_x,r.resolution_y=W,H;bpy.context.view_layer.update()
 from bpy_extras.object_utils import world_to_camera_view as wv

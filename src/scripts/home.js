@@ -130,7 +130,7 @@ const note = (t) => {
 const T = [
   tabs(wk, [$('.lst>li', wk), $('.ui', wk), $('.pu', wk), chs, $('.px', wk)], [$('.lst>li>button', wk), chs], wk, () => note('')),
   tabs(ix, [$('.sb>picture', ix), $('.sp>article', ix), $('.sk>div', ix), sn], [sn], ix),
-  tabs(nv, [$('.nb button', nv), $('.nx>div', nv)], [$('.nb button', nv)], nv, clock),
+  tabs(nv, [$('.nb button', nv), $('.nx>div', nv), $('.ncard>div', nv)], [$('.nb button', nv)], nv, clock),
 ];
 const S = T[0],
   ui = $('.ui', wk),
