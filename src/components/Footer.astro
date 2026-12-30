@@ -1,21 +1,21 @@
 ---
 import { sections } from '../config';
-import ContactIcons from './ContactIcons.astro';
 import Logo from './Logo.astro';
-import SocialIcons from './SocialIcons.astro';
+import Tiles from './Tiles.astro';
 ---
 <footer>
   <i class="fb" aria-hidden="true"></i>
   <div class="fm">
-    <div class="fl2">
-      <a class="lg" href="#top" aria-label="چونيكس تك، أول الصفحة"><Logo /></a>
-      <p>نبني التقنية التي تدفع أعمالك إلى الأمام.</p>
-    </div>
-    <div class="fg"><h2>تواصل معنا</h2><div class="is dm"><ContactIcons /></div></div>
-    <div class="fg"><h2>تابعنا</h2><div class="is dm"><SocialIcons /></div></div>
+    <a class="lg" href="#top" aria-label="چونيكس تك، أول الصفحة"><Logo /></a>
+    <p>نبني التقنية التي تدفع أعمالك إلى الأمام.</p>
+  </div>
+  <div class="fs">
+    <section><h2>تواصل معنا</h2><Tiles set="contact" /></section>
+    <section><h2>تابعنا</h2><Tiles set="social" /></section>
   </div>
   <div class="fz">
-    <nav aria-label="روابط الصفحة">{sections.map((s) => <a href={`#${s.id}`}>{s.name}</a>)}<a href="#start">ابدأ مشروعك</a></nav>
+    <nav aria-label="روابط الصفحة">{sections.map((s) => <a href={`#${s.id}`}>{s.name}</a>)}</nav>
     <span>جميع الحقوق محفوظة، چونيكس تك</span>
+    <a class="up" href="#top" aria-label="أول الصفحة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6" /></svg></a>
   </div>
 </footer>

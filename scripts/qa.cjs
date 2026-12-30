@@ -1,7 +1,7 @@
 // Browser checks on a running preview. Usage: npm run preview, then npm run qa [url]
 const { chromium } = require('playwright');
 const url = process.argv[2] || 'http://localhost:4321/';
-const sizes = [[1920, 950], [1536, 730], [1366, 600], [1024, 768], [1024, 1366], [820, 1180], [390, 844], [360, 640], [320, 568]];
+const sizes = [[1920, 950], [1536, 730], [1366, 600], [1024, 768], [1024, 1366], [820, 1180], [480, 720], [430, 800], [390, 844], [360, 640], [320, 568]];
 (async () => {
   const browser = await chromium.launch();
   let failed = 0;

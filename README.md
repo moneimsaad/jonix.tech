@@ -24,4 +24,4 @@ A social icon says «قريبًا» until its page address is added in `src/conf
 
 `/en/` leads to the Arabic page until the English version is ready.
 
-Fonts: Alexandria and IBM Plex Sans Arabic, both under the SIL Open Font License (`docs/`). Social and store icons: Simple Icons (CC0).
+Fonts: Alexandria and IBM Plex Sans Arabic, both under the SIL Open Font License (`docs/`). Social and store icons: Simple Icons (CC0). The phone and envelope on the rendered tiles: Bootstrap Icons (MIT).

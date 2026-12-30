@@ -2,19 +2,19 @@
 import { sections } from '../config';
 import ContactIcons from './ContactIcons.astro';
 import Logo from './Logo.astro';
-import SocialIcons from './SocialIcons.astro';
+import Tiles from './Tiles.astro';
 ---
 <header id="hd">
+  <i class="hb" aria-hidden="true"><b></b></i>
   <a class="lg intro" href="#top" aria-label="چونيكس تك"><Logo /></a>
   <nav id="nv">
-    {sections.map((s) => <a href={`#${s.id}`}>{s.name}</a>)}
+    <div class="hl">{sections.map((s) => <a href={`#${s.id}`}>{s.name}</a>)}<i class="nk" aria-hidden="true"></i></div>
     <div class="nm">
       <a class="btn" href="#start">ابدأ مشروعك</a>
-      <div class="is"><ContactIcons /></div>
-      <div class="is"><SocialIcons /></div>
+      <div class="menu-tiles"><Tiles set="contact" /><Tiles set="social" /></div>
     </div>
   </nav>
-  <div class="is ha"><ContactIcons /></div>
-  <a class="btn" href="#start">ابدأ مشروعك</a>
-  <button class="mb" id="mb" aria-label="القائمة" aria-expanded="false" aria-controls="nv"><svg width="28" height="14" stroke="currentColor" stroke-width="2.5"><path d="M0 2h28M8 12h20" /></svg></button>
+  <div class="ha"><ContactIcons /></div>
+  <a class="hc" href="#start">ابدأ مشروعك<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M20 12H5m6-7-7 7 7 7" /></svg></a>
+  <button class="mb" id="mb" aria-label="القائمة" aria-expanded="false" aria-controls="nv"><i></i><i></i></button>
 </header>

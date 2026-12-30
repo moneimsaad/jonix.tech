@@ -278,7 +278,7 @@ const root = document.documentElement,
   secs = [...$('main>section'), document.querySelector('footer')],
   rail = document.querySelector('.rail'),
   rb = $('button', rail),
-  links = $('nav#nv>a'),
+  links = $('nav#nv .hl>a'),
   top0 = document.getElementById('top');
 const fm = document.getElementById('fm');
 let mode = '',
@@ -417,6 +417,14 @@ const tops = () => {
     return t;
   });
 };
+const nk = document.querySelector('.hl');
+const mark = () => {
+  const a = nk.querySelector('.now');
+  nk.style.setProperty('--o', a ? 1 : 0);
+  if (a) nk.style.setProperty('--x', a.offsetLeft + a.offsetWidth / 2 + 'px');
+};
+document.fonts?.ready.then(mark);
+addEventListener('resize', mark);
 const active = (i) => {
   if (i === idx) return;
   idx = i;
@@ -431,6 +439,8 @@ const active = (i) => {
   dk();
   rb.forEach((b, n) => b.setAttribute('aria-current', n === k));
   links.forEach((a) => a.classList.toggle('now', document.querySelector(a.hash) === s));
+  hd.style.setProperty('--pr', i / (secs.length - 1));
+  mark();
 };
 const near = () => {
   const t = tops();

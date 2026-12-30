@@ -1,7 +1,0 @@
----
-import { socials } from '../config';
-import Icon from './Icon.astro';
----
-{socials.map((s) => s.url
-  ? <a class="ic" href={s.url} aria-label={s.name} data-t={s.name} target="_blank" rel="noopener"><Icon name={s.icon} /></a>
-  : <button type="button" class="ic" aria-label={`${s.name}، قريبًا`} data-t={`${s.name}، قريبًا`}><Icon name={s.icon} /></button>)}

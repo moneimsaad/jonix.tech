@@ -1,0 +1,23 @@
+---
+// Rendered icon tiles (scripts/scenes/contact-icons.py): unlit and lit
+import { asset } from '../lib/asset';
+import { contacts, socials } from '../config';
+interface Props { set: 'contact' | 'social' }
+const contact = Astro.props.set === 'contact';
+const items = contact
+  ? contacts.map((c) => ({ icon: c.icon, name: c.name, tip: c.value, url: c.url as string }))
+  : socials.map((s) => ({ icon: s.icon, name: s.name, tip: s.url ? s.name : 'قريبًا', url: s.url }));
+---
+<div class:list={['tls', { lit: contact }]}>
+  {items.map((t, i) => {
+    const Tag = (t.url ? 'a' : 'button') as 'a';
+    const link: Record<string, string> = t.url ? { href: t.url, ...(t.url.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {}) } : { type: 'button' };
+    return (
+      <Tag class="tile" style={`--k:${i}`} aria-label={t.tip === t.name ? t.name : `${t.name}: ${t.tip}`} {...link}>
+        <span class="tile-b"><img src={asset(`img/i-${t.icon}-0.webp`)} width="256" height="300" alt="" loading="lazy" /><img src={asset(`img/i-${t.icon}-1.webp`)} width="256" height="300" alt="" loading="lazy" /></span>
+        <span class="tile-n">{t.name}</span>
+        <span class="tile-t" dir="auto">{t.tip}</span>
+      </Tag>
+    );
+  })}
+</div>
