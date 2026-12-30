@@ -7001,3 +7001,84 @@ footer h2 {
     height: 34px;
   }
 }
+/* footer icons: small, all on one shelf */
+footer {
+  --tw: clamp(52px, 4vw, 72px) !important;
+  --sh: calc(var(--tw) * 0.42) !important;
+}
+.fs .tls {
+  --tg: clamp(16px, 1.8vw, 32px);
+}
+.fs .tile {
+  font-size: 15px;
+}
+.fs .tile-b img + img {
+  filter: drop-shadow(0 0 9px #ffa01e66);
+}
+.fs .tile:hover .tile-b {
+  translate: 0 -4px;
+}
+.fs .tile-n {
+  height: 40px;
+}
+footer h2 {
+  font-size: clamp(16px, 1.2vw, 20px);
+}
+.fs:before {
+  height: calc(var(--sh) * 0.62 + 40px);
+}
+@media (min-width: 601px) and (max-width: 1000px) and (min-height: 700px), (min-width: 1001px) and (max-aspect-ratio: 1/1) {
+  footer {
+    --tw: clamp(60px, 7.6vw, 80px) !important;
+  }
+  .fs .tls {
+    --tg: 2.4vw;
+  }
+  .fs .tile {
+    font-size: 16px;
+  }
+}
+@media (max-width: 600px) {
+  footer {
+    --tw: clamp(40px, 12.4vw, 54px) !important;
+    padding-top: 34px;
+  }
+  .fm {
+    gap: 10px;
+  }
+  .fs {
+    display: flex;
+    margin-top: 26px;
+  }
+  .fs:before {
+    display: block;
+  }
+  .fs section:before {
+    display: none;
+  }
+  .fs .tls {
+    --tg: clamp(3px, 1.4vw, 8px);
+  }
+  .fs .tile {
+    font-size: clamp(12px, 3.3vw, 14px);
+  }
+  .fs .tile-n {
+    height: 34px;
+  }
+  .fs:before {
+    height: calc(var(--sh) * 0.62 + 34px);
+  }
+  footer h2 {
+    font-size: 16px;
+    margin-bottom: 10px;
+  }
+  .fs section:last-child .tile:last-child .tile-t {
+    left: 0;
+    translate: 0;
+  }
+  .fs section:first-child .tile:first-child .tile-t {
+    left: auto;
+    right: 0;
+    translate: 0;
+  }
+}
