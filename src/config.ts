@@ -23,5 +23,17 @@ export const socials: { icon: 'facebook' | 'instagram' | 'tiktok'; name: string;
 export const sections = [
   { id: 'services', name: 'خدماتنا' },
   { id: 'industries', name: 'القطاعات' },
+  { id: 'work', name: 'أعمالنا' },
   { id: 'approach', name: 'طريقة العمل' },
 ];
+
+// Project requests: Firestore keeps them and /admin/ shows them. Setup steps: docs/REQUESTS.md
+// These two values are public by design; firestore.rules is what protects the data.
+// While they are empty, the form hands the summary to WhatsApp or email instead.
+export const firebase = {
+  projectId: import.meta.env.PUBLIC_FIREBASE_PROJECT || '',
+  apiKey: import.meta.env.PUBLIC_FIREBASE_KEY || '',
+};
+// Only for tests on a local emulator
+export const emulator: boolean = import.meta.env.PUBLIC_FIREBASE_EMULATOR === '1';
+export const requestsOn = Boolean(firebase.projectId && firebase.apiKey);

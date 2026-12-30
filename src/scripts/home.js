@@ -100,7 +100,7 @@ const clock = (i) => {
     cm = Math.round(a + (b - a) * e);
     const h = Math.floor(cm / 60) % 12 || 12;
     ck.textContent = (h + ':' + String(cm % 60).padStart(2, '0')).replace(/\d/g, (x) => '٠١٢٣٤٥٦٧٨٩'[x]);
-        ck.parentNode.setAttribute('aria-label', `${ck.textContent}، انتقل إلى الموعد التالي`);
+    ck.parentNode.setAttribute('aria-label', `${ck.textContent}، انتقل إلى الموعد التالي`);
     if (p < 1) cr = requestAnimationFrame(f);
     else dk();
   };
@@ -496,7 +496,7 @@ addEventListener(
   },
   { passive: false },
 );
-const typing = () => fm.contains(document.activeElement) && document.activeElement.matches('textarea');
+const typing = () => fm.contains(document.activeElement) && document.activeElement.matches('textarea, input[type=text], input[type=tel]');
 let t0 = null,
   tk = 0;
 addEventListener(
@@ -621,7 +621,7 @@ const v = (n) =>
 let sp = 0;
 function paint() {
   fm.elements.note.placeholder = 'مثال: ' + (HN[v('biz')] || 'خطوة تتكرر يدويًا كل يوم');
-  const L = [v('need'), v('biz'), v('note') || (sp === 3 ? 'نحددها معًا' : '')];
+  const L = [v('need'), v('biz'), v('note') || (sp === last ? 'نحددها معًا' : '')];
   L.forEach((x, k) => {
     document.getElementById('b' + (k + 1)).textContent = x;
     cx.classList.toggle('a' + k, !!x);
@@ -641,6 +641,10 @@ function send() {
 }
 wa.addEventListener('click', () => (ok.textContent = 'اضغط «إرسال» داخل واتساب.'));
 ml.addEventListener('click', () => (ok.textContent = 'أرسل الرسالة من برنامج الإيميل.'));
+const api = fm.dataset.api,
+  last = PS.length - 1;
+let sending = false,
+  reqId = '';
 function step(n, f) {
   sp = n;
   ok.textContent = '';
@@ -648,26 +652,96 @@ function step(n, f) {
     e.classList.toggle('on', k === n);
     e.inert = k !== n;
   });
-  cx.classList.toggle('ready', n === 3);
-  document.getElementById('pn').textContent = n < 3 ? 'السؤال ' + '١٢٣'[n] + ' من ٣' : 'أرسل الملخص إلينا عبر:';
-  cx.style.setProperty('--p', (n + 1) / 3 > 1 ? 1 : (n + 1) / 3);
-  nx.textContent = ['التالي', 'التالي', 'جهّز الملخص', ''][n];
-  nx.hidden = n === 3;
-  wa.hidden = ml.hidden = n < 3;
-  if (n === 3) send();
-  bk.textContent = n === 3 ? 'عدّل' : 'رجوع';
+  const end = n === last;
+  cx.classList.toggle('ready', end);
+  document.getElementById('pn').textContent = !end
+    ? 'السؤال ' + '١٢٣٤'[n] + ' من ' + '١٢٣٤'[last - 1]
+    : api
+      ? 'وصلنا طلبك، وسنتواصل معك.'
+      : 'أرسل الملخص إلينا عبر:';
+  cx.style.setProperty('--p', Math.min(1, (n + 1) / last));
+  nx.textContent = n < last - 1 ? 'التالي' : api ? 'أرسل الطلب' : 'جهّز الملخص';
+  nx.hidden = end;
+  wa.hidden = ml.hidden = !end || !!api;
+  if (end) send();
+  bk.textContent = !end ? 'رجوع' : api ? 'أرسل طلبًا آخر' : 'عدّل';
   bk.hidden = !n;
   paint();
   if (f) PS[n].querySelector('[tabindex]').focus({ preventScroll: true });
+}
+const latin = (t) => t.replace(/[٠-٩]/g, (d) => d.charCodeAt(0) - 1632).replace(/[۰-۹]/g, (d) => d.charCodeAt(0) - 1776);
+async function deliver() {
+  const name = v('name'),
+    phone = latin(v('phone')).replace(/[^\d+]/g, ''),
+    bad = name.length < 2 ? 'name' : /^\+?\d{8,15}$/.test(phone) ? '' : 'phone';
+  ['name', 'phone'].forEach((k) => fm.elements[k].setAttribute('aria-invalid', k === bad));
+  if (bad) {
+    ok.textContent = bad === 'name' ? 'اكتب اسمك.' : 'اكتب رقم هاتف صحيحًا.';
+    return fm.elements[bad].focus({ preventScroll: true });
+  }
+  if (v('website')) return step(last, 1); // only bots fill the hidden field
+  sending = true;
+  nx.setAttribute('aria-busy', true);
+  nx.textContent = 'جارٍ الإرسال…';
+  // One id per request, so sending again after a lost answer cannot save it twice
+  reqId ||= [...crypto.getRandomValues(new Uint8Array(15))].map((b) => b.toString(36).padStart(2, '0')).join('');
+  const data = { need: v('need'), sector: v('biz'), problem: v('note'), name, phone, status: 'new' };
+  let sent = false;
+  try {
+    const r = await fetch(api, {
+      method: 'POST',
+      signal: AbortSignal.timeout(15000),
+      body: JSON.stringify({
+        writes: [
+          {
+            update: {
+              name: fm.dataset.path + reqId,
+              fields: Object.fromEntries(Object.entries(data).map(([k, x]) => [k, { stringValue: x }])),
+            },
+            updateTransforms: [{ fieldPath: 'createdAt', setToServerValue: 'REQUEST_TIME' }],
+            currentDocument: { exists: false },
+          },
+        ],
+      }),
+    });
+    sent = r.ok || r.status === 409;
+  } catch {}
+  sending = false;
+  nx.removeAttribute('aria-busy');
+  if (sent) {
+    reqId = '';
+    return step(last, 1);
+  }
+  nx.textContent = 'أعد المحاولة';
+  send();
+  wa.hidden = false;
+  ok.textContent = 'لم يصل الطلب. أعد المحاولة أو أرسله عبر واتساب.';
 }
 fm.addEventListener('input', () => {
   ok.textContent = '';
   paint();
 });
-bk.addEventListener('click', () => step(sp === 3 ? 0 : sp - 1, 1));
+bk.addEventListener('click', () => {
+  if (sending) return;
+  if (sp === last && api) {
+    fm.reset();
+    paint();
+  }
+  step(sp === last ? 0 : sp - 1, 1);
+});
 step(0);
 fm.addEventListener('submit', (e) => {
   e.preventDefault();
+  if (sending || sp === last) return;
   if (sp < 2 && !v(['need', 'biz'][sp])) return void (ok.textContent = 'اختر إجابة واحدة على الأقل.');
-  if (sp < 3) step(sp + 1, 1);
+  if (api && sp === last - 1) deliver();
+  else step(sp + 1, 1);
 });
+const ow = document.getElementById('work'),
+  views = $('.ov button', ow);
+views.forEach((b) =>
+  b.addEventListener('click', () => {
+    views.forEach((x) => x.setAttribute('aria-pressed', x === b));
+    $('.oi img', ow).forEach((x) => x.classList.toggle('on', x.dataset.v === b.dataset.v));
+  }),
+);

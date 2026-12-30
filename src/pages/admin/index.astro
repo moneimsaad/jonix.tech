@@ -1,0 +1,64 @@
+---
+import '../../styles/admin.css';
+import Logo from '../../components/Logo.astro';
+import { asset } from '../../lib/asset';
+import { email, requestsOn } from '../../config';
+---
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#06282d" />
+    <link rel="icon" href={asset('favicon.svg')} type="image/svg+xml" />
+    <title>لوحة التحكم | چونيكس تك</title>
+  </head>
+  <body>
+    <header>
+      <a class="logo" href={asset('')} aria-label="چونيكس تك، الموقع"><Logo /></a>
+      <button id="out" hidden>تسجيل الخروج</button>
+    </header>
+
+    {!requestsOn && <main class="gate"><h1>لوحة التحكم غير مفعّلة بعد</h1><p>أضف بيانات مشروع Firebase في <code dir="ltr">src/config.ts</code>، والخطوات في <code dir="ltr">docs/REQUESTS.md</code>.</p></main>}
+
+    {requestsOn && <>
+      <main class="gate" id="gate" hidden>
+        <h1>تسجيل الدخول</h1>
+        <form id="login">
+          <label>الإيميل<input type="email" name="email" value={email} autocomplete="username" dir="ltr" required /></label>
+          <label>كلمة المرور<input type="password" name="password" autocomplete="current-password" dir="ltr" required /></label>
+          <output id="why" aria-live="polite"></output>
+          <button class="main">دخول</button>
+          <button type="button" class="link" id="forgot">نسيت كلمة المرور؟</button>
+        </form>
+      </main>
+
+      <main class="desk" id="desk" hidden>
+        <div class="top">
+          <h1>طلبات المشاريع</h1>
+          <input type="search" id="find" placeholder="ابحث بالاسم أو الرقم أو القطاع" aria-label="بحث في الطلبات" />
+        </div>
+        <div class="tabs" id="tabs" role="group" aria-label="تصفية حسب الحالة"></div>
+        <p class="bad" id="err" role="alert" hidden></p>
+        <div class="cols">
+          <section aria-label="قائمة الطلبات">
+            <ul id="list"></ul>
+            <p class="none" id="none" hidden></p>
+            <button class="link" id="more" hidden>اعرض الأقدم</button>
+          </section>
+          <section class="one" id="one" aria-label="تفاصيل الطلب"></section>
+        </div>
+      </main>
+
+      <dialog id="sure" aria-labelledby="sureT">
+        <h2 id="sureT">حذف الطلب نهائيًا؟</h2>
+        <p>لا يمكن استرجاعه بعد الحذف.</p>
+        <form method="dialog"><button value="yes" class="del">احذف الطلب</button><button value="no" autofocus>إلغاء</button></form>
+      </dialog>
+      <script>
+        import '../../scripts/admin.ts';
+      </script>
+    </>}
+  </body>
+</html>

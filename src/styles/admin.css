@@ -1,0 +1,384 @@
+@import './fonts.css';
+:root {
+  --nile: #06282d;
+  --sun: #ffb020;
+  --mute: #46616a;
+  --line: #d5e0df;
+  --red: #a83c1a;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  min-width: 0;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  font:
+    400 17px/1.7 Plex,
+    Tahoma,
+    sans-serif;
+  color: var(--nile);
+  background: #eef3f2;
+  min-height: 100svh;
+}
+h1,
+h2 {
+  font: 600 28px/1.4 Alex;
+  outline: 0;
+}
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button,
+a {
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid var(--sun);
+  outline-offset: 2px;
+}
+header {
+  background: var(--nile);
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px clamp(16px, 4vw, 48px);
+  min-height: 68px;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #fff;
+}
+.logo svg {
+  height: 34px;
+  width: auto;
+}
+#out {
+  background: none;
+  border: 0;
+  min-height: 44px;
+}
+.gate {
+  max-width: 440px;
+  margin: clamp(32px, 12vh, 120px) auto;
+  padding: 32px clamp(20px, 5vw, 36px);
+  background: #fff;
+}
+.gate h1 {
+  margin-bottom: 18px;
+}
+form label {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+input,
+textarea {
+  width: 100%;
+  border: 1.5px solid #8ca5a5;
+  background: #fff;
+  padding: 10px 14px;
+  border-radius: 0;
+  font-weight: 400;
+  min-height: 48px;
+}
+#why {
+  display: block;
+  color: var(--red);
+  min-height: 30px;
+}
+.main {
+  background: var(--sun);
+  color: var(--nile);
+  border: 0;
+  font-weight: 600;
+  min-height: 48px;
+  padding: 8px 28px;
+  text-decoration: none;
+  display: inline-grid;
+  place-items: center;
+}
+.main:disabled {
+  opacity: 0.6;
+}
+.gate .main {
+  width: 100%;
+}
+.link {
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  min-height: 44px;
+  padding: 0 4px;
+}
+.red {
+  color: var(--red);
+}
+.desk {
+  max-width: 1440px;
+  margin: auto;
+  padding: clamp(18px, 3vw, 36px) clamp(16px, 4vw, 48px);
+}
+.top {
+  display: flex;
+  gap: 16px 32px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.top input {
+  max-width: 380px;
+}
+.tabs {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  margin: 18px 0;
+  border-bottom: 1px solid #b5c8c7;
+  padding: 3px 3px 0;
+}
+.tabs button {
+  flex: none;
+  background: none;
+  border: 0;
+  border-bottom: 4px solid transparent;
+  padding: 8px 14px;
+  white-space: nowrap;
+  min-height: 48px;
+}
+.tabs b {
+  margin-inline-start: 8px;
+  color: var(--mute);
+}
+.tabs [aria-pressed='true'] {
+  border-color: var(--sun);
+  font-weight: 600;
+}
+.bad {
+  background: #fbe9e2;
+  color: #86290c;
+  padding: 10px 16px;
+  margin-bottom: 16px;
+}
+.cols {
+  display: grid;
+  grid-template-columns: minmax(300px, 5fr) 7fr;
+  gap: 24px;
+  align-items: start;
+}
+ul {
+  list-style: none;
+  padding: 0;
+  background: #fff;
+}
+li + li {
+  border-top: 1px solid var(--line);
+}
+li button {
+  width: 100%;
+  background: none;
+  border: 0;
+  text-align: start;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 12px;
+  padding: 14px 18px;
+}
+li button:hover {
+  background: #f5f9f8;
+}
+li [aria-current='true'],
+li [aria-current='true']:hover {
+  background: #dcebe8;
+}
+li strong {
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+.what,
+li time {
+  grid-column: 1/-1;
+  color: var(--mute);
+  font-size: 15.5px;
+  line-height: 1.55;
+}
+.st {
+  font-size: 14.5px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.st::before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  rotate: 45deg;
+  background: #7c9296;
+}
+.st.new::before {
+  background: var(--sun);
+}
+.st.contacted::before {
+  background: #2b7fa3;
+}
+.st.quoted::before {
+  background: #7a5bb0;
+}
+.st.won::before {
+  background: #1f8a5b;
+}
+.none {
+  padding: 28px 18px;
+  color: var(--mute);
+  background: #fff;
+}
+.one {
+  background: #fff;
+  padding: clamp(18px, 2.6vw, 36px);
+  position: sticky;
+  top: 16px;
+}
+.one .none {
+  padding: 0;
+}
+.one h2 {
+  overflow-wrap: anywhere;
+}
+.one > time {
+  color: var(--mute);
+}
+.act {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin: 16px 0;
+}
+.act a:not(.main) {
+  border: 1.5px solid var(--nile);
+  color: inherit;
+  text-decoration: none;
+  min-height: 48px;
+  padding: 0 24px;
+  display: grid;
+  place-items: center;
+}
+.act bdi {
+  font-weight: 600;
+  margin-inline-start: 6px;
+}
+.act output {
+  color: #12633f;
+}
+.states {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 22px 0;
+}
+.states button {
+  border: 1.5px solid #a9bfbe;
+  background: none;
+  min-height: 44px;
+  padding: 4px 14px;
+}
+.states [aria-pressed='true'] {
+  background: var(--nile);
+  border-color: var(--nile);
+  color: #fff;
+}
+dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px 24px;
+  border-block: 1px solid var(--line);
+  padding: 18px 0;
+  margin-bottom: 18px;
+}
+dt {
+  color: var(--mute);
+}
+dd {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.one label {
+  font-weight: 600;
+  display: block;
+  margin-bottom: 6px;
+}
+.back {
+  display: none;
+}
+dialog {
+  margin: auto;
+  border: 0;
+  padding: 28px;
+  max-width: min(420px, calc(100vw - 32px));
+  color: inherit;
+}
+dialog::backdrop {
+  background: #06282dcc;
+}
+dialog h2 {
+  font-size: 23px;
+}
+dialog form {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+dialog button {
+  min-height: 48px;
+  padding: 0 22px;
+  border: 1.5px solid var(--nile);
+  background: none;
+}
+dialog .del {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+}
+@media (max-width: 860px) {
+  .cols {
+    display: block;
+  }
+  .top input {
+    max-width: none;
+  }
+  .one {
+    position: static;
+    display: none;
+  }
+  .open .one {
+    display: block;
+  }
+  .open .cols > :first-child,
+  .open .top,
+  .open .tabs {
+    display: none;
+  }
+  .back {
+    display: block;
+    margin-bottom: 8px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  button,
+  a {
+    transition:
+      background 0.2s,
+      border-color 0.2s;
+  }
+}

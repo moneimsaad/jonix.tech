@@ -1,0 +1,29 @@
+---
+import { asset } from '../lib/asset';
+import { mafatih as m } from '../data/work';
+import Icon from './Icon.astro';
+---
+<section class="ow" id="work">
+  <svg class="og" viewBox="0 0 100 75" aria-hidden="true"><path d="M25 1.5 48.5 25 25 48.5 1.5 25zM75 1.5 98.5 25 75 48.5 51.5 25zM50 26.5 73.5 50 50 73.5 26.5 50z" /></svg>
+  <div class="ot">
+    <h2>من أعمالنا: مفاتيح<i class="dot"></i></h2>
+    <p>منصة متكاملة لإدارة العقارات والإيجارات: موقع كامل، وتطبيق لأندرويد وiOS، ولوحات تحكم.</p>
+    <ul>{m.does.map((d) => <li>{d}</li>)}</ul>
+    <div class="oa">
+      {m.stores.map((s) => {
+        const label = <><Icon name={s.icon} /><span>حمّل التطبيق من<b dir="ltr">{s.name}</b></span></>;
+        return s.url
+          ? <a class="os" href={s.url} target="_blank" rel="noopener">{label}</a>
+          : <button type="button" class="os" data-t="رابط التحميل قريبًا">{label}</button>;
+      })}
+      <a class="ol" href={m.site} target="_blank" rel="noopener">زُر موقع مفاتيح</a>
+    </div>
+  </div>
+  <div class="od">
+    <div class="oz">
+      <div class="ob"><div class="oh" aria-hidden="true"><i></i><i></i><i></i><span dir="ltr">mafatih.sa</span></div><div class="oi">{m.views.map((v, i) => <img class:list={{ on: !i }} data-v={i} src={asset(`img/${v.desk}`)} width="1400" height="884" loading="lazy" alt={`شاشة «${v.name}» في منصة مفاتيح`} />)}</div></div>
+      <div class="om"><div class="oi">{m.views.map((v, i) => v.phone && <img class:list={{ on: !i }} data-v={i} src={asset(`img/${v.phone}`)} width="420" height="948" loading="lazy" alt="" />)}</div></div>
+    </div>
+    <div class="ov" role="group" aria-label="شاشات مفاتيح">{m.views.map((v, i) => <button type="button" aria-pressed={i ? 'false' : 'true'} data-v={i}>{v.name}</button>)}</div>
+  </div>
+</section>

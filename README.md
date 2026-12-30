@@ -13,6 +13,8 @@ Every push to `main` builds the site and deploys it to GitHub Pages.
 | What | Where |
 | --- | --- |
 | Phone, WhatsApp, email, Facebook, Instagram, TikTok | `src/config.ts` |
+| Our work: Mafatih screens and store links | `src/data/work.ts` |
+| Project requests and the dashboard at `/admin/` | `docs/REQUESTS.md` |
 | Page sections, in order | `src/components/`, put together in `src/pages/index.astro` |
 | Styles and behaviour | `src/styles/home.css`, `src/scripts/home.js` |
 | Rendered scenes | `public/img/` |
@@ -22,4 +24,4 @@ A social icon says «قريبًا» until its page address is added in `src/conf
 
 `/en/` leads to the Arabic page until the English version is ready.
 
-Fonts: Alexandria and IBM Plex Sans Arabic, both under the SIL Open Font License (`docs/`). Social icons: Simple Icons (CC0).
+Fonts: Alexandria and IBM Plex Sans Arabic, both under the SIL Open Font License (`docs/`). Social and store icons: Simple Icons (CC0).
