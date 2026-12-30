@@ -14,7 +14,11 @@ def calm(im,v):
 def amber(im,v,on):
     (W,H),D,_=C[v];m=Image.new('L',(W,H),0);dr=ImageDraw.Draw(m)
     for k in on:
-        x,t,y,h=D[k];x*=W/100;y*=H/100;h*=W/100*.985;dr.polygon([(x-h,y),(x,y-h),(x+h,y),(x,y+h)],fill=255)
+        x,t,y,h=D[k];x*=W/100;y*=H/100;h*=W/100*.94;dr.polygon([(x-h,y),(x,y-h),(x+h,y),(x,y+h)],fill=255)
+    if len(on)==3:  # the seams, where two lit diamonds meet
+        for k,q in((0,1),(1,-1)):
+            (x,_,y,h),(u,_,v2,_)=D[k],D[2];x*=W/100;y*=H/100;u*=W/100;v2*=H/100;h*=W/100*.46;cx,cy=(x+u)/2,(y+v2)/2
+            dr.polygon([(x,y),(cx+h,cy+h*q),(u,v2),(cx-h,cy-h*q)],fill=255)
     m=np.asarray(m.filter(ImageFilter.GaussianBlur(1.2)),float)/255
     a=np.asarray(im,float);r,g,b=a[...,0],a[...,1],a[...,2]
     w=m*np.clip((r-110)/70,0,1)*np.clip((r-b-20)/50,0,1)

@@ -7235,3 +7235,32 @@ footer .fs:before {
     bottom: -5svh;
   }
 }
+@media (min-width: 901px) and (min-aspect-ratio: 1/1), (max-width: 900px) and (orientation: landscape) {
+  .hero {
+    --W: max(100vw, 184svh);
+    --L: calc((100vw - var(--W)) * 0.2);
+  }
+  .view {
+    --w: var(--W);
+    left: var(--L);
+    bottom: 3.5svh;
+  }
+  .hero:after {
+    background:
+      linear-gradient(270deg, #04191df2, #04191dbd 36%, #04191d2e 60%, #04191d00 68%),
+      linear-gradient(0deg, #04191d 3.5svh, #04191dc4 14%, #04191d00 32%), linear-gradient(#04191d80, #04191d00 18%);
+  }
+  .hero-txt h1 {
+    font-size: clamp(30px, min(4.6vw, 9.6svh), 92px);
+  }
+  .hero-cap {
+    left: calc(var(--L) + var(--W) * 0.2465 - 8.5em);
+    bottom: clamp(2px, 2.4svh, 30px);
+    font-size: clamp(15px, min(1.35vw, 2.5svh), 24px);
+  }
+}
+@media (min-width: 901px) and (max-width: 1160px) and (min-aspect-ratio: 1/1) {
+  .hero-txt h1 {
+    font-size: 4.1vw;
+  }
+}

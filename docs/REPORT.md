@@ -10,8 +10,8 @@ Names, figures and screens inside the scenes are illustrations. The Mafatih scre
 
 | Lighthouse | Performance | Accessibility | Best practices | SEO | LCP | CLS | Blocking time |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Desktop | 100 | 100 | 100 | 100 | 0.4 s | 0.007 | 0 ms |
-| Mobile | 90 | 100 | 100 | 100 | 1.6 s | 0.001 | 380 ms |
+| Desktop | 100 | 100 | 100 | 100 | 0.8 s | 0.003 | 60 ms |
+| Mobile | 88 | 100 | 100 | 100 | 1.4 s | 0.001 | 460 ms |
 
 Checked in Chromium from 320 to 2560 px wide: no sideways overflow, one section per scroll, keyboard, touch, reduced motion.
 
