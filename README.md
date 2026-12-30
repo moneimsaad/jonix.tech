@@ -18,6 +18,7 @@ Every push to `main` builds the site and deploys it to GitHub Pages.
 | Page sections, in order | `src/components/`, put together in `src/pages/index.astro` |
 | Styles and behaviour | `src/styles/home.css`, `src/scripts/home.js` |
 | Rendered scenes | `public/img/` |
+| Services on phones | `src/components/ServicesPhone.astro` (the five app screens); the phone is rendered by `scripts/scenes/services-phone.py` |
 | Blender scripts of the scenes | `scripts/scenes/`, kept as a record; the textures they load are not in the repository |
 
 A social icon says «قريبًا» until its page address is added in `src/config.ts`; then it becomes a link.

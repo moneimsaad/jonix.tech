@@ -116,8 +116,19 @@ const wk = document.getElementById('services'),
   ix = document.getElementById('industries'),
   chs = $('.chips button', wk),
   sn = $('.sn button', ix);
+const px = $('.px', wk),
+  pgo = $('.px-go', wk),
+  nt = wk.querySelector('.sph-t');
+let ntm;
+const note = (t) => {
+  clearTimeout(ntm);
+  nt.classList.toggle('on', !!t);
+  if (!t) return;
+  nt.textContent = t;
+  ntm = setTimeout(() => nt.classList.remove('on'), 3200);
+};
 const T = [
-  tabs(wk, [$('.lst>li', wk), $('.ui', wk), $('.pu', wk), chs], [$('.lst>li>button', wk), chs], wk.querySelector('.wv')),
+  tabs(wk, [$('.lst>li', wk), $('.ui', wk), $('.pu', wk), chs, $('.px', wk)], [$('.lst>li>button', wk), chs], wk, () => note('')),
   tabs(ix, [$('.sb>picture', ix), $('.sp>article', ix), $('.sk>div', ix), sn], [sn], ix),
   tabs(nv, [$('.nb button', nv), $('.nx>div', nv)], [$('.nb button', nv)], nv, clock),
 ];
@@ -153,13 +164,18 @@ const ACT = [
     if (ne === 0) ui[0].classList.add('live');
     if (ne > 2) return;
     ap[ne].classList.add('fin');
+    note(['اعتُمد أمر الشراء', 'اعتُمدت المرتبات', 'اعتُمد عقد التوريد'][ne]);
+    $('li', px[0])[ne].classList.add('fin');
     ne++;
+    if (ne > 2) px[0].querySelector('.px-h3').textContent = 'لا طلبات معلّقة';
     const n = LB[ne - 1];
     n ? wt(pu[0], n[0], n[1], 'اعتماد') : wt(pu[0], 'لا طلبات معلّقة', 'اعتمدت كل شيء', 'تم');
     ty[0].textContent = n ? n[2] : 'اعتمدت كل الطلبات';
     ty[0].disabled = !n;
   },
   () => {
+    px[1].classList.add('hit');
+    note('سُجّلت المكالمة في ملف العميل');
     const c = ui[1].querySelector('.cd');
     c.classList.add('hit');
     c.querySelector('small').textContent = 'تم الاتصال الآن';
@@ -169,10 +185,14 @@ const ACT = [
   },
   () => {
     const o = pu[2].classList.toggle('site');
+    px[2].classList.toggle('hit', o);
     ty[2].textContent = o ? 'أغلق الموقع' : 'افتح الموقع على الهاتف';
     pu[2].querySelector('button').textContent = o ? 'إغلاق' : 'افتح';
   },
   () => {
+    px[3].classList.add('hit');
+    px[3].querySelector('.px-t b').textContent = 'لا طلبات معلّقة';
+    setTimeout(() => note('وصل الاعتماد إلى الفريق'), 700);
     const c = ui[3].querySelector('.c');
     c.querySelector('.ah b').textContent = 'لا طلبات معلّقة';
     $('p', c).forEach((p, k) => {
@@ -188,6 +208,10 @@ const ACT = [
   },
   () => {
     again(ui[4]);
+    px[4].classList.remove('hit');
+    void px[4].offsetWidth;
+    px[4].classList.add('hit');
+    setTimeout(() => +wk.dataset.i === 4 && note('صدرت الفاتورة تلقائيًا'), 3000);
     wt(pu[4], 'جارٍ التنفيذ', 'من الموقع إلى ERP', '…');
     setTimeout(() => wt(pu[4], 'صدرت الفاتورة', 'وأُرسلت للعميل', 'أعد'), 3000);
     ty[4].textContent = 'أرسل طلبًا آخر';
@@ -196,10 +220,14 @@ const ACT = [
 ACT.forEach((f, k) => {
   const g = () => {
     S.hold();
-    if (!ty[k].disabled) f();
+    if (ty[k].disabled) return;
+    f();
+    pgo[k].disabled = ty[k].disabled;
+    pgo[k].textContent = k === 2 ? (px[2].classList.contains('hit') ? 'العودة إلى الرئيسية' : 'استكشف المشروعات') : ty[k].textContent;
   };
   ty[k].addEventListener('click', g);
   pu[k].querySelector('button').addEventListener('click', g);
+  pgo[k].addEventListener('click', g);
 });
 nv.querySelector('.nc').addEventListener('click', () => {
   T[2].hold();

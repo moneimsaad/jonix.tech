@@ -1,0 +1,66 @@
+---
+// Phones and tablets: the phone itself carries the five services, each as a real app screen
+import { asset } from '../lib/asset';
+const rows = [
+  ['أمر شراء', 'قسم المشروعات', '٨٥ ألف ج'],
+  ['مرتبات الشهر', 'الموارد البشرية', '٤١٠ آلاف ج'],
+  ['عقد توريد', 'المخازن', '٣٢٠ ألف ج'],
+];
+const asks = [
+  ['أمر شراء', '٨٥ ألف ج'],
+  ['إجازة موظف', '٥ أيام'],
+  ['عقد خدمة', '٢١٠ آلاف ج'],
+];
+const flow = [
+  ['الموقع', 'وصل طلب العميل'],
+  ['CRM', 'أُضيف العميل وحُدد المسؤول'],
+  ['ERP', 'صدرت الفاتورة'],
+  ['التطبيق', 'وصل إشعار للمدير'],
+];
+const sites = [
+  ['estate', 'مجمّع سكني'],
+  ['eng', 'برج إداري'],
+  ['office', 'مقر رئيسي'],
+];
+---
+<div class="sph">
+  <picture class="sph-bg"><source media="(max-width:1000px) and (min-height:501px),(min-width:1001px) and (max-aspect-ratio:1/1)" srcset={asset('img/dusk.webp')} /><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" loading="lazy" /></picture>
+  <div class="sph-b">
+    <picture class="sph-f"><source media="(max-width:1000px) and (min-height:501px),(min-width:1001px) and (max-aspect-ratio:1/1)" srcset={asset('img/phone.webp')} /><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" loading="lazy" /></picture>
+    <div class="sph-s">
+      <div class="px px-erp on">
+        <div class="px-t"><small>شركتك</small><b>نظرة عامة</b></div>
+        <div class="px-n"><small>إيرادات الشهر</small><strong>٢٫٤ مليون ج</strong><svg viewBox="0 0 200 50" preserveAspectRatio="none" aria-hidden="true"><path d="M200 42C176 40 168 30 146 32S112 34 98 24 64 20 48 14 20 8 0 3V50H200Z" fill="#ffb02026" /><path class="ln1" pathLength="1" d="M200 42C176 40 168 30 146 32S112 34 98 24 64 20 48 14 20 8 0 3" fill="none" stroke="#ffb020" stroke-width="2.5" /></svg></div>
+        <p class="px-h3">بانتظار اعتمادك</p>
+        <ul>{rows.map(([a, b, c]) => <li><span><b>{a}</b><small>{b}</small></span><em>{c}</em></li>)}</ul>
+        <button type="button" class="px-go">اعتمد أمر الشراء</button>
+      </div>
+      <div class="px px-crm">
+        <div class="px-t"><small>ملف العميل</small><b>مجموعة طبية</b></div>
+        <div class="px-n"><small>عرض سعر</small><strong>٩٠٠ ألف ج</strong><ol class="px-st"><li>تواصل</li><li>اجتماع</li><li>عرض سعر</li><li>تعاقد</li></ol></div>
+        <button type="button" class="px-go">اتصل بالعميل</button>
+        <p class="px-h3">آخر المتابعات</p>
+        <ul><li class="px-new"><span><b>مكالمة هاتفية</b><small>الآن</small></span><em>سُجّلت</em></li><li><span><b>أُرسل عرض السعر</b><small>أمس</small></span></li><li><span><b>اجتماع في مقر العميل</b><small>الأحد</small></span></li></ul>
+      </div>
+      <div class="px px-web">
+        <div class="px-w"><div class="px-h"><img src={asset('img/morning.webp')} alt="" loading="lazy" /><nav-y><b>شركتك</b><i></i></nav-y><p class="px-h3">نبني مساحات<br />تعيش طويلًا</p></div>
+        <div class="px-g"><p class="px-h3">مشروعاتنا</p>{sites.map(([a, b]) => <figure><img src={asset(`img/${a}.webp`)} alt="" loading="lazy" /><figcaption>{b}</figcaption></figure>)}</div></div>
+        <button type="button" class="px-go">استكشف المشروعات</button>
+      </div>
+      <div class="px px-app">
+        <div class="px-t"><small>صباح الخير</small><b>٣ طلبات تنتظرك</b></div>
+        <ul>{asks.map(([a, b], i) => <li style={`--k:${i}`}><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 13l4 4L19 7" /></svg></i><span><b>{a}</b><small>{b}</small></span></li>)}</ul>
+        <button type="button" class="px-go">اعتمد الطلبات الثلاثة</button>
+        <p class="px-h3">أداء الأسبوع</p>
+        <div class="px-bars" aria-hidden="true">{[40, 62, 50, 78, 66, 100].map((h) => <i style={`height:${h}%`}></i>)}</div>
+      </div>
+      <div class="px px-lnk">
+        <div class="px-t"><small>يعمل تلقائيًا</small><b>من الطلب للفاتورة</b></div>
+        <ol class="px-fl">{flow.map(([a, b], i) => <li style={`--k:${i}`}><b>{a}</b><small>{b}</small></li>)}</ol>
+        <button type="button" class="px-go">أرسل طلبًا وتابعه</button>
+      </div>
+    </div>
+    <i class="sph-i" aria-hidden="true"></i>
+  </div>
+  <p class="sph-t" role="status"></p>
+</div>
