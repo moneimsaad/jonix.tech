@@ -17,7 +17,9 @@ const tabs = (el, groups, btns, area, cb) => {
     },
     setAuto = (v) => {
       auto = v;
-      pz.textContent = v ? 'إيقاف العرض التلقائي' : 'تشغيل العرض التلقائي';
+      pz.classList.toggle('play', !v);
+      pz.setAttribute('aria-label', v ? 'إيقاف العرض التلقائي' : 'تشغيل العرض التلقائي');
+      pz.title = pz.getAttribute('aria-label');
       run();
     };
   const show = (i) => {
@@ -129,7 +131,7 @@ const S = T[0],
     p.querySelector('small').textContent = s;
     p.querySelector('button').textContent = t;
   };
-$('.three a').forEach((a) =>
+$('.hero-cap a').forEach((a) =>
   a.addEventListener('click', () => {
     S.hold();
     S.show(+a.dataset.s);
@@ -270,10 +272,50 @@ $('.sk>div').forEach((c, i) =>
     c.querySelector('.dn').textContent = b.dataset.done;
   }),
 );
-const lit = document.getElementById('lit'),
-  glow = () => document.getElementById('top').classList.add('lit');
-lit.complete ? glow() : (lit.onload = glow);
-document.querySelector('.full').addEventListener('animationend', () => $('.lt:not(.full)').forEach((e) => e.remove()));
+// Hero lamp: all three diamonds are lit; choosing one lights it alone and names its service
+const hero = document.getElementById('top'),
+  dia = $('.gem-btn', hero),
+  cap = $('.hero-cap p', hero),
+  ls = $('.ls', hero);
+let lt = 0;
+const light = (i) => {
+    flip(ls, i);
+    flip(cap, i + 1);
+    dia.forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+  },
+  tour = (i) => {
+    lt = setTimeout(
+      () => {
+        if (hero.classList.contains('off')) return tour(i);
+        light(i > 2 ? -1 : i);
+        if (i < 3) tour(i + 1);
+      },
+      i ? 3800 : 4200,
+    );
+  };
+dia.forEach((b, i) =>
+  b.addEventListener('click', () => {
+    clearTimeout(lt);
+    hero.classList.remove('ask-lamp');
+    light(b.getAttribute('aria-pressed') === 'true' ? -1 : i);
+  }),
+);
+const wire = () => {
+  const m = matchMedia('(max-width:900px) and (orientation:portrait),(min-width:901px) and (max-aspect-ratio:1/1)'),
+    put = () =>
+      Promise.all(
+        ls.map((p) => {
+          const g = p.firstElementChild || p.appendChild(new Image());
+          g.alt = '';
+          g.src = m.matches ? p.dataset.tall : p.dataset.wide;
+          return g.decode().catch(() => {});
+        }),
+      );
+  m.addEventListener('change', put);
+  hero.classList.add('ask-lamp');
+  put().then(() => calm || dia.some((b) => b.getAttribute('aria-pressed') === 'true') || tour(0));
+};
+document.readyState === 'complete' ? wire() : addEventListener('load', wire);
 const root = document.documentElement,
   secs = [...$('main>section'), document.querySelector('footer')],
   rail = document.querySelector('.rail'),
