@@ -33,6 +33,15 @@ const sizes = [[1920, 950], [1536, 730], [1366, 600], [1024, 768], [1024, 1366],
   await page.waitForTimeout(400);
   await page.fill('#note', 'اختبار & رموز #1');
   await page.click('#nx');
+  // Direct sending is on: refuse the request here, so nothing is saved, and check what the visitor is offered
+  if (await page.locator('[name=phone]').count()) {
+    await page.route('**/documents:commit*', (route) => route.abort());
+    await page.waitForTimeout(400);
+    await page.fill('[name=name]', 'اختبار');
+    await page.fill('[name=phone]', '01000000000');
+    await page.click('#nx');
+    await page.waitForSelector('#wa:not([hidden])');
+  }
   const links = await page.evaluate(() => ['wa', 'ml'].map((id) => decodeURIComponent(document.getElementById(id).href)));
   check(links.every((l) => l.includes('اختبار & رموز #1')), 'the project summary reaches the WhatsApp and email links');
   await browser.close();
