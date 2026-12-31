@@ -32,9 +32,9 @@ def key(x,z,s):
         t=box(-.03,-.058,-.17,.075,.008,.075,random.choice((amber,amber,teal,cream)),e,.006);t.rotation_euler=(0,math.radians(45+random.uniform(-7,7)),0)
     e.location=(x,0,z);e.scale=(s,s,s);e.rotation_euler[1]=math.radians(random.uniform(-5,5))
 box(0,.05,0,6,.1,8,wall)
-for r in range(-5,6):
+for r in range(-2,4) if W>H else range(-5,6):
     z=r*.46+.16;box(0,-.012,z,6,.03,.07,rail)
-    for c in range(-5,6): key(c*.27+(.135 if r%2 else 0),z,1.05)
+    for c in range(-7,8) if W>H else range(-5,6): key(c*.27+(.135 if r%2 else 0),z,1.05)
 def area(x,y,z,s,e,c,rx,rz):
     bpy.ops.object.light_add(type='AREA',location=(x,y,z),rotation=(math.radians(rx),0,math.radians(rz)));l=bpy.context.object.data;l.size=s;l.energy=e;l.color=c
 area(-1.6,-1.3,1.9,.5,62,(1,.68,.34),52,-48);area(1.7,-1.5,.2,.8,20,(.4,.85,.95),88,48);area(0,-2.2,2.6,1.2,24,(1,.8,.6),42,0)
