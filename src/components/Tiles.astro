@@ -14,7 +14,7 @@ const items = contact
     const link: Record<string, string> = t.url ? { href: t.url, ...(t.url.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {}) } : { type: 'button' };
     return (
       <Tag class="tile" style={`--k:${i}`} aria-label={t.tip === t.name ? t.name : `${t.name}: ${t.tip}`} {...link}>
-        <span class="tile-b"><img src={asset(`img/i-${t.icon}-0.webp`)} width="256" height="300" alt="" loading="lazy" /><img src={asset(`img/i-${t.icon}-1.webp`)} width="256" height="300" alt="" loading="lazy" /></span>
+        <span class="tile-b"><img src={asset(`img/i-${t.icon}-0.webp`)} width="256" height="300" alt="" loading="lazy" fetchpriority="low" /><img src={asset(`img/i-${t.icon}-1.webp`)} width="256" height="300" alt="" loading="lazy" fetchpriority="low" /></span>
         <span class="tile-n">{t.name}</span>
         <span class="tile-t" dir="auto">{t.tip}</span>
       </Tag>

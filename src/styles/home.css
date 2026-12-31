@@ -9129,3 +9129,10 @@ footer .fs:before {
       linear-gradient(0deg, #f6e9d3 15%, #f6e9d3e6 22%, #f6e9d300 34%);
   }
 }
+
+/* sections below the first screen wait for their turn: home.js adds .drawn to each one while the page is idle */
+main > section:not(.hero, .drawn),
+footer:not(.drawn) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 100svh;
+}

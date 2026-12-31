@@ -681,10 +681,26 @@ addEventListener('hashchange', () => {
   if (mode === 'step' && t) go(secs.indexOf(t));
 });
 if (!calm) root.classList.add('anim');
+// Direct links and short screens need the real heights at once
+if (location.hash || innerHeight < 500) secs.forEach((e) => e.classList.add('drawn'));
 fit();
 active(near());
-document.fonts.ready.then(() => {
+// Sections below the first screen are laid out one at a time while the page is idle (.rest in home.css), then measured
+const idleRun = window.requestIdleCallback ? (f) => requestIdleCallback(f, { timeout: 600 }) : (f) => setTimeout(f, 60);
+const rest = secs.filter((e) => e !== top0 && !e.classList.contains('drawn'));
+const ready = new Promise((done) => {
+  const next = () => {
+    const s = rest.shift();
+    if (!s) return done();
+    s.classList.add('drawn');
+    requestAnimationFrame(() => setTimeout(() => idleRun(next)));
+  };
+  const start = () => idleRun(next);
+  document.readyState === 'complete' ? start() : addEventListener('load', start);
+});
+Promise.all([ready, document.fonts.ready]).then(() => {
   fit();
+  if (mode === 'step' && !busy && !typing() && Math.abs(tops()[idx] - scrollY) > 4) scrollTo({ top: tops()[idx], behavior: 'instant' });
   if (location.hash && mode === 'step') {
     const t = document.querySelector(location.hash);
     t && go(secs.indexOf(t));
