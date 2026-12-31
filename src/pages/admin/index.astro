@@ -2,7 +2,7 @@
 import '../../styles/admin.css';
 import Logo from '../../components/Logo.astro';
 import { asset } from '../../lib/asset';
-import { email, requestsOn } from '../../config';
+import { adminEmail, requestsOn } from '../../config';
 ---
 <!doctype html>
 <html lang="ar" dir="rtl">
@@ -26,7 +26,7 @@ import { email, requestsOn } from '../../config';
       <main class="gate" id="gate" hidden>
         <h1>تسجيل الدخول</h1>
         <form id="login">
-          <label>الإيميل<input type="email" name="email" value={email} autocomplete="username" dir="ltr" required /></label>
+          <label>الإيميل<input type="email" name="email" value={adminEmail} autocomplete="username" dir="ltr" required /></label>
           <label>كلمة المرور<input type="password" name="password" autocomplete="current-password" dir="ltr" required /></label>
           <output id="why" aria-live="polite"></output>
           <button class="main">دخول</button>

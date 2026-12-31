@@ -10,7 +10,7 @@ Keep this order: the account must exist before the rules are published.
 
 1. In console.firebase.google.com create a project (Analytics is not needed).
 2. Authentication: Get started, Email/Password, Enable.
-3. Authentication, Users, Add user: `info@jonix.tech` with a strong password. The rules let this address alone see the requests. In Settings, User actions, turn off "Enable create (sign-up)".
+3. Authentication, Users, Add user: `admin@jonix.tech` with a strong password. The rules let this address alone see the requests. In Settings, User actions, turn off "Enable create (sign-up)".
 4. Firestore Database: Create database, production mode. In Rules, paste `firestore.rules` from this repository and publish.
 5. Project settings, Your apps, Web: register an app and copy `projectId` and `apiKey` into `firebase` in `src/config.ts`. Both are public by design.
 6. Authentication, Settings, Authorized domains: add the site's domain.

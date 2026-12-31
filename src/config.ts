@@ -36,4 +36,6 @@ export const firebase = {
 };
 // Only for tests on a local emulator
 export const emulator: boolean = import.meta.env.PUBLIC_FIREBASE_EMULATOR === '1';
+// The one account that opens /admin/; firestore.rules names the same address
+export const adminEmail = 'admin@jonix.tech';
 export const requestsOn = Boolean(firebase.projectId && firebase.apiKey);
