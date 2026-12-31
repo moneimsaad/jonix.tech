@@ -307,18 +307,21 @@ const hero = document.getElementById('top'),
   ls = $('.ls', hero);
 let lt = 0;
 const light = (i) => {
+    hero.classList.toggle('lit', i >= 0);
     flip(ls, i);
     flip(cap, i + 1);
     dia.forEach((b, k) => b.setAttribute('aria-pressed', k === i));
   },
+  box = hero.querySelector('.hero-cap'),
+  // Goes round on its own; waits while the section is away or the visitor is on the caption, and ends at the first choice
   tour = (i) => {
     lt = setTimeout(
       () => {
-        if (hero.classList.contains('off')) return tour(i);
+        if (document.hidden || hero.classList.contains('off') || box.matches(':hover, :focus-within')) return tour(i);
         light(i > 2 ? -1 : i);
-        if (i < 3) tour(i + 1);
+        tour((i + 1) % 4);
       },
-      i ? 3800 : 4200,
+      i ? 4800 : 4200,
     );
   };
 dia.forEach((b, i) =>

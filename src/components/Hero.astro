@@ -3,9 +3,10 @@
 import { asset } from '../lib/asset';
 const tall = '(max-width:900px) and (orientation:portrait),(min-width:901px) and (max-aspect-ratio:1/1)';
 const lamps = [
-  { name: 'أنظمة ERP', line: 'المالية والمخزون والموظفون في نظام واحد.', service: 0 },
-  { name: 'أنظمة CRM', line: 'كل عميل ومتابعة وعرض سعر في مكان واحد.', service: 1 },
-  { name: 'مواقع وتطبيقات', line: 'على الويب وأندرويد وآيفون، لعملائك وفريقك.', service: 2 },
+  // art: a small working screen of the service, drawn in CSS
+  { name: 'أنظمة ERP', line: 'المالية والمخزون والموظفون في نظام واحد.', service: 0, art: `<u>الإيرادات</u><i class="hs-b">${'<b></b>'.repeat(7)}</i>` },
+  { name: 'أنظمة CRM', line: 'كل عميل ومتابعة وعرض سعر في مكان واحد.', service: 1, art: '<i class="hs-c"><u>عميل</u><u>عرض</u><u>اتفاق</u></i><i class="hs-d"></i>' },
+  { name: 'مواقع وتطبيقات', line: 'على الويب وأندرويد وآيفون، لعملائك وفريقك.', service: 2, art: '<i class="hs-p"><b></b><b></b><b></b></i><i class="hs-n"><u>تم اعتماد الطلب</u></i>' },
 ];
 ---
 <section class="hero" id="top">
@@ -13,6 +14,8 @@ const lamps = [
     <div class="view">
       <picture><source media={tall} srcset={asset('img/lamp-tall.webp')} width="1000" height="1780" /><img src={asset('img/lamp-wide.webp')} width="1920" height="1080" alt="مصباح على شكل شعار چونيكس تك، ثلاثة معينات مضيئة، أمام النيل والقاهرة وقت الغروب" fetchpriority="high" /></picture>
       {lamps.map((_, i) => <picture class="ls" data-tall={asset(`img/lamp-tall-${i}.webp`)} data-wide={asset(`img/lamp-wide-${i}.webp`)} />)}
+      <i class="hs-g" aria-hidden="true"></i>
+      {[0, 1, 2, 3, 4, 5, 6].map((i) => <i class={`hs-w hs-w${i}`} aria-hidden="true"></i>)}
       {lamps.map((l, i) => <button type="button" class={`gem-btn gem-${i}`} aria-pressed="false" aria-label={l.name} aria-controls="cap" />)}
     </div>
   </div>
@@ -22,7 +25,7 @@ const lamps = [
   </div>
   <div class="hero-cap" id="cap">
     <p class="on"><b>ثلاث خدمات في مصباح واحد</b><span>المس المصباح واختر ما تحتاجه شركتك.</span></p>
-    {lamps.map((l) => <p><b>{l.name}</b><span>{l.line}</span><a href="#services" data-s={l.service}>شاهدها تعمل<svg viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 7H2M8 1 2 7l6 6" /></svg></a></p>)}
+    {lamps.map((l) => <p class="hs"><i class="hs-s" aria-hidden="true" set:html={l.art} /><b>{l.name}</b><span>{l.line}</span><a href="#services" data-s={l.service}>شاهدها تعمل<svg viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 7H2M8 1 2 7l6 6" /></svg></a></p>)}
   </div>
   <div class="act"><a class="btn" href="#start">ابدأ مشروعك<svg viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 7H2M8 1 2 7l6 6" /></svg></a><a class="more" href="#services">اكتشف خدماتنا</a></div>
 </section>
