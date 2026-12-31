@@ -29,10 +29,10 @@ export const sections = [
 
 // Project requests: Firestore keeps them and /admin/ shows them. Setup steps: docs/REQUESTS.md
 // These two values are public by design; firestore.rules is what protects the data.
-// While they are empty, the form hands the summary to WhatsApp or email instead.
+// If they were empty, the form would hand the summary to WhatsApp or email instead.
 export const firebase = {
-  projectId: import.meta.env.PUBLIC_FIREBASE_PROJECT || '',
-  apiKey: import.meta.env.PUBLIC_FIREBASE_KEY || '',
+  projectId: import.meta.env.PUBLIC_FIREBASE_PROJECT || 'jonixtech-744ca',
+  apiKey: import.meta.env.PUBLIC_FIREBASE_KEY || 'AIzaSyCLO1QMd3GjvrYVQ6D_fYBVpPIkhdxUm2s',
 };
 // Only for tests on a local emulator
 export const emulator: boolean = import.meta.env.PUBLIC_FIREBASE_EMULATOR === '1';

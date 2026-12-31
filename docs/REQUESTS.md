@@ -2,7 +2,7 @@
 
 «ابدأ مشروعك» saves each request to Firestore, and `/admin/` lists them: status, internal notes, WhatsApp and call buttons, search, delete. New requests appear without reloading. It fits the free Firebase plan.
 
-Until the two values in step 5 are filled in, the form hands the summary to WhatsApp or email and `/admin/` says it is not active.
+It is active on the Firebase project `jonixtech-744ca`. With the two values of step 5 empty, the form would hand the summary to WhatsApp or email instead.
 
 ## Setup, once
 
